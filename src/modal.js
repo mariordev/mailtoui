@@ -271,7 +271,7 @@ function onMailtoLinkClick(event, link) {
             closeModal();
         }
         const options = currentOptions;
-        const customTemplate = checkCustomTemplate(options);
+        const customTemplate = findCheckedCustomTemplate(options);
         buildModal(options, customTemplate);
     }
 
@@ -287,7 +287,7 @@ function onMailtoLinkClick(event, link) {
  * @param  {Object} options     The options the modal will be built with.
  * @return {Element|null}       The template, or null when the site has none.
  */
-export function checkCustomTemplate(options) {
+export function findCheckedCustomTemplate(options) {
     const linkClass = options.linkClass;
     const modalName = prefix(linkClass, '-modal');
     // Never getElementById, which would find the built modal first.
@@ -339,7 +339,7 @@ export function checkCustomTemplate(options) {
  * that decides which modal is in use.
  *
  * @param {Object}          options         The options to build with.
- * @param {Element|null}    customTemplate  What checkCustomTemplate() returned.
+ * @param {Element|null}    customTemplate  What findCheckedCustomTemplate() returned.
  */
 export function buildModal(options, customTemplate) {
     const linkClass = options.linkClass;

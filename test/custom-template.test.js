@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { run } from '../src/index.js';
-import { checkCustomTemplate, copyEmailAddress } from '../src/modal.js';
+import { findCheckedCustomTemplate, copyEmailAddress } from '../src/modal.js';
 import { resolveOptions } from '../src/options.js';
 import { addCustomTemplate, addMailtoLink, closeOpenModal, pressKey } from './dom-helpers.js';
 
@@ -63,12 +63,12 @@ describe('a custom template', () => {
     });
 });
 
-describe('checkCustomTemplate', () => {
+describe('findCheckedCustomTemplate', () => {
     test("throws on an icon or text option, which can't apply to a template", () => {
-        expect(() => checkCustomTemplate(resolveOptions({ buttonText1: 'Gmail' }))).toThrow(
+        expect(() => findCheckedCustomTemplate(resolveOptions({ buttonText1: 'Gmail' }))).toThrow(
             '"buttonText1" option doesn\'t apply'
         );
-        expect(() => checkCustomTemplate(resolveOptions({ buttonIcon1: '/gmail.svg' }))).toThrow(
+        expect(() => findCheckedCustomTemplate(resolveOptions({ buttonIcon1: '/gmail.svg' }))).toThrow(
             '"buttonIcon1" option doesn\'t apply'
         );
     });
@@ -76,7 +76,7 @@ describe('checkCustomTemplate', () => {
     test('accepts the default icons passed explicitly', () => {
         const defaults = resolveOptions(undefined);
 
-        expect(() => checkCustomTemplate(resolveOptions({ buttonIcon1: defaults.buttonIcon1 }))).not.toThrow();
+        expect(() => findCheckedCustomTemplate(resolveOptions({ buttonIcon1: defaults.buttonIcon1 }))).not.toThrow();
     });
 
     test('throws on a missing required id', () => {
@@ -84,7 +84,7 @@ describe('checkCustomTemplate', () => {
         const brokenTemplate = addCustomTemplate({ linkClass: 'missing' });
         brokenTemplate.querySelector('#missing-modal-close').remove();
 
-        expect(() => checkCustomTemplate(options)).toThrow('no element with the id "missing-modal-close"');
+        expect(() => findCheckedCustomTemplate(options)).toThrow('no element with the id "missing-modal-close"');
     });
 
     test("throws when a client button isn't a link", () => {
@@ -92,7 +92,7 @@ describe('checkCustomTemplate', () => {
         const brokenTemplate = addCustomTemplate({ linkClass: 'wrongtag' });
         brokenTemplate.querySelector('#wrongtag-button-2').outerHTML = '<div id="wrongtag-button-2"></div>';
 
-        expect(() => checkCustomTemplate(options)).toThrow(
+        expect(() => findCheckedCustomTemplate(options)).toThrow(
             '"wrongtag-button-2" in the custom modal template must be an <a> element'
         );
     });
@@ -102,7 +102,7 @@ describe('checkCustomTemplate', () => {
         classedRoot.className = 'noid-modal';
         document.body.appendChild(classedRoot);
 
-        expect(() => checkCustomTemplate(resolveOptions({ linkClass: 'noid' }))).toThrow(
+        expect(() => findCheckedCustomTemplate(resolveOptions({ linkClass: 'noid' }))).toThrow(
             'has the class "noid-modal" but not the id'
         );
     });
