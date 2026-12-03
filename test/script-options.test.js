@@ -1,13 +1,32 @@
 import { expect, test } from 'vitest';
 import { readOptionsFromScript } from '../src/options.js';
 
-test('reads data-options from the given script element', () => {
+function scriptWithOptions(optionsJson) {
     const script = document.createElement('script');
-    script.setAttribute('data-options', '{ "buttonText1": "Gmail", "autoClose": false }');
+    if (optionsJson !== undefined) {
+        script.setAttribute('data-options', optionsJson);
+    }
+    return script;
+}
 
-    expect(readOptionsFromScript(script)).toEqual({ buttonText1: 'Gmail', autoClose: false });
+test('reads data-options from the given script element', () => {
+    expect(readOptionsFromScript(scriptWithOptions('{ "buttonText1": "Gmail", "autoClose": false }'))).toEqual({
+        buttonText1: 'Gmail',
+        autoClose: false
+    });
 });
 
-test('gives undefined when the script element has no options', () => {
-    expect(readOptionsFromScript(document.createElement('script'))).toBeUndefined();
+test('gives {} when the script element has no options', () => {
+    expect(readOptionsFromScript(scriptWithOptions(undefined))).toEqual({});
+    expect(readOptionsFromScript(scriptWithOptions('   '))).toEqual({});
+});
+
+test('throws on malformed JSON (issue #10)', () => {
+    expect(() => readOptionsFromScript(scriptWithOptions('{ "autoClose": false; }'))).toThrow(SyntaxError);
+});
+
+test("throws on JSON that isn't an object", () => {
+    expect(() => readOptionsFromScript(scriptWithOptions('[]'))).toThrow('must be a JSON object');
+    expect(() => readOptionsFromScript(scriptWithOptions('"x"'))).toThrow('must be a JSON object');
+    expect(() => readOptionsFromScript(scriptWithOptions('null'))).toThrow('must be a JSON object');
 });

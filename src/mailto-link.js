@@ -1,91 +1,73 @@
+const addressFieldNames = ['to', 'cc', 'bcc'];
+const textFieldNames = ['subject', 'body'];
+
 /**
- * Parse the fields of a mailto link.
+ * Parse a mailto link per RFC 6068. The fields MailtoUI uses (to, cc, bcc, subject and
+ * body) are decoded; any other header field is skipped, and still reaches the default
+ * email app through the unchanged link. Throws on a link that can't be read reliably.
+ *
+ * URLSearchParams isn't used, because it turns "+" into a space, which RFC 6068 forbids.
+ * Neither is new URL().search, which would cut a value at "#".
  *
  * @param  {String} href    The link's href property.
- * @return {Object}         The link's emailAddress, subject, cc, bcc and body.
+ * @return {Object}         The link's decoded emailAddress, subject, cc, bcc and body.
  */
 export function parseMailtoLink(href) {
-    return {
-        emailAddress: getEmail(href),
-        subject: getLinkField(href, 'subject'),
-        cc: getLinkField(href, 'cc'),
-        bcc: getLinkField(href, 'bcc'),
-        body: getLinkField(href, 'body')
-    };
-}
-
-/**
- * Split the URL scheme of given link in two strings: the email address, and the
- * key-value query string. Also remove 'mailto:' to get nice clean values.
- *
- * @param  {String}     href    The link's href property.
- * @return {Array}              The two parts of the link scheme separated at '?'.
- */
-function splitLink(href) {
-    const scheme = href.replace('mailto:', '').trim();
-    const parts = scheme.split('?', 1);
-
-    if (parts !== null && parts.length > 0) {
-        parts[1] = scheme.replace(parts[0] + '?', '').trim();
+    if (!href.startsWith('mailto:')) {
+        throw new Error(`Invalid mailto link: "${href}" doesn't start with "mailto:".`);
     }
 
-    return parts;
-}
+    const withoutScheme = href.slice('mailto:'.length);
+    const queryStart = withoutScheme.indexOf('?');
+    const addressPart = queryStart === -1 ? withoutScheme : withoutScheme.slice(0, queryStart);
+    const query = queryStart === -1 ? '' : withoutScheme.slice(queryStart + 1);
 
-/**
- * Extract the value of the given field from the link.
- *
- * @param   {String}    href    The link's href property.
- * @param   {String}    field   The name of the field we want to get.
- * @return  {String}            The value corresponding to the given field.
- */
-function getLinkField(href, field) {
-    const parts = splitLink(href);
-    let query = '';
-    let terms = [];
-    let keyValues;
-    const value = '';
-
-    if (parts !== null && parts.length > 0) {
-        query = parts[1];
+    if (addressPart.includes('&')) {
+        throw new Error(`Invalid mailto link: "${href}" has an "&" before any "?"; parameters must follow "?".`);
     }
 
-    if (query !== null && query.length > 0) {
-        // Encode any instance of ' & ' inside field values to prevent spliting at the wrong place.
-        query = query.replace('%20&%20', '%20%26%20');
+    const addresses = { to: [], cc: [], bcc: [] };
+    const texts = { subject: undefined, body: undefined };
 
-        terms = query.split('&');
+    if (addressPart !== '') {
+        addresses.to.push(decodeURIComponent(addressPart));
     }
 
-    for (let i = 0; i < terms.length; i++) {
-        // Encode any instance of ' = ' inside field values to prevent spliting at the wrong place.
-        terms[i] = terms[i].replace('%20=%20', '%20%3D%20');
+    for (const pair of query.split('&')) {
+        // An empty pair (a trailing "?" or a doubled "&") carries nothing.
+        if (pair === '') {
+            continue;
+        }
 
-        keyValues = terms[i].split('=');
+        const separatorIndex = pair.indexOf('=');
+        if (separatorIndex === -1) {
+            throw new Error(
+                `Invalid mailto link: "${pair}" has no "=". A bare key needs one, and an "&" inside a value must be written %26.`
+            );
+        }
 
-        for (let n = 0; n < keyValues.length; n++) {
-            if (keyValues[0] == field) {
-                return keyValues[1];
+        const key = pair.slice(0, separatorIndex).toLowerCase();
+        const rawValue = pair.slice(separatorIndex + 1);
+
+        if (addressFieldNames.includes(key)) {
+            const value = decodeURIComponent(rawValue);
+            if (value !== '') {
+                addresses[key].push(value);
             }
+        } else if (textFieldNames.includes(key)) {
+            // There's no right answer to which of two subjects the user meant.
+            if (texts[key] !== undefined) {
+                throw new Error(`Invalid mailto link: "${href}" has more than one "${key}".`);
+            }
+            texts[key] = decodeURIComponent(rawValue);
         }
     }
 
-    return value;
-}
-
-/**
- * Extract email address from mailto string.
- *
- * @param  {String}     href    The link's href property.
- * @return {String}             The email address.
- */
-function getEmail(href) {
-    const parts = splitLink(href);
-    let email = '';
-
-    if (parts !== null && parts.length > 0) {
-        email = parts[0];
-    }
-
-    return decodeURIComponent(email);
+    return {
+        emailAddress: addresses.to.join(','),
+        subject: texts.subject ?? '',
+        cc: addresses.cc.join(','),
+        bcc: addresses.bcc.join(','),
+        body: texts.body ?? ''
+    };
 }

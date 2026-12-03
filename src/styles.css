@@ -1,8 +1,64 @@
+/*
+ * Theme MailtoUI by overriding these custom properties on .mailtoui-modal (the modal's
+ * root, renamed with linkClass), not on :root. The names stay --mailtoui-* whatever
+ * linkClass is.
+ */
 .mailtoui-modal {
-    background-color: #000;
-    background-color: rgba(0, 0, 0, 0.4);
+    --mailtoui-animation-speed: 0.4s;
+    --mailtoui-overlay-bg-color: rgba(0, 0, 0, 0.4);
+    --mailtoui-radius: 8px;
+    --mailtoui-success-bg-color: #1f9d55;
+    --mailtoui-success-color: #fff;
+
+    --mailtoui-modal-color: #303131;
+    --mailtoui-modal-border-radius: var(--mailtoui-radius);
+    --mailtoui-modal-box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+
+    --mailtoui-modal-head-bg-color: #fff;
+    --mailtoui-modal-head-padding-x: 20px;
+    --mailtoui-modal-head-padding-y: 10px;
+
+    --mailtoui-modal-title-color: #303131;
+    --mailtoui-modal-title-font-family: sans-serif;
+    --mailtoui-modal-title-font-size: 120%;
+    --mailtoui-modal-title-font-weight: 700;
+
+    --mailtoui-modal-close-color-1: #aaa;
+    --mailtoui-modal-close-color-2: #000;
+    --mailtoui-modal-close-font-size: 38px;
+    --mailtoui-modal-close-top: -4px;
+
+    --mailtoui-modal-content-bg-color: #f1f5f8;
+    --mailtoui-modal-body-padding: 20px;
+
+    --mailtoui-button-bg-color: #fff;
+    --mailtoui-button-border-radius: var(--mailtoui-radius);
+    --mailtoui-button-border: none;
+    --mailtoui-button-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    --mailtoui-button-color: #333;
+    --mailtoui-button-margin-bottom: 20px;
+    --mailtoui-button-hover-bg-color: #555;
+    --mailtoui-button-hover-color: #fff;
+    --mailtoui-button-padding-x: 20px;
+    --mailtoui-button-padding-y: 15px;
+
+    --mailtoui-button-icon-height: 24px;
+    --mailtoui-button-icon-top: 4px;
+    --mailtoui-button-icon-width: 24px;
+
+    --mailtoui-button-copy-border: var(--mailtoui-button-border);
+
+    --mailtoui-email-bg-color: #d8dcdf;
+    --mailtoui-email-box-shadow: unset;
+    --mailtoui-email-color: #48494a;
+    --mailtoui-email-margin-top: 20px;
+
+    --mailtoui-brand-color: #888;
+    --mailtoui-brand-font-size: 80%;
+
+    background-color: var(--mailtoui-overlay-bg-color);
     bottom: 0;
-    color: #303131;
+    color: var(--mailtoui-modal-color);
     display: none;
     height: 100%;
     left: 0;
@@ -16,13 +72,11 @@
 }
 
 .mailtoui-modal-content {
-    animation: mailtoui-appear 0.4s;
-    background-color: #f1f5f8;
-    border-radius: 8px;
+    animation: mailtoui-appear var(--mailtoui-animation-speed);
+    background-color: var(--mailtoui-modal-content-bg-color);
+    border-radius: var(--mailtoui-modal-border-radius);
     bottom: auto;
-    box-shadow:
-        0 4px 8px 0 rgba(0, 0, 0, 0.2),
-        0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow: var(--mailtoui-modal-box-shadow);
     left: 50%;
     max-height: calc(100% - 100px);
     overflow: auto;
@@ -43,21 +97,22 @@
         right: auto;
     }
 }
+
 .mailtoui-modal-head {
     align-items: center;
-    background-color: #fff;
+    background-color: var(--mailtoui-modal-head-bg-color);
     clear: both;
     display: flex;
     min-width: 0;
-    padding: 10px 20px;
+    padding: var(--mailtoui-modal-head-padding-y) var(--mailtoui-modal-head-padding-x);
 }
 
 .mailtoui-modal-title {
-    color: #303131;
+    color: var(--mailtoui-modal-title-color);
     flex: 1;
-    font-family: sans-serif;
-    font-size: 120%;
-    font-weight: 700;
+    font-family: var(--mailtoui-modal-title-font-family);
+    font-size: var(--mailtoui-modal-title-font-size);
+    font-weight: var(--mailtoui-modal-title-font-weight);
     margin: 0;
     overflow: hidden;
     padding: 0;
@@ -65,20 +120,26 @@
     white-space: nowrap;
 }
 
+/* The close control is a button, reset to look like 1.x's link. */
 .mailtoui-modal-close {
-    color: #aaa;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    color: var(--mailtoui-modal-close-color-1);
     flex: initial;
-    font-size: 38px;
+    font-size: var(--mailtoui-modal-close-font-size);
     margin-left: 20px;
     position: relative;
     text-align: right;
     text-decoration: none;
-    top: -4px;
+    top: var(--mailtoui-modal-close-top);
 }
 
 .mailtoui-modal-close:focus,
 .mailtoui-modal-close:hover {
-    color: #000;
+    color: var(--mailtoui-modal-close-color-2);
     cursor: pointer;
     font-weight: 700;
     outline: 0;
@@ -86,11 +147,11 @@
 
 .mailtoui-modal-body {
     height: 100%;
-    padding: 20px;
+    padding: var(--mailtoui-modal-body-padding);
 }
 
 .mailtoui-button {
-    color: #333;
+    color: var(--mailtoui-button-color);
     text-decoration: none;
 }
 
@@ -99,25 +160,25 @@
 }
 
 .mailtoui-button:focus .mailtoui-button-content {
-    background-color: #555;
-    color: #fff;
+    background-color: var(--mailtoui-button-hover-bg-color);
+    color: var(--mailtoui-button-hover-color);
 }
 
 .mailtoui-button-content {
-    background-color: #fff;
-    border: none;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
-    margin-bottom: 20px;
+    background-color: var(--mailtoui-button-bg-color);
+    border: var(--mailtoui-button-border);
+    border-radius: var(--mailtoui-button-border-radius);
+    box-shadow: var(--mailtoui-button-box-shadow);
+    margin-bottom: var(--mailtoui-button-margin-bottom);
     overflow: hidden;
-    padding: 15px 20px;
+    padding: var(--mailtoui-button-padding-y) var(--mailtoui-button-padding-x);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .mailtoui-button-content:hover {
-    background-color: #555;
-    color: #fff;
+    background-color: var(--mailtoui-button-hover-bg-color);
+    color: var(--mailtoui-button-hover-color);
 }
 
 .mailtoui-button:last-child .mailtoui-button-content {
@@ -128,12 +189,30 @@
     display: inline-block;
     font-weight: 700;
     position: relative;
-    top: 4px;
+    top: var(--mailtoui-button-icon-top);
 }
 
+/* Inline <svg> icons in a custom modal template. */
 .mailtoui-button-icon svg {
-    height: 24px;
-    width: 24px;
+    height: var(--mailtoui-button-icon-height);
+    width: var(--mailtoui-button-icon-width);
+}
+
+/*
+ * The library's icons: an image used as a mask over the text color. Only this class gets
+ * the mask, so a custom template's inline <svg> icons never paint as solid blocks. The
+ * size has fallbacks, so a site's own stylesheet without the custom properties never
+ * gets 0x0 icons.
+ */
+.mailtoui-button-icon-mask {
+    background-color: currentColor;
+    display: inline-block;
+    height: var(--mailtoui-button-icon-height, 24px);
+    mask-image: var(--mailtoui-button-icon-image);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    width: var(--mailtoui-button-icon-width, 24px);
 }
 
 .mailtoui-button-text {
@@ -144,20 +223,20 @@
 }
 
 .mailtoui-copy {
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    border-radius: var(--mailtoui-button-border-radius);
+    box-shadow: var(--mailtoui-button-box-shadow);
     height: 59px;
-    margin-top: 20px;
+    margin-top: var(--mailtoui-email-margin-top);
     position: relative;
 }
 
 .mailtoui-button-copy {
-    background-color: #fff;
-    border: none;
-    border-bottom-left-radius: 8px;
-    border-top-left-radius: 8px;
+    background-color: var(--mailtoui-button-bg-color);
+    border: var(--mailtoui-button-copy-border);
+    border-bottom-left-radius: var(--mailtoui-button-border-radius);
+    border-top-left-radius: var(--mailtoui-button-border-radius);
     bottom: 21px;
-    color: #333;
+    color: var(--mailtoui-button-color);
     font-size: 100%;
     height: 100%;
     left: 0;
@@ -172,8 +251,8 @@
 
 .mailtoui-button-copy:focus,
 .mailtoui-button-copy:hover {
-    background-color: #555;
-    color: #fff;
+    background-color: var(--mailtoui-button-hover-bg-color);
+    color: var(--mailtoui-button-hover-color);
     cursor: pointer;
     outline: 0;
 }
@@ -181,8 +260,8 @@
 .mailtoui-button-copy-clicked,
 .mailtoui-button-copy-clicked:focus,
 .mailtoui-button-copy-clicked:hover {
-    background-color: #1f9d55;
-    color: #fff;
+    background-color: var(--mailtoui-success-bg-color);
+    color: var(--mailtoui-success-color);
 }
 
 .mailtoui-button-copy-clicked .mailtoui-button-icon,
@@ -195,17 +274,17 @@
 .mailtoui-button-copy-clicked .mailtoui-button-text,
 .mailtoui-button-copy-clicked:focus .mailtoui-button-text,
 .mailtoui-button-copy-clicked:hover .mailtoui-button-text {
-    color: #fff;
+    color: var(--mailtoui-success-color);
     top: 2px;
 }
 
 .mailtoui-email-address {
-    background-color: #d8dcdf;
+    background-color: var(--mailtoui-email-bg-color);
     border: none;
-    border-radius: 8px;
-    box-shadow: unset;
+    border-radius: var(--mailtoui-button-border-radius);
+    box-shadow: var(--mailtoui-email-box-shadow);
     box-sizing: border-box;
-    color: #48494a;
+    color: var(--mailtoui-email-color);
     font-size: 100%;
     height: 100%;
     overflow: hidden;
@@ -215,15 +294,20 @@
     width: 100%;
 }
 
+/* Without a copy button (plain HTTP), the address doesn't reserve its space. */
+.mailtoui-email-address.mailtoui-email-address-no-copy {
+    padding-left: 20px;
+}
+
 .mailtoui-brand {
-    color: #888;
-    font-size: 80%;
+    color: var(--mailtoui-brand-color);
+    font-size: var(--mailtoui-brand-font-size);
     margin-top: 20px;
     text-align: center;
 }
 
 .mailtoui-brand a {
-    color: #888;
+    color: var(--mailtoui-brand-color);
 }
 
 .mailtoui-brand a:focus,

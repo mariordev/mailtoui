@@ -12,24 +12,21 @@ describe('parseMailtoLink', () => {
         });
     });
 
-    test('leaves field values encoded', () => {
-        expect(parseMailtoLink('mailto:user2@example.com?body=Hello%20World!').body).toBe('Hello%20World!');
-    });
-
-    test('reads cc and bcc', () => {
-        const fields = parseMailtoLink('mailto:user4@example.com?cc=user1@example.com&bcc=user3@example.com');
-
-        expect(fields.cc).toBe('user1@example.com');
-        expect(fields.bcc).toBe('user3@example.com');
+    test('decodes field values', () => {
+        expect(parseMailtoLink('mailto:a@example.com?body=Hello%20World!').body).toBe('Hello World!');
     });
 
     test('decodes the email address', () => {
         expect(parseMailtoLink('mailto:a%40example.com').emailAddress).toBe('a@example.com');
     });
 
+    test('keeps an encoded "&" and "=" inside a body', () => {
+        expect(parseMailtoLink('mailto:a@example.com?body=Tom%20%26%20Jerry%20%3D%20fun').body).toBe('Tom & Jerry = fun');
+    });
+
     test('gives empty fields for a link with no query', () => {
-        expect(parseMailtoLink('mailto:user@example.com')).toEqual({
-            emailAddress: 'user@example.com',
+        expect(parseMailtoLink('mailto:a@example.com')).toEqual({
+            emailAddress: 'a@example.com',
             subject: '',
             cc: '',
             bcc: '',
@@ -37,11 +34,70 @@ describe('parseMailtoLink', () => {
         });
     });
 
-    test('keeps an encoded " & " inside a value', () => {
-        expect(parseMailtoLink('mailto:a@example.com?subject=Tom%20&%20Jerry&body=Hi').subject).toBe('Tom%20%26%20Jerry');
+    test('reads cc without a subject', () => {
+        const fields = parseMailtoLink('mailto:a@example.com?cc=c@example.com&bcc=b@example.com');
+
+        expect(fields.cc).toBe('c@example.com');
+        expect(fields.bcc).toBe('b@example.com');
+        expect(fields.subject).toBe('');
     });
 
-    test('gives undefined for a key with no value', () => {
-        expect(parseMailtoLink('mailto:a@example.com?cc').cc).toBeUndefined();
+    test('matches keys case-insensitively', () => {
+        expect(parseMailtoLink('mailto:a@example.com?Subject=Hi&CC=c@example.com')).toMatchObject({
+            subject: 'Hi',
+            cc: 'c@example.com'
+        });
+    });
+
+    test('merges to= fields and repeated address fields with commas', () => {
+        expect(parseMailtoLink('mailto:a@example.com?to=b@example.com&cc=c@example.com&cc=d@example.com')).toMatchObject({
+            emailAddress: 'a@example.com,b@example.com',
+            cc: 'c@example.com,d@example.com'
+        });
+    });
+
+    test('keeps "+" in an address literal', () => {
+        expect(parseMailtoLink('mailto:a+news@example.com?subject=1+1').emailAddress).toBe('a+news@example.com');
+        expect(parseMailtoLink('mailto:a@example.com?subject=1+1').subject).toBe('1+1');
+    });
+
+    test('keeps "#" as part of the last value', () => {
+        expect(parseMailtoLink('mailto:a@example.com?body=Item%20#3').body).toBe('Item #3');
+    });
+
+    test('skips empty pairs', () => {
+        expect(parseMailtoLink('mailto:a@example.com?').subject).toBe('');
+        expect(parseMailtoLink('mailto:a@example.com?subject=Hi&&body=Yo&').body).toBe('Yo');
+    });
+
+    test('skips other header fields without decoding them', () => {
+        expect(parseMailtoLink('mailto:a@example.com?in-reply-to=%3Cid@example.com%3E&subject=x').subject).toBe('x');
+        expect(() => parseMailtoLink('mailto:a@example.com?keywords=100%&subject=x')).not.toThrow();
+    });
+
+    test('gives an empty address for a link with only parameters', () => {
+        expect(parseMailtoLink('mailto:?subject=Hi').emailAddress).toBe('');
+    });
+
+    test('throws on a second subject or body', () => {
+        expect(() => parseMailtoLink('mailto:a@example.com?subject=a&subject=b')).toThrow('more than one "subject"');
+        expect(() => parseMailtoLink('mailto:a@example.com?body=a&body=b')).toThrow('more than one "body"');
+    });
+
+    test('throws on an unencoded " & " inside a value', () => {
+        expect(() => parseMailtoLink('mailto:a@example.com?body=Tom%20&%20Jerry')).toThrow('has no "="');
+        expect(() => parseMailtoLink('mailto:a@example.com?body=a%20&%20b%20&%20c')).toThrow('has no "="');
+    });
+
+    test('throws on a bare key', () => {
+        expect(() => parseMailtoLink('mailto:a@example.com?cc')).toThrow('"cc" has no "="');
+    });
+
+    test('throws on a stray "%"', () => {
+        expect(() => parseMailtoLink('mailto:a@example.com?subject=50%%20off')).toThrow(URIError);
+    });
+
+    test('throws on parameters with no "?" (issue #11)', () => {
+        expect(() => parseMailtoLink('mailto:test@mail.com&subject=Hello')).toThrow('parameters must follow "?"');
     });
 });

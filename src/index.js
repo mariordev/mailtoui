@@ -6,20 +6,17 @@
  *
  * Importing this module has no side effects: nothing touches the document until run().
  */
-import { embedModal, embedStyleTag, listenForEvents } from './modal.js';
-import { applyOptions } from './options.js';
+import { applyRunOptions } from './modal.js';
+import { resolveOptions } from './options.js';
 
 /**
- * Let's kick things off.
+ * Start MailtoUI, or apply new options. Safe to call any number of times (React
+ * StrictMode, SPA remounts): each call takes its options fresh from the defaults, and the
+ * modal is built at the first mailto link click.
  *
- * @param {Object}  options     An object containing user options.
+ * @param {Object}  [userOptions]   The options to use.
  */
-export function run(options = {}) {
-    applyOptions(options);
-
-    embedModal();
-
-    embedStyleTag();
-
-    listenForEvents();
+export function run(userOptions) {
+    // Every throw comes before any state changes.
+    applyRunOptions(resolveOptions(userOptions));
 }

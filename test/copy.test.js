@@ -1,35 +1,57 @@
 import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { run } from '../src/index.js';
-import { addMailtoLink } from './dom-helpers.js';
+import { copyEmailAddress } from '../src/modal.js';
+import { addMailtoLink, closeOpenModal } from './dom-helpers.js';
 
 let link;
+const byId = (id) => document.getElementById(id);
 
 beforeAll(() => {
-    // 1.x copies with execCommand, which jsdom doesn't implement.
-    Object.defineProperty(document, 'execCommand', { configurable: true, writable: true, value: vi.fn(() => true) });
     link = addMailtoLink('mailto:a@example.com');
-    run();
+    run({ buttonTextCopyAction: 'Copiado!' });
 });
 
 afterEach(() => {
+    closeOpenModal();
     vi.useRealTimers();
 });
 
-// Issue #20: the copy button threw a ReferenceError on undeclared variables in strict mode.
-test('the copy button shows "Copied!" and then restores its text', () => {
+// Issue #20: the copy button threw a ReferenceError on undeclared variables.
+test('a copy writes the address, shows the copied state, and then restores the button', async () => {
     vi.useFakeTimers();
     link.click();
-    const copyEvents = vi.fn();
-    document.getElementById('mailtoui-email-address').addEventListener('copy', copyEvents);
-    const buttonText = document.getElementById('mailtoui-button-text-copy');
+    const onCopy = vi.fn();
+    document.addEventListener('mailtoui:copy', onCopy);
+    const iconSpan = byId('mailtoui-button-icon-copy');
+    const iconSpanBefore = iconSpan.outerHTML;
 
-    document.getElementById('mailtoui-button-copy').click();
+    byId('mailtoui-button-copy').click();
+    await vi.waitFor(() => expect(byId('mailtoui-button-text-copy').textContent).toBe('Copiado!'));
 
-    expect(document.execCommand).toHaveBeenCalledWith('copy');
-    expect(copyEvents).toHaveBeenCalledTimes(1);
-    expect(buttonText.textContent).toBe('Copied!');
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('a@example.com');
+    expect(globalThis.lastClickDefaultPrevented).toBe(true);
+    expect(onCopy).toHaveBeenCalledTimes(1);
+    expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(true);
 
     vi.advanceTimersByTime(600);
 
-    expect(buttonText.textContent).toBe('Copy');
+    expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
+    expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(false);
+    expect(iconSpan.outerHTML).toBe(iconSpanBefore);
+    document.removeEventListener('mailtoui:copy', onCopy);
+});
+
+test('a rejected copy shows no copied state and fires no event', async () => {
+    link.click();
+    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));
+    const onCopy = vi.fn();
+    document.addEventListener('mailtoui:copy', onCopy);
+
+    await expect(
+        copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'))
+    ).rejects.toThrow('Denied');
+
+    expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
+    expect(onCopy).not.toHaveBeenCalled();
+    document.removeEventListener('mailtoui:copy', onCopy);
 });
