@@ -58,7 +58,7 @@ Pass options to `run()`, or, with the script tag, as JSON in its `data-options` 
 run({ autoClose: false, buttonTextCopy: 'Copy address' });
 ```
 
-An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed.
+An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed. An option passed as `undefined` keeps its default.
 
 With `defer`, an inline script after the tag runs before MailtoUI has loaded. Put your options in `data-options` instead, or call `MailtoUI.run({...})` from a `DOMContentLoaded` listener.
 
@@ -165,6 +165,7 @@ Use the classes the stylesheet styles, and give the dialog element `role="dialog
 - **Load the library once per page.** With Turbo, htmx boost, or Astro view transitions, which re-run `<body>` scripts on every visit, put the script tag in `<head>` with `defer`.
 - **Script loaders** that run the tag without a current script (Cloudflare Rocket Loader, WordPress delay-JS plugins) stop it with an error, and `MailtoUI` stays undefined. Exclude the tag from the loader (for example with `data-cfasync="false"`) or use the npm package.
 - **Content Security Policy:** `style-src` must allow the embedded `<style>` element (or ship your own stylesheet), and `img-src` must allow `data:` for the default icons, plus the origin of any custom icon. Trusted Types enforcement isn't supported.
+- **Outlook** opens without the link's cc and bcc, since its compose page documents no way to pass them.
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
 - **Routers:** navigating away while the modal is open (browser back or forward) leaves the next page unscrollable until the first click or key press. A router that swaps `<head>` removes the embedded styles until the next click or key press.
 - **TypeScript:** no type declarations ship, so add `declare module 'mailtoui'`.

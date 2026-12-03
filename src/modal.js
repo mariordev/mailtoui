@@ -192,7 +192,8 @@ function onDocumentClick(event) {
         return;
     }
 
-    if (target.closest('.' + currentOptions.linkClass) === null) {
+    // Another handler (a router, analytics) already took this click.
+    if (event.defaultPrevented || target.closest('.' + currentOptions.linkClass) === null) {
         return;
     }
 
@@ -238,10 +239,11 @@ function onModalClick(event, target) {
     if (copyButton !== null) {
         // Never submits a form around a custom template.
         event.preventDefault();
-        copyEmailAddress(
-            copyButton,
-            modal.querySelector(idSelector('-button-text-copy')),
-            modal.querySelector(idSelector('-email-address'))
+        const emailElement = modal.querySelector(idSelector('-email-address'));
+        // The write rejects in a cross-origin iframe without clipboard-write, or when the
+        // user denies it; selecting the address leaves copying it by hand one keystroke.
+        copyEmailAddress(copyButton, modal.querySelector(idSelector('-button-text-copy')), emailElement).catch(() =>
+            window.getSelection().selectAllChildren(emailElement)
         );
     }
 }

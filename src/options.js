@@ -59,6 +59,10 @@ export function resolveOptions(userOptions) {
         if (!Object.hasOwn(defaultOptions, name)) {
             throw new Error(`MailtoUI: unknown option "${name}".`);
         }
+        // As in 1.x, so run({ title: config.title }) with no title set keeps the default.
+        if (value === undefined) {
+            continue;
+        }
         if (typeof value !== typeof defaultOptions[name]) {
             throw new Error(
                 `MailtoUI: the "${name}" option must be a ${typeof defaultOptions[name]}, not ${describeValue(value)}.`
@@ -69,7 +73,7 @@ export function resolveOptions(userOptions) {
 
     if (!linkClassPattern.test(resolvedOptions.linkClass)) {
         throw new Error(
-            `MailtoUI: the "linkClass" option must be a CSS class name (a letter or underscore, then letters, digits, "-" or "_"), not "${resolvedOptions.linkClass}".`
+            `MailtoUI: the "linkClass" option must be a CSS class name (a letter or underscore, then letters, digits, "-", or "_"), not "${resolvedOptions.linkClass}".`
         );
     }
 
@@ -107,7 +111,7 @@ function resolveIconUrl(name, value) {
     }
 
     if (!allowedIconProtocols.includes(url.protocol)) {
-        throw new Error(`MailtoUI: the "${name}" option must be an http:, https: or data: URL, not ${url.protocol}`);
+        throw new Error(`MailtoUI: the "${name}" option must be an http:, https:, or data: URL, not ${url.protocol}`);
     }
     // An unencoded # (as in fill="#fff") would cut the image off at the fragment.
     if (url.protocol === 'data:' && url.hash !== '') {
@@ -130,7 +134,12 @@ export function readOptionsFromScript(scriptElement) {
         return {};
     }
 
-    const parsedOptions = JSON.parse(optionsJson);
+    let parsedOptions;
+    try {
+        parsedOptions = JSON.parse(optionsJson);
+    } catch (error) {
+        throw new Error(`MailtoUI: data-options isn't valid JSON: ${error.message}`, { cause: error });
+    }
 
     if (!isPlainObject(parsedOptions)) {
         throw new Error(`MailtoUI: data-options must be a JSON object, not ${describeValue(parsedOptions)}.`);
@@ -180,5 +189,9 @@ function describeValue(value) {
     if (Array.isArray(value)) {
         return 'an array';
     }
-    return `a ${typeof value}`;
+    if (value === undefined) {
+        return 'undefined';
+    }
+    const type = typeof value;
+    return `${type === 'object' ? 'an' : 'a'} ${type}`;
 }

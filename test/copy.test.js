@@ -41,6 +41,15 @@ test('a copy writes the address, shows the copied state, and then restores the b
     document.removeEventListener('mailtoui:copy', onCopy);
 });
 
+test('a rejected copy selects the address, so it can be copied by hand', async () => {
+    link.click();
+    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));
+
+    byId('mailtoui-button-copy').click();
+
+    await vi.waitFor(() => expect(window.getSelection().toString()).toBe('a@example.com'));
+});
+
 test('a rejected copy shows no copied state and fires no event', async () => {
     link.click();
     navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));

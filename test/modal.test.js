@@ -95,6 +95,16 @@ describe('opening', () => {
         expect(byId('mailtoui-email-address').textContent).toBe('wrapped@example.com');
     });
 
+    test('a link click another handler already prevented is left alone', () => {
+        const claimClick = (event) => event.preventDefault();
+        window.addEventListener('click', claimClick, { capture: true });
+
+        link.click();
+
+        expect(modal().style.display).toBe('none');
+        window.removeEventListener('click', claimClick, { capture: true });
+    });
+
     test('a link with the class but another href is left alone', () => {
         const pageLink = document.createElement('a');
         pageLink.className = 'mailtoui';

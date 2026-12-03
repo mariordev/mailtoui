@@ -30,7 +30,7 @@ export function parseMailtoLink(href) {
     const texts = { subject: undefined, body: undefined };
 
     if (addressPart !== '') {
-        addresses.to.push(decodeURIComponent(addressPart));
+        addresses.to.push(decodeMailtoValue(addressPart, href));
     }
 
     for (const pair of query.split('&')) {
@@ -50,7 +50,7 @@ export function parseMailtoLink(href) {
         const rawValue = pair.slice(separatorIndex + 1);
 
         if (addressFieldNames.includes(key)) {
-            const value = decodeURIComponent(rawValue);
+            const value = decodeMailtoValue(rawValue, href);
             if (value !== '') {
                 addresses[key].push(value);
             }
@@ -59,7 +59,7 @@ export function parseMailtoLink(href) {
             if (texts[key] !== undefined) {
                 throw new Error(`Invalid mailto link: "${href}" has more than one "${key}".`);
             }
-            texts[key] = decodeURIComponent(rawValue);
+            texts[key] = decodeMailtoValue(rawValue, href);
         }
     }
 
@@ -70,4 +70,15 @@ export function parseMailtoLink(href) {
         bcc: addresses.bcc.join(','),
         body: texts.body ?? ''
     };
+}
+
+// A bare URIError names neither MailtoUI nor the link at fault.
+function decodeMailtoValue(rawValue, href) {
+    try {
+        return decodeURIComponent(rawValue);
+    } catch (error) {
+        throw new Error(`Invalid mailto link: "${href}" has a "%" that isn't an escape; write a literal "%" as %25.`, {
+            cause: error
+        });
+    }
 }

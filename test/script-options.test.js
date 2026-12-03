@@ -22,7 +22,9 @@ test('gives {} when the script element has no options', () => {
 });
 
 test('throws on malformed JSON (issue #10)', () => {
-    expect(() => readOptionsFromScript(scriptWithOptions('{ "autoClose": false; }'))).toThrow(SyntaxError);
+    expect(() => readOptionsFromScript(scriptWithOptions('{ "autoClose": false; }'))).toThrow(
+        "MailtoUI: data-options isn't valid JSON"
+    );
 });
 
 test("throws on JSON that isn't an object", () => {

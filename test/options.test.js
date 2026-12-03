@@ -13,6 +13,11 @@ describe('resolveOptions', () => {
 
     test('throws on a wrong type', () => {
         expect(() => resolveOptions({ autoClose: 'false' })).toThrow('"autoClose" option must be a boolean');
+        expect(() => resolveOptions({ title: {} })).toThrow('must be a string, not an object.');
+    });
+
+    test('an option passed as undefined keeps its default', () => {
+        expect(resolveOptions({ title: undefined }).title).toBe('Compose new email with');
     });
 
     test("throws on an argument that isn't a plain object", () => {
@@ -50,7 +55,7 @@ describe('icon options', () => {
 
     test('throw on a javascript: URL', () => {
         expect(() => resolveOptions({ buttonIconCopy: 'javascript:alert(1)' })).toThrow(
-            '"buttonIconCopy" option must be an http:, https: or data: URL'
+            '"buttonIconCopy" option must be an http:, https:, or data: URL'
         );
     });
 
