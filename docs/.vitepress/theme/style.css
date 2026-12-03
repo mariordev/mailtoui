@@ -73,6 +73,23 @@
 }
 
 /*
+ * The heading's first line needs about 616px, and VitePress gives the text half 592px, so
+ * one word wrapped onto a third line. The demo beside it is far narrower than its half, so
+ * it gives up the room. Balanced wrapping covers the widths where three lines remain, so no
+ * word sits alone. One more class than VitePress's scoped rules, so these win.
+ */
+.VPHero .text {
+    text-wrap: balance;
+}
+
+@media (min-width: 960px) {
+    .VPHero.has-image .container .main,
+    .VPHero.has-image .container .text {
+        max-width: 640px;
+    }
+}
+
+/*
  * Narrow screens: VitePress puts the hero image above the text in a fixed square, made for
  * a picture. The demo reads after the text, at its own height.
  */
