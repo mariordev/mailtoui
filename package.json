@@ -1,8 +1,7 @@
 {
     "name": "mailtoui",
     "description": "A simple way to enhance your mailto links with a convenient user interface.",
-    "version": "2.0.0-dev",
-    "private": true,
+    "version": "2.0.0",
     "type": "module",
     "homepage": "https://github.com/mariordev/mailtoui#readme",
     "author": {

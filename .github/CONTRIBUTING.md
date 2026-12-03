@@ -6,7 +6,6 @@ If you'd like to contribute to this project, please first discuss with me the ch
 
 Please note there's a code of conduct, please follow it in all your interactions with this project.
 
-
 ## Pull Requests
 
 Ask first before working on any feature. It's never fun for either party to decline a pull request after you've invested time and effort working on it. I ask contributors that you first [submit your proposed change as an issue](https://github.com/mariordev/mailtoui/issues) to discuss what you have in mind.
@@ -14,7 +13,6 @@ Ask first before working on any feature. It's never fun for either party to decl
 If you work on any part of the project, please ensure there are no dependencies injected into the library. One of the goals of MailtoUI is to be lean and have no dependencies to worry about.
 
 Please do not use CSS nesting. While it does make code more compact, or even look "more advanced", it also makes code a bit harder to read, in my opinion. Call me old school, but I prefer the more verbose traditional syntax which makes code more readable and easier to follow.
-
 
 ## Coding Standards
 
@@ -40,7 +38,6 @@ npm run dev
 npm test
 ```
 
-
 ## Code of Conduct
 
 ### Pledge
@@ -57,21 +54,21 @@ orientation.
 Examples of behavior that contributes to creating a positive environment
 include:
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the end-users of this project
-* Showing empathy towards other developers and/or community members
+- Using welcoming and inclusive language
+- Being respectful of differing viewpoints and experiences
+- Gracefully accepting constructive criticism
+- Focusing on what is best for the end-users of this project
+- Showing empathy towards other developers and/or community members
 
 Examples of unacceptable behavior by participants include:
 
-* The use of sexualized language or imagery and unwelcome sexual attention or
-advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic
+- The use of sexualized language or imagery and unwelcome sexual attention or
+  advances
+- Trolling, insulting/derogatory comments, and personal or political attacks
+- Public or private harassment
+- Publishing others' private information, such as a physical or electronic
   address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
+- Other conduct which could reasonably be considered inappropriate in a
   professional setting
 
 ### Responsibilities

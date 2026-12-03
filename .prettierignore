@@ -2,5 +2,3 @@ dist
 package-lock.json
 # Stored minified on purpose, exactly as 1.x rendered it.
 src/modal.html
-# Until the docs are rewritten for 2.0.
-*.md
