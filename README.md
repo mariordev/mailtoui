@@ -1,8 +1,4 @@
-<p align="center">
-    <a href="https://mailtoui.com">
-       <img src="https://mailtoui.com/assets/img/heading.jpg" alt="MailtoUI">
-    </a>
-</p>
+<h1 align="center">MailtoUI</h1>
 
 <p align="center">A simple way to enhance your mailto links with a convenient user interface.</p>
 
@@ -10,7 +6,6 @@
 	<a href="https://github.com/mariordev/mailtoui/releases"><img src="https://img.shields.io/npm/v/mailtoui.svg" alt="Latest release"></a>
 	<a href="https://www.npmjs.com/package/mailtoui"><img src="https://img.shields.io/npm/dt/mailtoui.svg" alt="Total downloads"></a>
 	<a href="https://github.com/mariordev/mailtoui/blob/master/LICENSE"><img src="https://img.shields.io/github/license/mariordev/mailtoui.svg" alt="License"></a>
-	<a href="https://twitter.com/intent/tweet?text=Check%20this%20out!%20&url=https%3A%2F%2Fmailtoui.com"><img src="https://img.shields.io/twitter/url/https/mailtoui.com.svg?style=social" alt="Share on Twitter"></a>
 </p>
 
 ## Introduction
@@ -48,7 +43,7 @@ That's it! Your mailto link is now using MailtoUI. Refresh your page and try it 
 
 ## Documentation
 
-For full documentation, visit [mailtoui.com](https://mailtoui.com).
+The full documentation, every option included, is moving into this README for 2.0.
 
 ## Contributing
 

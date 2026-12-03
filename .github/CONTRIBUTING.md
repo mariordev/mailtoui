@@ -13,12 +13,12 @@ Ask first before working on any feature. It's never fun for either party to decl
 
 If you work on any part of the project, please ensure there are no dependencies injected into the library. One of the goals of MailtoUI is to be lean and have no dependencies to worry about.
 
-Please do not use nested CSS/SCSS syntax. While it does make code more compact, or even look "more advanced", it also makes code a bit harder to read, in my opinion. Call me old school, but I prefer the more verbose traditional syntax which makes code more readable and easier to follow.
+Please do not use CSS nesting. While it does make code more compact, or even look "more advanced", it also makes code a bit harder to read, in my opinion. Call me old school, but I prefer the more verbose traditional syntax which makes code more readable and easier to follow.
 
 
 ## Coding Standards
 
-MailtoUI coding standards are defined in [.eslintrc](https://github.com/mariordev/mailtoui/blob/master/.eslintrc).
+MailtoUI coding standards are defined in [eslint.config.js](https://github.com/mariordev/mailtoui/blob/master/eslint.config.js) and [.prettierrc.json](https://github.com/mariordev/mailtoui/blob/master/.prettierrc.json).
 
 To check your code against these standards:
 
@@ -29,7 +29,15 @@ npm run lint
 To automatically fix any violations to these standards in your code:
 
 ```
-npm run lint --fix
+npm run lint -- --fix
+npm run format
+```
+
+To work on MailtoUI with the demo page, and to run the tests:
+
+```
+npm run dev
+npm test
 ```
 
 

@@ -7,7 +7,7 @@ export default [
     js.configs.recommended,
     prettier,
     {
-        files: ['src/**/*.js', 'demo/**/*.js', 'test/setup.js', 'test/**/*.test.js'],
+        files: ['src/**/*.js', 'demo/**/*.js', 'test/**/*.js'],
         languageOptions: { globals: globals.browser }
     },
     {

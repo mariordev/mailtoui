@@ -1,41 +1,49 @@
 <!doctype html>
-<html lang="en" class="smooth-scroll">
+<html lang="en">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Quick Demo</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss/dist/tailwind.min.css">
-        <style type="text/css">.smooth-scroll {scroll-behavior: smooth;}</style>
-        <link rel="stylesheet" href="./demo-min.css">
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MailtoUI demo</title>
+        <link rel="stylesheet" href="./demo.css" />
+        <link id="dark-theme" rel="stylesheet" href="./dark-theme.css" disabled />
+        <script type="module">
+            import { run } from '/src/index.js';
+
+            run({
+                buttonTextCopy: 'Copia',
+                buttonIconCopy: '/demo/bear.svg',
+                buttonTextCopyAction: 'Copiado!',
+                autoClose: false,
+                disableOnMobile: true
+            });
+        </script>
+        <script type="module" src="./demo-page.js"></script>
     </head>
     <body>
-        <div id="app" class="max-w-sm mx-auto py-32">
-            <h1 class="text-3xl mb-12">MailtoUI.js Quick Demo</h1>
+        <main class="demo">
+            <h1>MailtoUI demo</h1>
+            <p class="demo-note">Loads the source as an ES module, as a bundler would.</p>
 
-            <p class="mb-8">
-                <a class="mailtoui text-blue-600 underline" href="mailto:user1@example.com,user2@example.com?subject=Hello!">
-                    Mailto link with subject
-                </a>
-            </p>
+            <div id="links">
+                <p>
+                    <a class="mailtoui" href="mailto:user1@example.com,user2@example.com?subject=Hello!"
+                        >Mailto link with subject</a
+                    >
+                </p>
+                <p>
+                    <a class="mailtoui" href="mailto:user2@example.com?body=Hello World!">Mailto link with body</a>
+                </p>
+                <p>
+                    <a class="mailtoui" href="mailto:user4@example.com?cc=user1@example.com">Mailto link with cc</a>
+                </p>
+            </div>
 
-            <p class="mb-8">
-                <a class="mailtoui text-blue-600 underline" href="mailto:user2@example.com?body=Hello World!">
-                    Mailto link with body
-                </a>
-            </p>
+            <div class="demo-controls">
+                <label><input id="theme-switch" type="checkbox" /> Dark theme</label>
+                <button id="add-link" type="button">Add a mailto link</button>
+            </div>
 
-            <p class="mb-8">
-                <a class="mailtoui text-blue-600 underline" :href="mailtoHref">
-                    {{ emailDisplay }}
-                </a>
-                <span class="text-gray-600"> - Created in Vue</span>
-            </p>
-        </div>
-        
-        <!-- Toggle commenting the next two lines to load MailtoUI.js via script tag or Vue -->
-
-        <!-- <script src="../src/js/mailtoui.js" data-options='{ "buttonText1": "Gmail", "autoClose": true, "disableOnMobile": true }'></script> -->
-        <script src="./demo-min.js"></script>
+            <div class="demo-spacer"></div>
+        </main>
     </body>
 </html>

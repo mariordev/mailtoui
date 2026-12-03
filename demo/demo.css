@@ -1,0 +1,46 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.demo {
+    margin: 0 auto;
+    max-width: 24rem;
+    padding: 8rem 1rem;
+}
+
+.demo h1 {
+    font-size: 1.875rem;
+    font-weight: 400;
+    margin: 0 0 3rem;
+}
+
+.demo p {
+    margin: 0 0 2rem;
+}
+
+.demo a {
+    color: #2563eb;
+}
+
+.demo-note {
+    color: #4b5563;
+}
+
+.demo-controls {
+    border-top: 1px solid #d1d5db;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 2rem;
+}
+
+/* Tall enough to scroll, so a close that loses the scroll position shows. */
+.demo-spacer {
+    height: 150vh;
+}

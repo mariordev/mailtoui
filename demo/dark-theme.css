@@ -1,4 +1,4 @@
-/* Dark Theme: Sample CSS to overrie the look of MailtoUI */
+/* Dark theme: sample CSS that overrides the look of MailtoUI with plain class overrides, so it applies to 1.x and 2.0 alike. */
 
 .mailtoui-modal {
     background-color: #cbd5e0;

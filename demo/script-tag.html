@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MailtoUI demo: script tag</title>
+        <link rel="stylesheet" href="./demo.css" />
+        <link id="dark-theme" rel="stylesheet" href="./dark-theme.css" disabled />
+        <script
+            defer
+            src="/dist/mailtoui-min.js"
+            data-options='{ "buttonTextCopy": "Copia", "buttonIconCopy": "/demo/bear.svg", "buttonTextCopyAction": "Copiado!", "autoClose": false, "disableOnMobile": true }'
+        ></script>
+        <script defer src="./demo-page.js"></script>
+    </head>
+    <body>
+        <main class="demo">
+            <h1>MailtoUI demo: script tag</h1>
+            <p class="demo-note">
+                Loads the script-tag build (run <code>npm run build</code> first) with <code>defer</code> and options in
+                <code>data-options</code>.
+            </p>
+
+            <div id="links">
+                <p>
+                    <a class="mailtoui" href="mailto:user1@example.com,user2@example.com?subject=Hello!"
+                        >Mailto link with subject</a
+                    >
+                </p>
+                <p>
+                    <a class="mailtoui" href="mailto:user2@example.com?body=Hello World!">Mailto link with body</a>
+                </p>
+                <p>
+                    <a class="mailtoui" href="mailto:user4@example.com?cc=user1@example.com">Mailto link with cc</a>
+                </p>
+            </div>
+
+            <div class="demo-controls">
+                <label><input id="theme-switch" type="checkbox" /> Dark theme</label>
+                <button id="add-link" type="button">Add a mailto link</button>
+            </div>
+
+            <div class="demo-spacer"></div>
+        </main>
+    </body>
+</html>
