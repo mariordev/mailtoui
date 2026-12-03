@@ -65,7 +65,8 @@ export function applyOptions(userOptions) {
     }
 
     for (const name in options) {
-        if (Object.hasOwn(userOptions, name)) {
+        // 1.x round-tripped the options through JSON, which dropped undefined values.
+        if (Object.hasOwn(userOptions, name) && userOptions[name] !== undefined) {
             options[name] = sanitizeUserOption(name, userOptions[name]);
         }
     }

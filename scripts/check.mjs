@@ -6,7 +6,11 @@ const results = [];
 
 for (const step of steps) {
     // Every step runs even after a failure, so one run reports them all.
-    const { status } = spawnSync('npm', ['run', step], { stdio: 'inherit' });
+    // Through a shell, which finds npm.cmd on Windows. The arguments are fixed, never user input.
+    const { status, error } = spawnSync('npm', ['run', step], { stdio: 'inherit', shell: true });
+    if (error) {
+        console.error(`Couldn't run "npm run ${step}": ${error.message}`);
+    }
     results.push({ step, passed: status === 0 });
 }
 

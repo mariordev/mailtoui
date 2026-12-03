@@ -2,7 +2,17 @@ import { beforeAll, expect, test } from 'vitest';
 import { run } from '../src/index.js';
 
 beforeAll(() => {
-    run({ title: '<b>Write</b> with', buttonText1: 'Gmail', buttonTextCopy: 'Copia', autoClose: false });
+    run({
+        title: '<b>Write</b> with',
+        buttonText1: 'Gmail',
+        buttonText3: undefined,
+        buttonTextCopy: 'Copia',
+        autoClose: false
+    });
+});
+
+test('an option passed as undefined keeps its default', () => {
+    expect(document.getElementById('mailtoui-button-text-3').textContent).toBe('Yahoo in browser');
 });
 
 test('options passed to run() fill the modal', () => {
