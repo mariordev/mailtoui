@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { createMarkdownRenderer, defineConfig } from 'vitepress';
+import { createMarkdownRenderer, defineConfig, disposeMdItInstance } from 'vitepress';
 import packageJson from '../../package.json' with { type: 'json' };
 
 const repositoryUrl = 'https://github.com/mariordev/mailtoui';
@@ -62,36 +62,49 @@ const markdownOptions = {
     }
 };
 
-const docsRenderer = await createMarkdownRenderer(path.resolve(import.meta.dirname, '..'), markdownOptions, base);
-
 /**
- * A version's sidebar, from its page's top-level sections as the page itself parses them,
+ * Each version's sidebar, from its page's top-level sections as the page itself parses them,
  * so every entry carries the id the page gives that heading: the build checks links, not
  * anchors, and a list read any other way could point nowhere.
  *
- * @param {String}  version     The version's folder, as in v2.
- * @return {Object[]}           The sidebar.
+ * VitePress keeps one renderer per process and hands it to whoever asks first. Releasing it
+ * before means a dev server reload can't give us the renderer of the previous config, and
+ * releasing it after means VitePress builds the pages with its own, logger and all.
+ *
+ * @param {String[]}  versions    The versions' folders, as in v2.
+ * @return {Object}               Each version's sidebar, by its path, as in /v2/.
  */
-function versionSidebar(version) {
-    const relativePath = `${version}/README.md`;
-    const source = readFileSync(path.resolve(import.meta.dirname, '..', relativePath), 'utf8');
-    const tokens = docsRenderer.parse(source, { relativePath });
-    const items = tokens.flatMap((token, index) => {
-        if (token.type !== 'heading_open' || token.tag !== 'h2') {
-            return [];
-        }
+async function readVersionSidebars(versions) {
+    disposeMdItInstance();
+    const docsRenderer = await createMarkdownRenderer(path.resolve(import.meta.dirname, '..'), markdownOptions, base);
+    const sidebars = {};
 
-        const text = tokens[index + 1].children
-            .filter((child) => child.type === 'text' || child.type === 'code_inline')
-            .map((child) => child.content)
-            .join('')
-            // The anchor plugin adds its permalink's own text after the heading's.
-            .trim();
+    for (const version of versions) {
+        const relativePath = `${version}/README.md`;
+        const source = readFileSync(path.resolve(import.meta.dirname, '..', relativePath), 'utf8');
+        const tokens = docsRenderer.parse(source, { relativePath });
+        const items = tokens.flatMap((token, index) => {
+            if (token.type !== 'heading_open' || token.tag !== 'h2') {
+                return [];
+            }
 
-        return [{ text, link: `/${version}/#${token.attrGet('id')}` }];
-    });
+            const text = tokens[index + 1].children
+                .filter((child) => child.type === 'text' || child.type === 'code_inline')
+                .map((child) => child.content)
+                .join('')
+                // The anchor plugin adds its permalink's own text after the heading's.
+                .trim();
 
-    return [{ text: `MailtoUI ${version.slice(1)}.x`, items }];
+            // The theme renders sidebar text as HTML, and these tokens are already unescaped.
+            return [{ text: docsRenderer.utils.escapeHtml(text), link: `/${version}/#${token.attrGet('id')}` }];
+        });
+
+        sidebars[`/${version}/`] = [{ text: `MailtoUI ${version.slice(1)}.x`, items }];
+    }
+
+    disposeMdItInstance();
+
+    return sidebars;
 }
 
 export default defineConfig({
@@ -144,10 +157,7 @@ export default defineConfig({
             { text: 'npm', link: 'https://www.npmjs.com/package/mailtoui' }
         ],
         socialLinks: [{ icon: 'github', link: repositoryUrl }],
-        sidebar: {
-            '/v2/': versionSidebar('v2'),
-            '/v1/': versionSidebar('v1')
-        },
+        sidebar: await readVersionSidebars(['v2', 'v1']),
         outline: { level: [2, 3], label: 'On this page' },
         search: { provider: 'local' },
         footer: {

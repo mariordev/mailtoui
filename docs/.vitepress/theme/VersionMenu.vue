@@ -1,7 +1,8 @@
 <script setup>
 // VitePress doesn't export its nav group, but this version is pinned exactly, so the path
 // can't move under us. Reusing it keeps the menu identical to the rest of the nav bar, in
-// the bar, its overflow menu, and the phone menu alike.
+// the bar, its overflow menu, and the phone menu alike. A moved file fails the site build;
+// renamed props wouldn't, so a VitePress bump checks this menu in all three places.
 import { useRoute } from 'vitepress';
 import VPNavMenuGroup from 'vitepress/dist/client/theme-default/components/VPNavMenuGroup.vue';
 import { computed } from 'vue';
