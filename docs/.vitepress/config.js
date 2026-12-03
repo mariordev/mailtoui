@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vitepress';
 import packageJson from '../../package.json' with { type: 'json' };
@@ -55,13 +56,16 @@ function pointRepositoryLinksAtSite(state) {
 }
 
 /**
- * A version's sidebar, from its page's top-level sections.
+ * A version's sidebar, from its page's top-level sections, so a renamed or removed heading
+ * can't leave an entry pointing nowhere: the build checks links, not anchors.
  *
- * @param {String}      version     The version's folder, as in /v2/.
- * @param {String[]}    sections    The section headings, as written in its README.md.
- * @return {Object[]}               The sidebar.
+ * @param {String}  version     The version's folder, as in v2.
+ * @return {Object[]}           The sidebar.
  */
-function versionSidebar(version, sections) {
+function versionSidebar(version) {
+    const markdown = readFileSync(path.resolve(import.meta.dirname, `../${version}/README.md`), 'utf8');
+    const sections = [...markdown.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim());
+
     return [
         {
             text: `MailtoUI ${version.slice(1)}.x`,
@@ -94,7 +98,6 @@ export default defineConfig({
             }
         ],
         ['meta', { property: 'og:type', content: 'website' }],
-        ['meta', { property: 'og:url', content: siteUrl }],
         ['meta', { property: 'og:title', content: 'MailtoUI' }],
         ['meta', { property: 'og:description', content: packageJson.description }],
         ['meta', { property: 'og:image', content: `${siteUrl}unfurl.jpg` }],
@@ -123,26 +126,8 @@ export default defineConfig({
         ],
         socialLinks: [{ icon: 'github', link: repositoryUrl }],
         sidebar: {
-            '/v2/': versionSidebar('v2', [
-                'Installation',
-                'Options',
-                'Events',
-                'Theming',
-                'Custom modal template',
-                'Good to know',
-                'Upgrading from 1.x'
-            ]),
-            '/v1/': versionSidebar('v1', [
-                'What is MailtoUI?',
-                'Installation',
-                'Usage',
-                'Options',
-                'Custom CSS',
-                'Events',
-                'URI scheme',
-                'Accessibility and responsiveness',
-                'Examples'
-            ])
+            '/v2/': versionSidebar('v2'),
+            '/v1/': versionSidebar('v1')
         },
         outline: { level: [2, 3], label: 'On this page' },
         search: { provider: 'local' },

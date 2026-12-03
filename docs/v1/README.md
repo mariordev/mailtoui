@@ -39,14 +39,12 @@ Alternatively, [download mailtoui-min.js](https://cdn.jsdelivr.net/npm/mailtoui@
 
 ### Loading MailtoUI at the top
 
-To load MailtoUI at the top of your page, add the `defer` **or** `async=false` attribute to the script tag. Either one defers MailtoUI until the page has been parsed.
+To load MailtoUI at the top of your page, add the `defer` attribute to the script tag, which runs MailtoUI once the page has been parsed.
 
 ```html
 <head>
     ...
     <script src="your/path/to/mailtoui-min.js" defer></script>
-    <!-- OR -->
-    <script src="your/path/to/mailtoui-min.js" async="false"></script>
 </head>
 ```
 
@@ -146,7 +144,7 @@ Use the `linkClass` option to change the class that attaches mailto links to Mai
 <script src="mailtoui-min.js" data-options='{ "linkClass": "superhero" }'></script>
 ```
 
-If you set a custom link class, use the same class on your mailto links. For example, with `linkClass` set to `superhero`, your mailto links must have the class `superhero`, as shown above.
+If you set a custom link class, use the same class on your mailto links. For example, with `linkClass` set to `superhero`, your mailto links must have the class `superhero`, as in the example.
 
 ### buttonText options
 
@@ -168,7 +166,7 @@ The URL can be absolute or relative. An absolute URL must be on your own domain:
 
 ### Setting options at run time
 
-When running MailtoUI manually, pass any of the options above as a JavaScript object to the MailtoUI `run()` method.
+When running MailtoUI manually, pass any of these options as a JavaScript object to the MailtoUI `run()` method.
 
 ```js
 const MailtoUI = require('path/to/your/node_modules/mailtoui/dist/mailtoui-min.js');
@@ -237,7 +235,7 @@ Change the look of MailtoUI to match your site's branding by overriding a few Ma
 /* End dark theme */
 ```
 
-The link class is the prefix of the default MailtoUI CSS. If you set a custom link class with the `linkClass` option, use it as the prefix in your overriding CSS. For example, with `linkClass` set to `superhero`, every class in the code above begins with `.superhero-` instead of `.mailtoui-`.
+The link class is the prefix of the default MailtoUI CSS. If you set a custom link class with the `linkClass` option, use it as the prefix in your overriding CSS. For example, with `linkClass` set to `superhero`, every class in the dark theme example begins with `.superhero-` instead of `.mailtoui-`.
 
 ## Events
 
@@ -275,11 +273,11 @@ MailtoUI supports the most commonly used mailto header fields, so it works with 
 - `bcc`\*
 - `body`
 
-These fields must follow the mailto URI scheme's encoding rules, as specified in [RFC 6068](https://www.rfc-editor.org/rfc/rfc6068). For more about mailto links, see MDN's [email links](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#email_links).
+These fields must follow the mailto URI scheme's encoding rules, as specified in [RFC 6068](https://www.rfc-editor.org/rfc/rfc6068). MDN's guide to [email links](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Creating_links#email_links) has more about mailto links.
 
 \* Outlook doesn't support the `cc` and `bcc` fields in mailto links.
 
-For examples with these parameters, see [Examples](#examples).
+[Examples](#examples) has links with each of these parameters.
 
 ## Accessibility and responsiveness
 

@@ -2,7 +2,7 @@
 
 MailtoUI enhances your mailto links with a convenient user interface. Your visitors compose a new message in a browser-based email client (Gmail, Outlook, or Yahoo) or their default email app, or copy the address. It has no dependencies.
 
-Using 1.x? See the [1.x docs](../v1/README.md), and [upgrade](#upgrading-from-1x) for the security fix.
+Using 1.x? Its docs are in the [1.x docs](../v1/README.md). Versions before 1.0.4 let a crafted mailto link run script when the modal opens; 1.0.4 and 2.x fix it.
 
 ## Installation
 
@@ -168,7 +168,7 @@ Use the classes the stylesheet styles, and give the dialog element `role="dialog
 
 ## Upgrading from 1.x
 
-To stay on 1.x, pin `mailtoui@1` in your CDN URL. Upgrade for the security fix: 1.x inserted the link's address as HTML, so a crafted mailto link could run script when the modal opened.
+To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4 or later. Versions before 1.0.4 insert the link's address as HTML, so a crafted mailto link can run script when the modal opens; 1.0.4 and 2.x fix it.
 
 - The `mailtouiApp` global is gone. Use `MailtoUI.run()`.
 - Unknown or invalid options throw, and a typo in `data-options` stops the library with an error.
@@ -181,7 +181,7 @@ To stay on 1.x, pin `mailtoui@1` in your CDN URL. Upgrade for the security fix: 
 - Option texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
 - Icon options render as single-color masks, and must be URLs, not markup. A custom SVG icon needs `xmlns` and the `image/svg+xml` type. CSS aimed at `.mailtoui-button-icon svg` no longer applies to the default icons.
 - A Content Security Policy's `img-src` must allow `data:` for the default icons.
-- Sass variables became custom properties (see [Theming](#theming)).
+- Sass variables became custom properties, listed in [Theming](#theming).
 - The close control is a `<button>`, so selectors like `a.mailtoui-modal-close` no longer match.
 - A site that ships its own `#mailtoui-styles` must add the 2.0 rules (the icon masks, the address without a copy button, and the close button reset).
 - A custom modal template combined with icon or text options (other than `buttonTextCopyAction`) throws at the first mailto link click; remove those options. A template must meet the [contract](#custom-modal-template) (the root's id and class, the required ids, and `<a>` and `<button>` elements), or the first click throws.
@@ -189,4 +189,4 @@ To stay on 1.x, pin `mailtoui@1` in your CDN URL. Upgrade for the security fix: 
 - Touch-first devices (phones, and tablets without a trackpad) count as mobile.
 - A link with the class must be a real `mailto:` link; one with another `href` is left alone.
 - Mailto fields are now decoded, so a literal `%` (`subject=50% off`) must be written `%25`, and `&` inside a value `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` (`mailto:a@example.com?cc`) throws.
-- Script loaders that leave `document.currentScript` empty stop the library (see [Good to know](#good-to-know)).
+- Script loaders that leave `document.currentScript` empty stop the library, as [Good to know](#good-to-know) explains.

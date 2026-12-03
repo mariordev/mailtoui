@@ -33,6 +33,10 @@ Add the script to your page and the class `mailtoui` to your mailto links:
 
 Or install it from npm:
 
+```sh
+npm install mailtoui
+```
+
 ```js
 import { run } from 'mailtoui';
 
@@ -46,7 +50,7 @@ run();
 | 2.x     | Current                     | [Website](https://mariordev.github.io/mailtoui/v2/) or [Markdown](docs/v2/README.md) |
 | 1.x     | Legacy, security fixes only | [Website](https://mariordev.github.io/mailtoui/v1/) or [Markdown](docs/v1/README.md) |
 
-Upgrading from 1.x? See [Upgrading from 1.x](docs/v2/README.md#upgrading-from-1x). What changed in each release is in the [changelog](CHANGELOG.md).
+Upgrading from 1.x? [Upgrading from 1.x](docs/v2/README.md#upgrading-from-1x) lists every breaking change, and the [changelog](CHANGELOG.md) has what changed in each release.
 
 ## Contributing
 
