@@ -41,6 +41,12 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - The copy button no longer throws an error ([#20](https://github.com/mariordev/mailtoui/issues/20)).
 - Pressing Esc before the modal has opened no longer throws an error.
 
+## [1.0.4](https://github.com/mariordev/mailtoui/releases/tag/v1.0.4) - Unreleased
+
+### Security
+
+- The mailto address is set as text, not HTML, so a crafted mailto link can no longer run script when the modal opens.
+
 ## [1.0.3](https://github.com/mariordev/mailtoui/releases/tag/v1.0.3) - 2019-09-06
 
 ### Fixed

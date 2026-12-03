@@ -64,7 +64,9 @@ function pointRepositoryLinksAtSite(state) {
  */
 function versionSidebar(version) {
     const markdown = readFileSync(path.resolve(import.meta.dirname, `../${version}/README.md`), 'utf8');
-    const sections = [...markdown.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim());
+    // Fenced code goes first, since an example can hold a line that looks like a heading.
+    const prose = markdown.replace(/^```[\s\S]*?^```/gm, '');
+    const sections = [...prose.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim());
 
     return [
         {

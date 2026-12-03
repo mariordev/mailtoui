@@ -1,7 +1,7 @@
 name: Pages
 
-# On a published release, so the site never documents a version that isn't on npm yet.
-# By hand for a docs fix between releases.
+# On a published release, so the site follows npm rather than master. By hand, from the
+# chosen branch, for a docs fix between releases.
 on:
   release:
     types: [published]
@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   build:
+    # A prerelease isn't what npm installs by default, so the site stays on the last release.
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
