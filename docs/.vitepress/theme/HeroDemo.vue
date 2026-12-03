@@ -1,6 +1,6 @@
 <template>
     <div class="hero-demo">
-        <a class="mailtoui hero-demo-link" href="mailto:tony.stark@example.com">Try it now</a>
+        <a class="mailtoui hero-demo-link" href="mailto:tony.stark@example.com">Try me now</a>
         <p class="hero-demo-note">
             <span>This mailto link<br />is using MailtoUI</span>
             <svg viewBox="0 0 58 152" aria-hidden="true">
