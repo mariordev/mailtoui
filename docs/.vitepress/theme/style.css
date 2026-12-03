@@ -7,7 +7,6 @@
     --vp-button-brand-bg: #26806f;
     --vp-button-brand-hover-bg: #1f6f61;
     --vp-button-brand-active-bg: #1a5e52;
-    --vp-home-hero-name-color: var(--vp-c-brand-1);
     --hero-grid-color: rgba(60, 60, 67, 0.07);
 }
 
@@ -18,9 +17,9 @@
     --hero-grid-color: rgba(255, 255, 245, 0.05);
 }
 
-/* The wordmark, as on the old banner: Mailto heavy, UI light. */
-.VPNavBarTitle .title,
-.VPHero .name {
+/* The wordmark, as on the old banner: mailto heavy, UI light, in the brand's teal. */
+.VPNavBarTitle .title {
+    color: var(--vp-c-brand-1);
     font-family: Roboto, var(--vp-font-family-base);
     font-weight: 900;
     letter-spacing: -0.01em;
@@ -35,7 +34,7 @@
  * the links around it. One more class than VitePress's scoped rules, so these win.
  */
 .VPNavBar .VPNavBarTitle .title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
 }
 
 .VPSidebar .VPSidebarItem.level-0 > .item > .text {

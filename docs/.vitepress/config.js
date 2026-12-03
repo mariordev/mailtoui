@@ -139,7 +139,7 @@ export default defineConfig({
     ],
     markdown: markdownOptions,
     themeConfig: {
-        siteTitle: 'Mailto<span class="wordmark-light">UI</span>',
+        siteTitle: 'mailto<span class="wordmark-light">UI</span>',
         nav: [
             { text: 'Guide', link: '/v2/', activeMatch: '^/v[12]/' },
             {
