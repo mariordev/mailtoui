@@ -355,7 +355,7 @@ var mailtouiApp = mailtouiApp || {};
         defaultApp.href = 'mailto:' + email + '?subject=' + subject + '&cc=' + cc + '&bcc=' + bcc + '&body=' + body;
 
         var emailField = document.getElementById(app.prefix('-email-address'));
-        emailField.innerHTML = email;
+        emailField.textContent = email;
 
         var buttonIcon1 = document.getElementById(app.prefix('-button-icon-1'));
         buttonIcon1.innerHTML = options.buttonIcon1;
