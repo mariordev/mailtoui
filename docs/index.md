@@ -18,7 +18,7 @@ features:
       details: Most people don't use their default local email app and get annoyed when it opens.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/></svg>'
       title: Copy the address
-      details: Copied in one step, for anyone who would rather copy and paste.
+      details: Copied in one step, for anyone who would rather copy and paste. No judgment.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22M17.5 15H9"/></svg>'
       title: No dependencies
       details: About 7 kB gzipped. One script tag or one import. That's it!
