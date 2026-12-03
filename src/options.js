@@ -189,9 +189,6 @@ function describeValue(value) {
     if (Array.isArray(value)) {
         return 'an array';
     }
-    if (value === undefined) {
-        return 'undefined';
-    }
     const type = typeof value;
     return `${type === 'object' ? 'an' : 'a'} ${type}`;
 }

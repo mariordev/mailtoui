@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, expect, onTestFinished, test, vi } from 'vitest';
 import { run } from '../src/index.js';
 import { copyEmailAddress } from '../src/modal.js';
 import { addMailtoLink, closeOpenModal } from './dom-helpers.js';
@@ -41,7 +41,7 @@ test('a copy writes the address, shows the copied state, and then restores the b
     document.removeEventListener('mailtoui:copy', onCopy);
 });
 
-test('a rejected copy selects the address, so it can be copied by hand', async () => {
+test('a refused copy selects the address, so it can be copied by hand', async () => {
     link.click();
     navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));
 
@@ -50,17 +50,15 @@ test('a rejected copy selects the address, so it can be copied by hand', async (
     await vi.waitFor(() => expect(window.getSelection().toString()).toBe('a@example.com'));
 });
 
-test('a rejected copy shows no copied state and fires no event', async () => {
+test('a refused copy shows no copied state and fires no event', async () => {
     link.click();
     navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));
     const onCopy = vi.fn();
     document.addEventListener('mailtoui:copy', onCopy);
+    onTestFinished(() => document.removeEventListener('mailtoui:copy', onCopy));
 
-    await expect(
-        copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'))
-    ).rejects.toThrow('Denied');
+    await copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'));
 
     expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
     expect(onCopy).not.toHaveBeenCalled();
-    document.removeEventListener('mailtoui:copy', onCopy);
 });

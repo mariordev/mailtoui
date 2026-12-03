@@ -239,11 +239,10 @@ function onModalClick(event, target) {
     if (copyButton !== null) {
         // Never submits a form around a custom template.
         event.preventDefault();
-        const emailElement = modal.querySelector(idSelector('-email-address'));
-        // The write rejects in a cross-origin iframe without clipboard-write, or when the
-        // user denies it; selecting the address leaves copying it by hand one keystroke.
-        copyEmailAddress(copyButton, modal.querySelector(idSelector('-button-text-copy')), emailElement).catch(() =>
-            window.getSelection().selectAllChildren(emailElement)
+        copyEmailAddress(
+            copyButton,
+            modal.querySelector(idSelector('-button-text-copy')),
+            modal.querySelector(idSelector('-email-address'))
         );
     }
 }
@@ -586,12 +585,14 @@ function trapTabWithinModal(event) {
 /**
  * Copy the address to the clipboard, then show the copied state for 600 ms. Everything
  * the restore needs is captured now, so a later rebuild can't change what it restores.
- * A rejection is returned, never swallowed.
+ * When the browser refuses the write (a cross-origin iframe without clipboard-write, or a
+ * denied permission), the address is selected so copying it by hand is one keystroke; any
+ * other error still rejects.
  *
  * @param  {Element}    button          The copy button.
  * @param  {Element}    textSpan        The copy button's text span.
  * @param  {Element}    emailElement    The element showing the address.
- * @return {Promise}                    Resolves once the copied state shows.
+ * @return {Promise}                    Resolves once the copied state shows or the address is selected.
  */
 export function copyEmailAddress(button, textSpan, emailElement) {
     const restoredText = activeBuild.initialButtonTextCopy;
@@ -613,7 +614,11 @@ export function copyEmailAddress(button, textSpan, emailElement) {
         copyRestoreTimer = setTimeout(() => restoreCopyButton(button, textSpan, restoredText, clickedClassName), 600);
     }
 
-    return navigator.clipboard.writeText(emailAddress).then(onCopyResolved);
+    function onCopyRefused() {
+        window.getSelection().selectAllChildren(emailElement);
+    }
+
+    return navigator.clipboard.writeText(emailAddress).then(onCopyResolved, onCopyRefused);
 }
 
 function restoreCopyButton(button, textSpan, text, clickedClassName) {

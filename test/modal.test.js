@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, onTestFinished, test, vi } from 'vitest';
 import { run } from '../src/index.js';
 import { addMailtoLink, closeOpenModal, pressKey } from './dom-helpers.js';
 
@@ -98,11 +98,11 @@ describe('opening', () => {
     test('a link click another handler already prevented is left alone', () => {
         const claimClick = (event) => event.preventDefault();
         window.addEventListener('click', claimClick, { capture: true });
+        onTestFinished(() => window.removeEventListener('click', claimClick, { capture: true }));
 
         link.click();
 
         expect(modal().style.display).toBe('none');
-        window.removeEventListener('click', claimClick, { capture: true });
     });
 
     test('a link with the class but another href is left alone', () => {
