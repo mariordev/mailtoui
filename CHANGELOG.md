@@ -16,7 +16,7 @@ A modernized release with breaking changes. The README's "Upgrading from 1.x" se
 
 - An ES module build (`import { run } from 'mailtoui'`), next to the script-tag build that now exposes `MailtoUI.run()`.
 - Theming through `--mailtoui-*` CSS custom properties.
-- The modal is a labeled dialog with a close button, and Tab stays inside it while it's open.
+- The modal is a labeled dialog with a close button, Tab stays inside it while it's open, and screen readers announce a copy.
 
 ### Changed
 

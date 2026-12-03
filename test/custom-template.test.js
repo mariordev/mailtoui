@@ -61,6 +61,21 @@ describe('a custom template', () => {
         vi.advanceTimersByTime(600);
         expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy it');
     });
+
+    test('gets one live region next to its copy button, however often run() rebuilds', async () => {
+        run({ buttonTextCopyAction: 'Done' });
+        link.click();
+
+        await copyEmailAddress(
+            byId('mailtoui-button-copy'),
+            byId('mailtoui-button-text-copy'),
+            byId('mailtoui-email-address')
+        );
+
+        expect(template.querySelectorAll('[role="status"]')).toHaveLength(1);
+        expect(byId('mailtoui-button-copy').nextElementSibling).toBe(byId('mailtoui-copy-status'));
+        expect(byId('mailtoui-copy-status').textContent).toBe('Done');
+    });
 });
 
 describe('findCheckedCustomTemplate', () => {

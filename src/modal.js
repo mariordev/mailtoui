@@ -12,7 +12,7 @@ import { cssUrl, prefix, resolveOptions } from './options.js';
 /** The options the latest run() resolved. */
 let currentOptions = null;
 
-/** The modal in the page and the options it was built with: { options, modal, initialButtonTextCopy }. */
+/** The modal in the page and the options it was built with: { options, modal, initialButtonTextCopy, copyStatus }. */
 let activeBuild = null;
 
 /** The style tag the library embedded, or null when the site ships its own. */
@@ -383,7 +383,52 @@ export function buildModal(options, customTemplate) {
         initialButtonTextCopy = modal.querySelector('#' + prefix(linkClass, '-button-text-copy')).textContent;
     }
 
-    activeBuild = { options, modal, initialButtonTextCopy };
+    activeBuild = { options, modal, initialButtonTextCopy, copyStatus: findOrAddCopyStatus(modal, linkClass) };
+}
+
+/**
+ * The live region that tells screen readers a copy worked: the button's own text changes
+ * too, but a focused button's new text isn't announced, and marking it live would announce
+ * the restored text as well. Placed next to the copy button so it's inside the dialog, since
+ * aria-modal lets screen readers ignore whatever is outside it, and that works in a custom
+ * template too. Hidden by its own inline styles, so a site that ships an older copy of the
+ * stylesheet never shows it.
+ *
+ * @param  {Element}        modal       The modal in use.
+ * @param  {String}         linkClass   The class that marks the links.
+ * @return {Element|null}               The live region, or null when there is no copy button.
+ */
+function findOrAddCopyStatus(modal, linkClass) {
+    const copyButton = modal.querySelector('#' + prefix(linkClass, '-button-copy'));
+    if (copyButton === null || !window.isSecureContext) {
+        return null;
+    }
+
+    // A custom template is the same node on every build, so it may have one already.
+    const existingStatus = modal.querySelector('#' + prefix(linkClass, '-copy-status'));
+    if (existingStatus !== null) {
+        existingStatus.textContent = '';
+        return existingStatus;
+    }
+
+    const copyStatus = document.createElement('span');
+    copyStatus.id = prefix(linkClass, '-copy-status');
+    copyStatus.setAttribute('role', 'status');
+    // Through element.style, which a CSP without 'unsafe-inline' still allows.
+    Object.assign(copyStatus.style, {
+        position: 'absolute',
+        width: '1px',
+        height: '1px',
+        margin: '-1px',
+        padding: '0',
+        overflow: 'hidden',
+        clip: 'rect(0, 0, 0, 0)',
+        whiteSpace: 'nowrap',
+        border: '0'
+    });
+    copyButton.after(copyStatus);
+
+    return copyStatus;
 }
 
 /**
@@ -598,6 +643,7 @@ export function copyEmailAddress(button, textSpan, emailElement) {
     const restoredText = activeBuild.initialButtonTextCopy;
     const copiedText = activeBuild.options.buttonTextCopyAction;
     const clickedClassName = prefix(activeBuild.options.linkClass, '-button-copy-clicked');
+    const copyStatus = activeBuild.copyStatus;
 
     function onCopyResolved() {
         if (emailElement.isConnected) {
@@ -611,7 +657,13 @@ export function copyEmailAddress(button, textSpan, emailElement) {
         clearTimeout(copyRestoreTimer);
         textSpan.textContent = copiedText;
         button.classList.add(clickedClassName);
-        copyRestoreTimer = setTimeout(() => restoreCopyButton(button, textSpan, restoredText, clickedClassName), 600);
+        if (copyStatus !== null) {
+            copyStatus.textContent = copiedText;
+        }
+        copyRestoreTimer = setTimeout(
+            () => restoreCopyButton(button, textSpan, restoredText, clickedClassName, copyStatus),
+            600
+        );
     }
 
     function onCopyRefused(error) {
@@ -627,9 +679,13 @@ export function copyEmailAddress(button, textSpan, emailElement) {
     return navigator.clipboard.writeText(emailAddress).then(onCopyResolved, onCopyRefused);
 }
 
-function restoreCopyButton(button, textSpan, text, clickedClassName) {
+function restoreCopyButton(button, textSpan, text, clickedClassName, copyStatus) {
     textSpan.textContent = text;
     button.classList.remove(clickedClassName);
+    // Emptied, so the next copy's message is a change a screen reader announces again.
+    if (copyStatus !== null) {
+        copyStatus.textContent = '';
+    }
 }
 
 /**
