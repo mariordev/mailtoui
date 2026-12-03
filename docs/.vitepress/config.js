@@ -3,7 +3,8 @@ import path from 'node:path';
 import { createMarkdownRenderer, defineConfig, disposeMdItInstance } from 'vitepress';
 import packageJson from '../../package.json' with { type: 'json' };
 
-const repositoryUrl = 'https://github.com/mariordev/mailtoui';
+const authorProfileUrl = 'https://github.com/mariordev';
+const repositoryUrl = `${authorProfileUrl}/mailtoui`;
 const siteUrl = 'https://mariordev.github.io/mailtoui/';
 const base = '/mailtoui/';
 
@@ -162,7 +163,8 @@ export default defineConfig({
         search: { provider: 'local' },
         footer: {
             message: 'Released under the MIT License.',
-            copyright: 'Built by Mario Rodriguez'
+            // The theme renders the footer as HTML.
+            copyright: `Built by <a href="${authorProfileUrl}">mariordev</a>`
         }
     }
 });
