@@ -95,7 +95,7 @@ describe('parseMailtoLink', () => {
 
     test('throws on a stray "%"', () => {
         expect(() => parseMailtoLink('mailto:a@example.com?subject=50%%20off')).toThrow(
-            'Invalid mailto link: "mailto:a@example.com?subject=50%%20off" has a "%" escape that isn\'t UTF-8 percent-encoding'
+            'Invalid mailto link: "mailto:a@example.com?subject=50%%20off" has a "%" that isn\'t a valid UTF-8 escape'
         );
     });
 

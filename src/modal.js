@@ -585,9 +585,9 @@ function trapTabWithinModal(event) {
 /**
  * Copy the address to the clipboard, then show the copied state for 600 ms. Everything
  * the restore needs is captured now, so a later rebuild can't change what it restores.
- * When the browser refuses the write (a cross-origin iframe without clipboard-write, or a
- * denied permission), the address is selected so copying it by hand is one keystroke; any
- * other error still rejects.
+ * When the browser refuses the write (NotAllowedError: a cross-origin iframe without
+ * clipboard-write, or a denied permission), the address is selected, if its modal is still
+ * open, so copying it by hand is one keystroke; any other error still rejects.
  *
  * @param  {Element}    button          The copy button.
  * @param  {Element}    textSpan        The copy button's text span.
@@ -614,8 +614,14 @@ export function copyEmailAddress(button, textSpan, emailElement) {
         copyRestoreTimer = setTimeout(() => restoreCopyButton(button, textSpan, restoredText, clickedClassName), 600);
     }
 
-    function onCopyRefused() {
-        window.getSelection().selectAllChildren(emailElement);
+    function onCopyRefused(error) {
+        if (error?.name !== 'NotAllowedError') {
+            throw error;
+        }
+        // Selecting in a closed modal would replace whatever the user selected since.
+        if (emailElement.isConnected && isModalOpen()) {
+            window.getSelection().selectAllChildren(emailElement);
+        }
     }
 
     return navigator.clipboard.writeText(emailAddress).then(onCopyResolved, onCopyRefused);

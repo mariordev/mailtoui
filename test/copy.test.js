@@ -22,6 +22,7 @@ test('a copy writes the address, shows the copied state, and then restores the b
     link.click();
     const onCopy = vi.fn();
     document.addEventListener('mailtoui:copy', onCopy);
+    onTestFinished(() => document.removeEventListener('mailtoui:copy', onCopy));
     const iconSpan = byId('mailtoui-button-icon-copy');
     const iconSpanBefore = iconSpan.outerHTML;
 
@@ -38,12 +39,11 @@ test('a copy writes the address, shows the copied state, and then restores the b
     expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
     expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(false);
     expect(iconSpan.outerHTML).toBe(iconSpanBefore);
-    document.removeEventListener('mailtoui:copy', onCopy);
 });
 
 test('a refused copy selects the address, so it can be copied by hand', async () => {
     link.click();
-    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));
+    navigator.clipboard.writeText.mockRejectedValueOnce(new DOMException('Denied', 'NotAllowedError'));
 
     byId('mailtoui-button-copy').click();
 
@@ -52,7 +52,7 @@ test('a refused copy selects the address, so it can be copied by hand', async ()
 
 test('a refused copy shows no copied state and fires no event', async () => {
     link.click();
-    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Denied'));
+    navigator.clipboard.writeText.mockRejectedValueOnce(new DOMException('Denied', 'NotAllowedError'));
     const onCopy = vi.fn();
     document.addEventListener('mailtoui:copy', onCopy);
     onTestFinished(() => document.removeEventListener('mailtoui:copy', onCopy));
@@ -61,4 +61,31 @@ test('a refused copy shows no copied state and fires no event', async () => {
 
     expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
     expect(onCopy).not.toHaveBeenCalled();
+});
+
+test('a copy that fails for another reason still rejects', async () => {
+    link.click();
+    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Broken'));
+
+    await expect(
+        copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'))
+    ).rejects.toThrow('Broken');
+});
+
+test('a refusal after the modal closed selects nothing', async () => {
+    link.click();
+    let refuse;
+    navigator.clipboard.writeText.mockReturnValueOnce(new Promise((resolve, reject) => (refuse = reject)));
+    window.getSelection().removeAllRanges();
+    const copying = copyEmailAddress(
+        byId('mailtoui-button-copy'),
+        byId('mailtoui-button-text-copy'),
+        byId('mailtoui-email-address')
+    );
+
+    closeOpenModal();
+    refuse(new DOMException('Denied', 'NotAllowedError'));
+    await copying;
+
+    expect(window.getSelection().toString()).toBe('');
 });

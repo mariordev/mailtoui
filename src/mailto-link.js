@@ -78,7 +78,7 @@ function decodeMailtoValue(rawValue, href) {
         return decodeURIComponent(rawValue);
     } catch (error) {
         throw new Error(
-            `Invalid mailto link: "${href}" has a "%" escape that isn't UTF-8 percent-encoding; write a literal "%" as %25, and encode other characters as UTF-8.`,
+            `Invalid mailto link: "${href}" has a "%" that isn't a valid UTF-8 escape; write a literal "%" as %25.`,
             {
                 cause: error
             }
