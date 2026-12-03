@@ -4,6 +4,12 @@ All notable changes to MailtoUI are documented in this file. The format is based
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4](https://github.com/mariordev/mailtoui/releases/tag/v1.0.4) - 2026-12-03
+
+### Security
+
+-   Fixed a cross-site scripting (XSS) vulnerability: the email address of a mailto link was inserted into the modal as HTML, so a crafted link could run script when its modal opened. The address is now inserted as plain text.
+
 ## [1.0.3](https://github.com/mariordev/mailtoui/releases/tag/v1.0.3) - 2019-09-06
 
 ### Fixed
