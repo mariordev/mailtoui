@@ -30,6 +30,22 @@
     font-weight: 300;
 }
 
+/*
+ * VitePress sets the title and a sidebar's heading at body size, so neither stands out from
+ * the links around it. One more class than VitePress's scoped rules, so these win.
+ */
+.VPNavBar .VPNavBarTitle .title {
+    font-size: 1.25rem;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+    font-size: 1rem;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item {
+    margin-bottom: 0.5rem;
+}
+
 .VPHero {
     background-image:
         linear-gradient(var(--hero-grid-color) 1px, transparent 1px),
