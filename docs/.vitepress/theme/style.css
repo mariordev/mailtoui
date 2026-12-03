@@ -42,6 +42,25 @@
     font-size: 1rem;
 }
 
+/*
+ * VitePress caps the docs column at 43rem, so the code examples, most of them HTML and CSS
+ * with long lines, scroll sideways. One more class than VitePress's scoped rule, so it wins.
+ */
+.VPDoc.has-aside .content .content-container {
+    max-width: 56rem;
+}
+
+/*
+ * The page's 90rem limit leaves the wider column short of its cap on big screens. Raised
+ * only where the screen is at least that wide, since VitePress sizes the sidebar from the
+ * gap between the screen and this limit, and a limit wider than the screen squeezes it.
+ */
+@media (min-width: 100rem) {
+    :root {
+        --vp-layout-max-width: 100rem;
+    }
+}
+
 .VPSidebar .VPSidebarItem.level-0 > .item {
     margin-bottom: 0.5rem;
 }
