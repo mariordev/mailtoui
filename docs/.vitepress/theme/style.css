@@ -105,6 +105,21 @@
     }
 }
 
+/* The feature icons are line drawings, so they take the brand color as their stroke. */
+.VPFeature .icon {
+    color: var(--vp-c-brand-1);
+}
+
+.VPFeature .icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.75;
+}
+
 /* Above the hero image's background layer, which otherwise takes the demo's clicks. */
 .hero-demo {
     position: relative;

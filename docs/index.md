@@ -14,13 +14,17 @@ hero:
           link: https://github.com/mariordev/mailtoui
 
 features:
-    - title: Their email, their way
+    - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+      title: Their email, their way
       details: Gmail, Outlook, and Yahoo in the browser, or the default email app.
-    - title: Copy the address
+    - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/></svg>'
+      title: Copy the address
       details: Copied in one step, for anyone who'd rather paste.
-    - title: No dependencies
+    - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9l9 4.5 9-4.5v-9z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>'
+      title: No dependencies
       details: About 7 kB gzipped. One script tag or one import.
-    - title: Accessible and themeable
+    - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="0.75"/><path d="m7.5 10 4.5 1 4.5-1M12 11v3l-2.5 4M12 14l2.5 4"/></svg>'
+      title: Accessible and themeable
       details: Works with the keyboard and screen readers, and restyles with CSS custom properties.
 ---
 
