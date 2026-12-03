@@ -18,12 +18,12 @@ features:
       details: Because most people don't use their default local email app and get annoyed when it opens.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/></svg>'
       title: Copy the address
-      details: Copied in one step, for anyone who'd rather paste.
+      details: Copied in one step, for anyone who would rather copy and paste.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c0-7.5 5.5-13 14-14-.5 8.5-6 14-14 14z"/><path d="M4 20 15 9M10 14h5M12 10.5h4"/></svg>'
       title: No dependencies
       details: About 7 kB gzipped. One script tag or one import.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="0.75"/><path d="m7.5 10 4.5 1 4.5-1M12 11v3l-2.5 4M12 14l2.5 4"/></svg>'
-      title: Accessible and themeable
+      title: Accessible & themeable
       details: Works with the keyboard and screen readers, and restyles with CSS custom properties.
 ---
 

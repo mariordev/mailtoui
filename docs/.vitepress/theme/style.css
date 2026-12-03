@@ -115,6 +115,18 @@
     }
 }
 
+/*
+ * VitePress sets the cards' text smaller than the page's, which reads as fine print for the
+ * four points the home page makes. One more class than VitePress's scoped rules, so these win.
+ */
+.VPFeature .box .title {
+    font-size: 1.125rem;
+}
+
+.VPFeature .box .details {
+    font-size: 0.9375rem;
+}
+
 /* The feature icons are line drawings, so they take the brand color as their stroke. */
 .VPFeature .icon {
     color: var(--vp-c-brand-1);
