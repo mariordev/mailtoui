@@ -138,9 +138,10 @@
     color: #fff;
 }
 
+/* At the bottom, beside the arrow's tail, so the arrow reads as coming from the note. */
 .hero-demo-note {
     display: flex;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 6px;
     margin: 0;
     color: var(--vp-c-text-1);
