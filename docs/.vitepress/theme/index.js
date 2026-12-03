@@ -3,12 +3,17 @@ import DefaultTheme from 'vitepress/theme';
 import { h } from 'vue';
 import { run } from '../../../src/index.js';
 import HeroDemo from './HeroDemo.vue';
+import VersionMenu from './VersionMenu.vue';
 import './style.css';
 
 export default {
     extends: DefaultTheme,
     Layout: () => h(DefaultTheme.Layout, null, { 'home-hero-image': () => h(HeroDemo) }),
-    enhanceApp({ router }) {
+    enhanceApp({ app, router }) {
+        // Registered by name, since the nav config refers to its components that way. Before
+        // the browser check, so prerendered pages carry the right label.
+        app.component('VersionMenu', VersionMenu);
+
         // Pages are prerendered in Node, where there's no document.
         if (!inBrowser) {
             return;

@@ -130,12 +130,16 @@ export default defineConfig({
         nav: [
             { text: 'Guide', link: '/v2/', activeMatch: '^/v[12]/' },
             {
-                text: `v${packageJson.version}`,
-                items: [
-                    { text: '2.x (current)', link: '/v2/' },
-                    { text: '1.x (legacy, security fixes only)', link: '/v1/' },
-                    { text: 'Changelog', link: `${repositoryUrl}/blob/master/CHANGELOG.md` }
-                ]
+                component: 'VersionMenu',
+                props: {
+                    currentReleaseLabel: `v${packageJson.version}`,
+                    legacyLabel: 'v1.x',
+                    items: [
+                        { text: '2.x (current)', link: '/v2/' },
+                        { text: '1.x (legacy, security fixes only)', link: '/v1/' },
+                        { text: 'Changelog', link: `${repositoryUrl}/blob/master/CHANGELOG.md` }
+                    ]
+                }
             },
             { text: 'npm', link: 'https://www.npmjs.com/package/mailtoui' }
         ],
