@@ -36,6 +36,8 @@ test('a custom linkClass prefixes the selectors and keyframes, but not the custo
 
     expect(css).toContain('.contact-modal');
     expect(css).toContain('contact-appear');
+    // The reduced-motion copy of the keyframes is renamed too, or it would never apply.
+    expect(css).not.toContain('mailtoui-appear');
     expect(css).toContain('--mailtoui-button-hover-bg-color');
     expect(css).not.toContain('--contact-');
     expect(css).not.toContain('.mailtoui-');
