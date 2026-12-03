@@ -182,15 +182,15 @@
     gap: 6px;
     margin: 0;
     color: var(--vp-c-text-1);
-    font-family: Caveat, cursive;
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.05;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.15;
 }
 
 .hero-demo-note svg {
     /* Half the note's two lines, so the tail ends level with the note's middle. */
-    margin-bottom: 1.05em;
+    margin-bottom: 1.15em;
     width: 44px;
     height: 72px;
     fill: none;

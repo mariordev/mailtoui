@@ -128,7 +128,7 @@ export default defineConfig({
             'link',
             {
                 rel: 'stylesheet',
-                href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Roboto:wght@300;900&display=swap'
+                href: 'https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Roboto:wght@300;900&display=swap'
             }
         ],
         ['meta', { property: 'og:type', content: 'website' }],
