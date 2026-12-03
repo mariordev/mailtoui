@@ -113,7 +113,7 @@ Override these custom properties on `.mailtoui-modal` (`.<linkClass>-modal` with
 
 | Property                                                                                                       | Default                                                            |
 | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `--mailtoui-animation-speed`                                                                                   | `0.4s`                                                             |
+| `--mailtoui-animation-speed`                                                                                   | `0.2s`                                                             |
 | `--mailtoui-overlay-bg-color`                                                                                  | `rgba(0, 0, 0, 0.4)`                                               |
 | `--mailtoui-radius`                                                                                            | `8px`                                                              |
 | `--mailtoui-success-bg-color`, `--mailtoui-success-color`                                                      | `#1f9d55`, `#fff`                                                  |

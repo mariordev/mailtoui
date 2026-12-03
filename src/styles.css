@@ -4,7 +4,7 @@
  * linkClass is.
  */
 .mailtoui-modal {
-    --mailtoui-animation-speed: 0.4s;
+    --mailtoui-animation-speed: 0.2s;
     --mailtoui-overlay-bg-color: rgba(0, 0, 0, 0.4);
     --mailtoui-radius: 8px;
     --mailtoui-success-bg-color: #1f9d55;
@@ -327,13 +327,29 @@
     visibility: hidden;
 }
 
+/* Grows only a little, so the modal reads as arriving rather than zooming in. */
 @keyframes mailtoui-appear {
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0, 0);
+        transform: translate(-50%, -50%) scale(0.95);
     }
     100% {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1, 1);
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/*
+ * Movement can make people with vestibular disorders unwell, so with reduced motion on the
+ * modal only fades in. The same name, so the later rule wins and linkClass renames both.
+ */
+@media (prefers-reduced-motion: reduce) {
+    @keyframes mailtoui-appear {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
     }
 }

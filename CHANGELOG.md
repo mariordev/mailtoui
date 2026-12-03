@@ -16,7 +16,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 
 - An ES module build (`import { run } from 'mailtoui'`), next to the script-tag build that now exposes `MailtoUI.run()`.
 - Theming through `--mailtoui-*` CSS custom properties.
-- The modal is a labeled dialog with a close button, and Tab stays inside it while it's open.
+- The modal is a labeled dialog with a close button, Tab stays inside it while it's open, and screen readers announce a copy.
 - A website with live demos at [mariordev.github.io/mailtoui](https://mariordev.github.io/mailtoui/), replacing mailtoui.com. The docs for each major version are Markdown in `docs/`, which the site is built from.
 
 ### Changed
@@ -27,6 +27,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - Copying uses the Clipboard API, and is left out on plain HTTP.
 - Mobile is detected with a media query, so tablets without a trackpad count as mobile.
 - Outlook opens its current compose page.
+- The modal grows in subtly, over 0.2s instead of 0.4s, and only fades in when reduced motion is on.
 - The footer links to the GitHub repository, since mailtoui.com is no longer the project's.
 - The build moved from gulp and browserify to Vite, with tests in Vitest.
 

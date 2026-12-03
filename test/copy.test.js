@@ -33,8 +33,12 @@ test('a copy writes the address, shows the copied state, and then restores the b
     expect(globalThis.lastClickDefaultPrevented).toBe(true);
     expect(onCopy).toHaveBeenCalledTimes(1);
     expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(true);
+    expect(byId('mailtoui-copy-status').getAttribute('role')).toBe('status');
+    expect(byId('mailtoui-copy-status').textContent).toBe('Copiado!');
 
     vi.advanceTimersByTime(600);
+
+    expect(byId('mailtoui-copy-status').textContent).toBe('');
 
     expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
     expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(false);
@@ -60,6 +64,7 @@ test('a refused copy shows no copied state and fires no event', async () => {
     await copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'));
 
     expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
+    expect(byId('mailtoui-copy-status').textContent).toBe('');
     expect(onCopy).not.toHaveBeenCalled();
 });
 
