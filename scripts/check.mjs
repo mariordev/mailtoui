@@ -1,0 +1,18 @@
+// The one list of checks, shared by the pre-merge check, CI and prepublishOnly.
+import { spawnSync } from 'node:child_process';
+
+const steps = ['lint', 'format:check', 'test', 'build', 'test:package'];
+const results = [];
+
+for (const step of steps) {
+    // Every step runs even after a failure, so one run reports them all.
+    const { status } = spawnSync('npm', ['run', step], { stdio: 'inherit' });
+    results.push({ step, passed: status === 0 });
+}
+
+console.log('');
+for (const { step, passed } of results) {
+    console.log(`${passed ? 'PASS' : 'FAIL'}  ${step}`);
+}
+
+process.exit(results.every(({ passed }) => passed) ? 0 : 1);

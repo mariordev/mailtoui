@@ -1,8 +1,10 @@
 {
     "name": "mailtoui",
     "description": "A simple way to enhance your mailto links with a convenient user interface.",
-    "version": "1.0.3",
-    "homepage": "https://mailtoui.com",
+    "version": "2.0.0-dev",
+    "private": true,
+    "type": "module",
+    "homepage": "https://github.com/mariordev/mailtoui#readme",
     "author": {
         "name": "Mario Rodriguez",
         "url": "https://twitter.com/mariordev"
@@ -19,43 +21,38 @@
     "license": "MIT",
     "repository": "https://github.com/mariordev/mailtoui.git",
     "bugs": "https://github.com/mariordev/mailtoui/issues",
-    "devDependencies": {
-        "@babel/core": "^7.5.5",
-        "@babel/plugin-transform-regenerator": "^7.4.5",
-        "@babel/preset-env": "^7.5.5",
-        "acorn": "^6.3.0",
-        "babelify": "^10.0.0",
-        "browserify": "^16.5.0",
-        "eslint": "^5.16.0",
-        "eslint-config-prettier": "^3.6.0",
-        "eslint-plugin-prettier": "^3.1.0",
-        "fs-extra": "^7.0.1",
-        "gulp": "^4.0.2",
-        "gulp-autoprefixer": "^6.1.0",
-        "gulp-clean-css": "^4.2.0",
-        "gulp-csslint": "^1.0.1",
-        "gulp-eslint": "^5.0.0",
-        "gulp-header": "^2.0.9",
-        "gulp-htmlmin": "^5.0.1",
-        "gulp-minify": "^3.1.0",
-        "gulp-rename": "^1.4.0",
-        "gulp-sass": "^4.0.2",
-        "gulp-util": "^3.0.8",
-        "gulp-watch": "^5.0.1",
-        "node-sass": "^4.12.0",
-        "prettier": "1.15.3",
-        "shell-quote": "^1.7.2",
-        "tar": "^4.4.10",
-        "vinyl-buffer": "^1.0.1",
-        "vinyl-source-stream": "^2.0.0",
-        "vue": "^2.6.10"
+    "exports": {
+        ".": "./dist/mailtoui.js",
+        "./package.json": "./package.json"
     },
-    "dependencies": {},
+    "main": "./dist/mailtoui.js",
+    "module": "./dist/mailtoui.js",
+    "jsdelivr": "./dist/mailtoui-min.js",
+    "unpkg": "./dist/mailtoui-min.js",
+    "sideEffects": false,
     "files": [
-        "dist/*"
+        "dist"
     ],
-    "jsdelivr": "dist/mailtoui-min.js",
     "scripts": {
-        "lint": "eslint ./src/js/mailtoui.js"
+        "dev": "vite --open /demo/",
+        "build": "vite build && vite build -c vite.iife.config.js",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:package": "node test/package-import.mjs",
+        "lint": "eslint .",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "check": "node scripts/check.mjs",
+        "prepublishOnly": "npm run check"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "globals": "^17.15.0",
+        "jsdom": "^31.0.1",
+        "prettier": "^3.10.2",
+        "vite": "^8.4.1",
+        "vitest": "^5.1.2"
     }
 }
