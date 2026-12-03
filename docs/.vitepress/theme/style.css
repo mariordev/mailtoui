@@ -153,7 +153,7 @@
     color: #fff;
 }
 
-/* At the bottom, beside the arrow's tail, so the arrow reads as coming from the note. */
+/* Centered on the arrow's tail, so the arrow reads as coming from the note. */
 .hero-demo-note {
     display: flex;
     align-items: flex-end;
@@ -167,6 +167,8 @@
 }
 
 .hero-demo-note svg {
+    /* Half the note's two lines, so the tail ends level with the note's middle. */
+    margin-bottom: 1.05em;
     width: 44px;
     height: 72px;
     fill: none;
