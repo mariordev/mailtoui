@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig } from 'vitepress';
+import { createMarkdownRenderer, defineConfig } from 'vitepress';
 import packageJson from '../../package.json' with { type: 'json' };
 
 const repositoryUrl = 'https://github.com/mariordev/mailtoui';
@@ -55,25 +55,43 @@ function pointRepositoryLinksAtSite(state) {
     }
 }
 
+const markdownOptions = {
+    anchor: { slugify: slugifyLikeGitHub },
+    config(md) {
+        md.core.ruler.after('inline', 'mailtoui_repository_links', pointRepositoryLinksAtSite);
+    }
+};
+
+const docsRenderer = await createMarkdownRenderer(path.resolve(import.meta.dirname, '..'), markdownOptions, base);
+
 /**
- * A version's sidebar, from its page's top-level sections, so a renamed or removed heading
- * can't leave an entry pointing nowhere: the build checks links, not anchors.
+ * A version's sidebar, from its page's top-level sections as the page itself parses them,
+ * so every entry carries the id the page gives that heading: the build checks links, not
+ * anchors, and a list read any other way could point nowhere.
  *
  * @param {String}  version     The version's folder, as in v2.
  * @return {Object[]}           The sidebar.
  */
 function versionSidebar(version) {
-    const markdown = readFileSync(path.resolve(import.meta.dirname, `../${version}/README.md`), 'utf8');
-    // Fenced code goes first, since an example can hold a line that looks like a heading.
-    const prose = markdown.replace(/^```[\s\S]*?^```/gm, '');
-    const sections = [...prose.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim());
-
-    return [
-        {
-            text: `MailtoUI ${version.slice(1)}.x`,
-            items: sections.map((section) => ({ text: section, link: `/${version}/#${slugifyLikeGitHub(section)}` }))
+    const relativePath = `${version}/README.md`;
+    const source = readFileSync(path.resolve(import.meta.dirname, '..', relativePath), 'utf8');
+    const tokens = docsRenderer.parse(source, { relativePath });
+    const items = tokens.flatMap((token, index) => {
+        if (token.type !== 'heading_open' || token.tag !== 'h2') {
+            return [];
         }
-    ];
+
+        const text = tokens[index + 1].children
+            .filter((child) => child.type === 'text' || child.type === 'code_inline')
+            .map((child) => child.content)
+            .join('')
+            // The anchor plugin adds its permalink's own text after the heading's.
+            .trim();
+
+        return [{ text, link: `/${version}/#${token.attrGet('id')}` }];
+    });
+
+    return [{ text: `MailtoUI ${version.slice(1)}.x`, items }];
 }
 
 export default defineConfig({
@@ -106,12 +124,7 @@ export default defineConfig({
         ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
         ['meta', { name: 'twitter:image', content: `${siteUrl}unfurl.jpg` }]
     ],
-    markdown: {
-        anchor: { slugify: slugifyLikeGitHub },
-        config(md) {
-            md.core.ruler.after('inline', 'mailtoui_repository_links', pointRepositoryLinksAtSite);
-        }
-    },
+    markdown: markdownOptions,
     themeConfig: {
         siteTitle: 'Mailto<span class="wordmark-light">UI</span>',
         nav: [

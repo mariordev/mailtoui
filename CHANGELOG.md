@@ -10,7 +10,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 
 ### Security
 
-- The mailto address and option texts are set as text, not HTML. In 1.x, a crafted mailto link could run script when the modal opened.
+- The mailto address and option texts are set as text, not HTML. In 1.0.3 and earlier, a crafted mailto link could run script when the modal opened.
 
 ### Added
 
@@ -41,11 +41,11 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - The copy button no longer throws an error ([#20](https://github.com/mariordev/mailtoui/issues/20)).
 - Pressing Esc before the modal has opened no longer throws an error.
 
-## [1.0.4](https://github.com/mariordev/mailtoui/releases/tag/v1.0.4) - Unreleased
+## [1.0.4](https://github.com/mariordev/mailtoui/releases/tag/v1.0.4) - 2026-12-03
 
 ### Security
 
-- The mailto address is set as text, not HTML, so a crafted mailto link can no longer run script when the modal opens.
+- Fixed a cross-site scripting (XSS) vulnerability: the email address of a mailto link was inserted into the modal as HTML, so a crafted link could run script when its modal opened. The address is now inserted as plain text.
 
 ## [1.0.3](https://github.com/mariordev/mailtoui/releases/tag/v1.0.3) - 2019-09-06
 

@@ -1,10 +1,11 @@
 name: Pages
 
-# On a published release, so the site follows npm rather than master. By hand, from the
-# chosen branch, for a docs fix between releases.
+# On a full release (a prerelease promoted to one included), so the site follows what npm
+# installs rather than master. By hand, from the chosen branch, for a docs fix between
+# releases. Prereleases never start a run, so they can't displace a pending deploy.
 on:
   release:
-    types: [published]
+    types: [released]
   workflow_dispatch:
 
 permissions:
@@ -20,8 +21,6 @@ concurrency:
 
 jobs:
   build:
-    # A prerelease isn't what npm installs by default, so the site stays on the last release.
-    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
