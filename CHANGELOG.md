@@ -6,7 +6,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [2.0.0](https://github.com/mariordev/mailtoui/releases/tag/v2.0.0) - Unreleased
 
-A modernized release with breaking changes. The README's "Upgrading from 1.x" section lists each one.
+A modernized release with breaking changes. [Upgrading from 1.x](https://mariordev.github.io/mailtoui/v2/#upgrading-from-1x) lists each one.
 
 ### Security
 
@@ -17,6 +17,7 @@ A modernized release with breaking changes. The README's "Upgrading from 1.x" se
 - An ES module build (`import { run } from 'mailtoui'`), next to the script-tag build that now exposes `MailtoUI.run()`.
 - Theming through `--mailtoui-*` CSS custom properties.
 - The modal is a labeled dialog with a close button, and Tab stays inside it while it's open.
+- A website with live demos at [mariordev.github.io/mailtoui](https://mariordev.github.io/mailtoui/), replacing mailtoui.com. The docs for each major version are Markdown in `docs/`, which the site is built from.
 
 ### Changed
 

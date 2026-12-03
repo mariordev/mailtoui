@@ -38,6 +38,12 @@ npm run dev
 npm test
 ```
 
+The docs live in `docs/`, one folder per major version (`docs/v2/README.md`), and the website is built from them. To work on the docs with the site running:
+
+```
+npm run docs:dev
+```
+
 ## Code of Conduct
 
 ### Pledge
