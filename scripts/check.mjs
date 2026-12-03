@@ -1,7 +1,7 @@
 // The one list of checks, shared by the pre-merge check, CI and prepublishOnly.
 import { spawnSync } from 'node:child_process';
 
-const steps = ['lint', 'format:check', 'test', 'build', 'test:package'];
+const steps = ['lint', 'format:check', 'test', 'build', 'test:package', 'docs:build'];
 const results = [];
 
 for (const step of steps) {

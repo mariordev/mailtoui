@@ -1,0 +1,129 @@
+/* The old mailtoui.com's teal, on VitePress's default theme. */
+:root {
+    --vp-c-brand-1: #1f6f61;
+    --vp-c-brand-2: #26806f;
+    --vp-c-brand-3: #26806f;
+    --vp-c-brand-soft: rgba(77, 192, 181, 0.16);
+    --vp-button-brand-bg: #26806f;
+    --vp-button-brand-hover-bg: #1f6f61;
+    --vp-button-brand-active-bg: #1a5e52;
+    --vp-home-hero-name-color: var(--vp-c-brand-1);
+    --hero-grid-color: rgba(60, 60, 67, 0.07);
+}
+
+.dark {
+    --vp-c-brand-1: #5fd0c4;
+    --vp-c-brand-2: #4dc0b5;
+    --vp-c-brand-3: #26806f;
+    --hero-grid-color: rgba(255, 255, 245, 0.05);
+}
+
+/* The wordmark, as on the old banner: Mailto heavy, UI light. */
+.VPNavBarTitle .title,
+.VPHero .name {
+    font-family: Roboto, var(--vp-font-family-base);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.wordmark-light {
+    font-weight: 300;
+}
+
+.VPHero {
+    background-image:
+        linear-gradient(var(--hero-grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--hero-grid-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/*
+ * Narrow screens: VitePress puts the hero image above the text in a fixed square, made for
+ * a picture. The demo reads after the text, at its own height.
+ */
+@media (max-width: 959px) {
+    .VPHome .VPHero .image {
+        order: 3;
+        margin: 1.5rem 0 0;
+    }
+
+    .VPHome .VPHero .image-container {
+        width: auto;
+        height: auto;
+    }
+}
+
+/* Above the hero image's background layer, which otherwise takes the demo's clicks. */
+.hero-demo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 24px;
+}
+
+.hero-demo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 40px;
+    border: 2px solid var(--vp-c-brand-2);
+    border-radius: 26px;
+    background-color: var(--vp-c-bg);
+    color: var(--vp-c-brand-1);
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+}
+
+.hero-demo-link:hover,
+.hero-demo-link:focus-visible {
+    background-color: var(--vp-c-brand-3);
+    color: #fff;
+}
+
+.hero-demo-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    color: var(--vp-c-text-1);
+    font-family: Caveat, cursive;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.hero-demo-note svg {
+    width: 44px;
+    height: 72px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 4;
+}
+
+/*
+ * The modal follows the site's dark mode. It doubles as the theming example: the library
+ * sets its defaults on .mailtoui-modal, so overrides go there too.
+ */
+.dark .mailtoui-modal {
+    --mailtoui-overlay-bg-color: rgba(0, 0, 0, 0.6);
+    --mailtoui-modal-color: #dfdfd6;
+    --mailtoui-modal-head-bg-color: #1b1b1f;
+    --mailtoui-modal-title-color: #fffff5;
+    --mailtoui-modal-close-color-1: #98989f;
+    --mailtoui-modal-close-color-2: #fffff5;
+    --mailtoui-modal-content-bg-color: #202127;
+    --mailtoui-button-bg-color: #2e2e32;
+    --mailtoui-button-color: #dfdfd6;
+    --mailtoui-button-hover-bg-color: #26806f;
+    --mailtoui-button-hover-color: #fff;
+    --mailtoui-email-bg-color: #161618;
+    --mailtoui-email-color: #dfdfd6;
+    --mailtoui-brand-color: #98989f;
+}

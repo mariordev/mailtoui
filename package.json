@@ -3,7 +3,7 @@
     "description": "A simple way to enhance your mailto links with a convenient user interface.",
     "version": "2.0.0",
     "type": "module",
-    "homepage": "https://github.com/mariordev/mailtoui#readme",
+    "homepage": "https://mariordev.github.io/mailtoui/",
     "author": {
         "name": "Mario Rodriguez",
         "url": "https://twitter.com/mariordev"
@@ -41,6 +41,9 @@
         "lint": "eslint .",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
+        "docs:dev": "vitepress dev docs",
+        "docs:build": "vitepress build docs",
+        "docs:preview": "vitepress preview docs",
         "check": "node scripts/check.mjs",
         "prepublishOnly": "npm run check"
     },
@@ -52,6 +55,7 @@
         "jsdom": "^31.0.1",
         "prettier": "^3.10.2",
         "vite": "^8.4.1",
+        "vitepress": "2.0.0-alpha.21",
         "vitest": "^5.1.2"
     }
 }
