@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-    text: Mailto links your visitors can actually use
+    text: '<span class="hero-mailto">mailto:</span> links your visitors can actually use'
     tagline: Each mailto link opens a menu to compose in Gmail, Outlook, Yahoo, or the default email app, or to copy the email address.
     actions:
         - theme: brand

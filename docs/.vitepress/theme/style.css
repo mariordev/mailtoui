@@ -8,9 +8,12 @@
     --vp-button-brand-hover-bg: #1f6f61;
     --vp-button-brand-active-bg: #1a5e52;
     --hero-grid-color: rgba(60, 60, 67, 0.07);
+    /* Gold for the hero's mailto:, dark enough for 4.9:1 on white. */
+    --hero-mailto-color: #a16207;
 }
 
 .dark {
+    --hero-mailto-color: #e3b341;
     --vp-c-brand-1: #5fd0c4;
     --vp-c-brand-2: #4dc0b5;
     --vp-c-brand-3: #26806f;
@@ -79,6 +82,14 @@
  */
 .VPHero .text {
     text-wrap: balance;
+}
+
+/* Written as the URL scheme it is, so the heading names what the library enhances. */
+.hero-mailto {
+    color: var(--hero-mailto-color);
+    font-family: var(--vp-font-family-mono);
+    font-weight: 600;
+    letter-spacing: -0.04em;
 }
 
 @media (min-width: 960px) {
