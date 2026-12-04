@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [2.0.1](https://github.com/mariordev/mailtoui/releases/tag/v2.0.1) - Unreleased
 
+### Added
+
+- The guide shows how to open the modal from your own code, by clicking a mailto link from a script.
+
 ### Fixed
 
 - The ES module build and the standalone stylesheet open with the same license banner as the script-tag build, so a copy of any of them keeps its version and license notice.

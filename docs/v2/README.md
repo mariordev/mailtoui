@@ -187,7 +187,17 @@ document.addEventListener('mailtoui:compose', (event) => {
 });
 ```
 
-The modal is a `<dialog>` with the id `mailtoui-modal`, created at the first mailto link click, not when the script runs, and rebuilt after every later `run()`, so listeners on its own elements don't last. To close it from your own code, for example before a single-page app changes page, call its `close()`, which fires `mailtoui:close` as every other way of closing does:
+The modal is a `<dialog>` with the id `mailtoui-modal`, created at the first mailto link click, not when the script runs, and rebuilt after every later `run()`, so listeners on its own elements don't last.
+
+To open it from your own code, for example from a button, call `click()` on a mailto link that has the link class. The link must be on the page, though it can be hidden, since mailtoUI listens for clicks on the document. It then behaves as a visitor's click does, phones included:
+
+```js
+document.querySelector('#contact-button').addEventListener('click', () => {
+    document.querySelector('a.mailtoui[href^="mailto:"]').click();
+});
+```
+
+To close it from your own code, for example before a single-page app changes page, call its `close()`, which fires `mailtoui:close` as every other way of closing does:
 
 ```js
 document.querySelector('#mailtoui-modal[open]')?.close();
