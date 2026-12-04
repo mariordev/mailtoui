@@ -1,6 +1,6 @@
 import modalMarkup from './modal.html?raw';
 import css from './styles.css?inline';
-import { buildComposeUrls } from './compose-urls.js';
+import { buildComposeUrls } from './email-apps.js';
 import { isMobileDevice } from './device.js';
 import { parseMailtoLink } from './mailto-link.js';
 import { cssUrl, prefix, resolveOptions } from './options.js';

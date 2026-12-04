@@ -1,4 +1,4 @@
-import { outlookAccounts } from './compose-urls.js';
+import { outlookAccounts } from './email-apps.js';
 
 /*
  * Default icons. An SVG loaded as an image needs its xmlns to render, and currentColor

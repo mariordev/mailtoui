@@ -8,7 +8,10 @@ describe('parseMailtoLink', () => {
             subject: 'Hello!',
             cc: '',
             bcc: '',
-            body: ''
+            body: '',
+            toAddresses: ['user1@example.com', 'user2@example.com'],
+            ccAddresses: [],
+            bccAddresses: []
         });
     });
 
@@ -30,7 +33,10 @@ describe('parseMailtoLink', () => {
             subject: '',
             cc: '',
             bcc: '',
-            body: ''
+            body: '',
+            toAddresses: ['a@example.com'],
+            ccAddresses: [],
+            bccAddresses: []
         });
     });
 
@@ -54,6 +60,30 @@ describe('parseMailtoLink', () => {
             emailAddress: 'a@example.com,b@example.com',
             cc: 'c@example.com,d@example.com'
         });
+    });
+
+    test('splits each address field into a list after decoding, trimmed, without empty parts', () => {
+        const fields = parseMailtoLink(
+            'mailto:a@example.com,%20b@example.com?to=c@example.com,,&cc=d@example.com%2Ce@example.com&bcc=f@example.com'
+        );
+
+        expect(fields.toAddresses).toEqual(['a@example.com', 'b@example.com', 'c@example.com']);
+        expect(fields.ccAddresses).toEqual(['d@example.com', 'e@example.com']);
+        expect(fields.bccAddresses).toEqual(['f@example.com']);
+    });
+
+    test('keeps the joined strings as the link wrote them, for the compose URLs', () => {
+        expect(parseMailtoLink('mailto:a@example.com,%20b@example.com?cc=c@example.com').emailAddress).toBe(
+            'a@example.com, b@example.com'
+        );
+    });
+
+    test('gives empty lists for a link with no addresses', () => {
+        expect(parseMailtoLink('mailto:?subject=Hi')).toMatchObject({ toAddresses: [], ccAddresses: [], bccAddresses: [] });
+    });
+
+    test('names MailtoUI in every error', () => {
+        expect(() => parseMailtoLink('https://example.com')).toThrow(/^MailtoUI: invalid mailto link: /);
     });
 
     test('keeps "+" in an address literal', () => {
@@ -95,7 +125,7 @@ describe('parseMailtoLink', () => {
 
     test('throws on a stray "%"', () => {
         expect(() => parseMailtoLink('mailto:a@example.com?subject=50%%20off')).toThrow(
-            'Invalid mailto link: "mailto:a@example.com?subject=50%%20off" has a "%" that isn\'t a valid UTF-8 escape'
+            'MailtoUI: invalid mailto link: "mailto:a@example.com?subject=50%%20off" has a "%" that isn\'t a valid UTF-8 escape'
         );
     });
 

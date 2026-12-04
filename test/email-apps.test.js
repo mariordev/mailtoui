@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { buildComposeUrls } from '../src/compose-urls.js';
+import { buildComposeUrls, emailApps } from '../src/email-apps.js';
 
-test('builds each client URL with only the non-empty fields, encoded', () => {
+test('builds each web email app URL with only the non-empty fields, encoded', () => {
     const urls = buildComposeUrls(
         {
             emailAddress: 'a@example.com,b@example.com',
@@ -42,4 +42,17 @@ test('opens the Outlook site of the account type', () => {
         'https://outlook.office.com/mail/deeplink/compose?to=a%40example.com'
     );
     expect(() => buildComposeUrls(fields, 'school')).toThrow('unknown Outlook account "school"');
+});
+
+test('lists the four email apps in order, frozen', () => {
+    expect(emailApps.map((emailApp) => emailApp.id)).toEqual(['gmail', 'outlook', 'yahoo', 'deviceApp']);
+    expect(Object.isFrozen(emailApps)).toBe(true);
+    expect(emailApps.every((emailApp) => Object.isFrozen(emailApp))).toBe(true);
+});
+
+test('builds a URL for every web email app and none for the device app', () => {
+    const fields = { emailAddress: 'a@example.com', subject: '', cc: '', bcc: '', body: '' };
+
+    expect(Object.keys(buildComposeUrls(fields, 'personal'))).toEqual(['gmail', 'outlook', 'yahoo']);
+    expect(emailApps.find((emailApp) => emailApp.id === 'deviceApp').kind).toBe('device');
 });
