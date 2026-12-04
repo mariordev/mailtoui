@@ -2,6 +2,7 @@
 // panel sets (kept across reloads), logs the library's events, and simulates what a site or
 // a router does to the modal.
 import { run } from '/src/index.js';
+import { defaultOptions } from '/src/options.js';
 
 const settingsStorageKey = 'mailtoui-bench-settings';
 
@@ -134,14 +135,16 @@ const textPresets = {
     iconOnlyCopy: { copy: '', copyAll: '' }
 };
 
+/** The library's own defaults, so the bench starts as a site that sets no options does. */
 const defaultSettings = {
-    theme: 'page',
-    pageColorScheme: 'light',
+    theme: defaultOptions.theme,
+    // The system setting, as the default 'auto' theme follows it too.
+    pageColorScheme: 'system',
     textPreset: 'default',
-    outlookAccount: 'personal',
-    closeOnSelect: false,
-    enableOnMobile: false,
-    embedStyles: true,
+    outlookAccount: defaultOptions.outlookAccount,
+    closeOnSelect: defaultOptions.closeOnSelect,
+    enableOnMobile: defaultOptions.enableOnMobile,
+    embedStyles: defaultOptions.embedStyles,
     siteAccentColor: false
 };
 
@@ -239,7 +242,11 @@ function applySettings(settings) {
     document.documentElement.classList.toggle('bench-site-accent', settings.siteAccentColor);
     // With embedStyles off, the site links the stylesheet itself, as dist/mailtoui.css would be.
     document.getElementById('bench-linked-styles').disabled = settings.embedStyles;
-    localStorage.setItem(settingsStorageKey, JSON.stringify(settings));
+    // Only what differs from the defaults, so a change to a library default reaches the bench.
+    const changedSettings = Object.fromEntries(
+        Object.entries(settings).filter(([name, value]) => value !== defaultSettings[name])
+    );
+    localStorage.setItem(settingsStorageKey, JSON.stringify(changedSettings));
 
     try {
         run({
