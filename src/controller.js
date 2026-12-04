@@ -88,8 +88,8 @@ function onDocumentClick(event) {
  * The mailto link a click on the target follows, when mailtoUI handles it: the link class
  * on the link or on an element around it.
  *
- * @param  {Element}        target  The clicked element.
- * @return {Element|null}           The link, or null when mailtoUI leaves the click alone.
+ * @param  {Element}                target  The clicked element.
+ * @return {HTMLAnchorElement|null}         The link, or null when mailtoUI leaves the click alone.
  */
 function findHandledMailtoLink(target) {
     if (target.closest('.' + currentOptions.linkClass) === null) {
