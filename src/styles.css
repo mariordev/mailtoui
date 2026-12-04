@@ -1,6 +1,7 @@
 /*
  * Theme MailtoUI by overriding these custom properties on .mailtoui-modal, the dialog, not
  * on :root. Each color is a light-dark() pair, so one value serves both color schemes.
+ * Kept at one class, so a site's own .mailtoui-modal rule overrides them.
  */
 .mailtoui-modal {
     --mailtoui-animation-speed: 0.2s;
@@ -14,7 +15,16 @@
     --mailtoui-accent-color: light-dark(#18181b, #f4f4f5);
     --mailtoui-success-color: light-dark(#15803d, #4ade80);
     --mailtoui-modal-radius: 14px;
+}
 
+/*
+ * The page's own CSS never reaches the modal: every rule here is scoped by the dialog's id,
+ * which outranks a page's element, state, and attribute selectors (button, a:hover,
+ * a[target='_blank']::after), and each element starts from the browser's own styles. A site
+ * restyles a part on purpose with #mailtoui-modal .mailtoui-<part>, or the properties above.
+ */
+#mailtoui-modal {
+    all: revert;
     box-sizing: border-box;
     width: 440px;
     max-width: calc(100% - 32px);
@@ -36,7 +46,22 @@
         'Segoe UI',
         Roboto,
         sans-serif;
+
+    /* Inherited from the page's body unless set here, and the reset above keeps them inherited. */
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    letter-spacing: normal;
+    word-spacing: normal;
     text-align: left;
+    text-indent: 0;
+    text-transform: none;
+    text-shadow: none;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: manual;
+    cursor: auto;
+    visibility: visible;
 
     /* 'page' sets nothing, so the dialog inherits the page's own color-scheme. */
     &[data-theme='auto'] {
@@ -51,25 +76,39 @@
         color-scheme: dark;
     }
 
-    /* :modal only matches a dialog opened with showModal(), so a router's cached copy with open set stays hidden. */
-    &:not(:modal) {
-        display: none;
-    }
-
     &:modal {
         animation: mailtoui-appear var(--mailtoui-animation-speed);
     }
 
     &::backdrop {
+        all: revert;
         animation: mailtoui-fade var(--mailtoui-animation-speed);
         background-color: var(--mailtoui-backdrop-color);
     }
 
-    /*
-     * The page's own element styles reach into the dialog, so the parts it uses start from a
-     * known state. Inside :where(), so every .mailtoui-* rule below still overrides them.
-     */
-    & :where(*, *::before, *::after) {
+    /* Paths keep their own shape attribute, which the full reset would drop, so only what a page sets on them is put back. */
+    & :where(*:not(path)),
+    & :where(*)::before,
+    & :where(*)::after {
+        all: revert;
+    }
+
+    & :where(path) {
+        fill: inherit;
+        stroke: inherit;
+        stroke-width: inherit;
+        stroke-linecap: inherit;
+        stroke-linejoin: inherit;
+        stroke-dasharray: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+        animation: none;
+    }
+
+    /* What every part assumes. Inside :where(), so every part's own rule below overrides them. */
+    & :where(*) {
         box-sizing: border-box;
     }
 
@@ -100,6 +139,7 @@
     }
 
     & .mailtoui-icon {
+        display: block;
         flex: none;
         width: 18px;
         height: 18px;
@@ -111,24 +151,35 @@
     }
 }
 
+/* :modal only matches a dialog opened with showModal(), so a router's cached copy with open set stays hidden, with its id or without. */
+#mailtoui-modal:not(:modal),
+.mailtoui-modal:not(:modal) {
+    display: none;
+}
+
 /* Scrolling the page behind the dialog would move what the visitor clicked away from. */
 html:has(.mailtoui-modal:modal) {
     overflow: hidden;
 }
 
-.mailtoui-modal-head {
+/* Hiding a scrollbar that takes space would widen the page and shift it sideways. */
+html:has(#mailtoui-modal[data-page-scrollbar]:modal) {
+    scrollbar-gutter: stable;
+}
+
+#mailtoui-modal .mailtoui-modal-head {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     padding: 20px 24px 16px;
 }
 
-.mailtoui-modal-heading {
+#mailtoui-modal .mailtoui-modal-heading {
     flex: 1;
     min-width: 0;
 }
 
-.mailtoui-modal-title {
+#mailtoui-modal .mailtoui-modal-title {
     overflow: hidden;
     font-size: 18px;
     font-weight: 600;
@@ -138,7 +189,7 @@ html:has(.mailtoui-modal:modal) {
 }
 
 /* Pulled out by its own padding, so the icon, not the button, lines up with the rows' end icons. */
-.mailtoui-modal-close {
+#mailtoui-modal .mailtoui-modal-close {
     display: grid;
     flex: none;
     place-items: center;
@@ -157,8 +208,8 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-instruction-line,
-.mailtoui-subject-line {
+#mailtoui-modal .mailtoui-instruction-line,
+#mailtoui-modal .mailtoui-subject-line {
     margin-top: 2px;
     color: var(--mailtoui-muted-color);
     font-size: 13px;
@@ -167,14 +218,14 @@ html:has(.mailtoui-modal:modal) {
     white-space: nowrap;
 }
 
-.mailtoui-email-apps {
+#mailtoui-modal .mailtoui-email-apps {
     display: grid;
     /* Not 1fr, whose auto minimum lets a long name widen the row past the dialog instead of truncating. */
     grid-template-columns: minmax(0, 1fr);
     padding: 0 14px 8px;
 }
 
-.mailtoui-email-app {
+#mailtoui-modal .mailtoui-email-app {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -199,7 +250,7 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-email-app-tile {
+#mailtoui-modal .mailtoui-email-app-tile {
     display: grid;
     flex: none;
     place-items: center;
@@ -212,38 +263,38 @@ html:has(.mailtoui-modal:modal) {
 }
 
 /* Each letter tile's brand color is set on the element; white letters keep 4.5:1 on each. */
-.mailtoui-letter-tile {
+#mailtoui-modal .mailtoui-letter-tile {
     color: #fff;
 }
 
-.mailtoui-email-app-text {
+#mailtoui-modal .mailtoui-email-app-text {
     flex: 1;
     min-width: 0;
 }
 
-.mailtoui-email-app-name,
-.mailtoui-email-app-note {
+#mailtoui-modal .mailtoui-email-app-name,
+#mailtoui-modal .mailtoui-email-app-note {
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.mailtoui-email-app-name {
+#mailtoui-modal .mailtoui-email-app-name {
     font-weight: 500;
 }
 
-.mailtoui-email-app-note {
+#mailtoui-modal .mailtoui-email-app-note {
     color: var(--mailtoui-muted-color);
     font-size: 12px;
 }
 
-.mailtoui-email-app-end-icon {
+#mailtoui-modal .mailtoui-email-app-end-icon {
     display: flex;
     color: var(--mailtoui-muted-color);
 }
 
-.mailtoui-copy-field {
+#mailtoui-modal .mailtoui-copy-field {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -267,7 +318,7 @@ html:has(.mailtoui-modal:modal) {
 }
 
 /* At most 45% of the field, so a long label never pushes the address out of view. */
-.mailtoui-copy-button {
+#mailtoui-modal .mailtoui-copy-button {
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -286,20 +337,20 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-copy-button-icon-only {
+#mailtoui-modal .mailtoui-copy-button-icon-only {
     padding: 6px 9px;
 }
 
-.mailtoui-copy-icon {
+#mailtoui-modal .mailtoui-copy-icon {
     display: flex;
     flex: none;
-
-    .mailtoui-copy-button-copied & {
-        color: var(--mailtoui-success-color);
-    }
 }
 
-.mailtoui-copy-label {
+#mailtoui-modal .mailtoui-copy-button-copied .mailtoui-copy-icon {
+    color: var(--mailtoui-success-color);
+}
+
+#mailtoui-modal .mailtoui-copy-label {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -307,7 +358,7 @@ html:has(.mailtoui-modal:modal) {
 }
 
 /* Heard, not seen: the live region that announces a copy. */
-.mailtoui-copy-status {
+#mailtoui-modal .mailtoui-copy-status {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -319,7 +370,7 @@ html:has(.mailtoui-modal:modal) {
     white-space: nowrap;
 }
 
-.mailtoui-recipients {
+#mailtoui-modal .mailtoui-recipients {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -328,13 +379,13 @@ html:has(.mailtoui-modal:modal) {
     max-width: 100%;
 }
 
-.mailtoui-recipient-first {
+#mailtoui-modal .mailtoui-recipient-first {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.mailtoui-recipients-chip {
+#mailtoui-modal .mailtoui-recipients-chip {
     flex: none;
     padding: 3px 7px;
     border: 1px solid var(--mailtoui-line-color);
@@ -351,7 +402,7 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-recipient-list {
+#mailtoui-modal .mailtoui-recipient-list {
     position: absolute;
     z-index: 1;
     top: calc(100% + 6px);
@@ -387,7 +438,7 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-recipient-count {
+#mailtoui-modal .mailtoui-recipient-count {
     margin-top: 4px;
     padding: 6px 10px 4px;
     border-top: 1px solid var(--mailtoui-line-color);
@@ -396,15 +447,15 @@ html:has(.mailtoui-modal:modal) {
 }
 
 /* The space below the copy field sets the footer apart, so it needs no divider. */
-.mailtoui-modal-foot {
+#mailtoui-modal .mailtoui-modal-foot {
     display: flex;
     justify-content: center;
     padding: 0 24px 16px;
     font-size: 12px;
 }
 
-/* The wordmark, as on the site: mailto bold, UI regular. Two classes, so no link reset flattens it. */
-.mailtoui-modal .mailtoui-wordmark {
+/* The wordmark, as on the site: mailto bold, UI regular. */
+#mailtoui-modal .mailtoui-wordmark {
     border-radius: 4px;
     color: var(--mailtoui-muted-color);
     font-weight: 700;
@@ -415,17 +466,17 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-modal .mailtoui-wordmark-ui {
+#mailtoui-modal .mailtoui-wordmark-ui {
     font-weight: 400;
 }
 
 /* Narrow screens: the dialog sits at the bottom, where a thumb reaches it. */
 @media (max-width: 480px) {
-    .mailtoui-modal {
+    #mailtoui-modal {
         margin-block: auto max(16px, env(safe-area-inset-bottom));
     }
 
-    .mailtoui-email-app {
+    #mailtoui-modal .mailtoui-email-app {
         min-height: 56px;
     }
 }

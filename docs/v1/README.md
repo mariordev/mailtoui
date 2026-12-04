@@ -1,7 +1,7 @@
 # MailtoUI 1.x
 
 > [!WARNING]
-> 1.x is legacy and gets security fixes only. Versions before 1.0.4 insert the mailto link's address as HTML, so a crafted link can run script when the modal opens. Use 1.0.4 or later, or [upgrade to 2.x](../v2/README.md#upgrading-from-1x), which fixes it too.
+> 1.x is no longer maintained, and 1.0.4 is its last release. Versions before 1.0.4 insert the mailto link's address as HTML, so a crafted link can run script when the modal opens. Use 1.0.4, or [upgrade to 2.x](../v2/README.md#upgrading-from-1x), which fixes it too.
 
 ## What is MailtoUI?
 
@@ -17,7 +17,7 @@ We've all done it at some point. You visit a site, you want to contact someone. 
 
 ### CDN
 
-The easiest way to load MailtoUI is from a CDN. Add it to the bottom of your page, just before the closing `</body>` tag. `mailtoui@1` loads the latest 1.x release, so you get its security fixes.
+The easiest way to load MailtoUI is from a CDN. Add it to the bottom of your page, just before the closing `</body>` tag. `mailtoui@1` loads 1.0.4, the last 1.x release.
 
 ```html
 <body>
@@ -76,13 +76,15 @@ That's it. Your mailto links are now ready to use MailtoUI. Save your work and r
 
 ### Running MailtoUI manually
 
-When you install MailtoUI with npm or yarn, it can't run itself on page load, as it does from the `<script>` tag. MailtoUI supports the `require` method of loading modules. Load MailtoUI into your script and run it once the DOM is ready. With Vue.js, for example, that's the `mounted()` method:
+When you install MailtoUI with npm or yarn, it can't run itself on page load, as it does from the `<script>` tag. MailtoUI supports the `require` method of loading modules. Load MailtoUI into your script and run it once the DOM is ready. With Vue.js, for example, that's the `mounted()` method. In your markup:
 
 ```html
 <div id="app">
     <a class="mailtoui" :href="mailtoHref">{{ email }}</a>
 </div>
 ```
+
+and in your script:
 
 ```js
 const Vue = require('path/to/your/node_modules/vue/dist/vue.js');

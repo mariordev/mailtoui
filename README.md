@@ -37,18 +37,22 @@ Or install it from npm:
 npm install mailtoui
 ```
 
+then import it and call `run()`:
+
 ```js
 import { run } from 'mailtoui';
 
 run();
 ```
 
+Using React or Vue? Call `run()` once your app has mounted, as [In a framework](https://mariordev.github.io/mailtoui/v2/#in-a-framework) shows.
+
 ## Documentation
 
-| Version | Status                      | Docs                                                                                 |
-| ------- | --------------------------- | ------------------------------------------------------------------------------------ |
-| 2.x     | Current                     | [Website](https://mariordev.github.io/mailtoui/v2/) or [Markdown](docs/v2/README.md) |
-| 1.x     | Legacy, security fixes only | [Website](https://mariordev.github.io/mailtoui/v1/) or [Markdown](docs/v1/README.md) |
+| Version | Status               | Docs                                                                                 |
+| ------- | -------------------- | ------------------------------------------------------------------------------------ |
+| 2.x     | Current              | [Website](https://mariordev.github.io/mailtoui/v2/) or [Markdown](docs/v2/README.md) |
+| 1.x     | No longer maintained | [Website](https://mariordev.github.io/mailtoui/v1/) or [Markdown](docs/v1/README.md) |
 
 Upgrading from 1.x? [Upgrading from 1.x](docs/v2/README.md#upgrading-from-1x) lists every breaking change, and the [changelog](CHANGELOG.md) has what changed in each release.
 

@@ -3,6 +3,8 @@ import DefaultTheme from 'vitepress/theme';
 import { h } from 'vue';
 import { run } from '../../../src/index.js';
 import HeroDemo from './HeroDemo.vue';
+import Playground from './Playground.vue';
+import { siteRunOptions } from './site-run-options.js';
 import VersionMenu from './VersionMenu.vue';
 import './style.css';
 
@@ -13,16 +15,14 @@ export default {
         // Registered by name, since the nav config refers to its components that way. Before
         // the browser check, so prerendered pages carry the right label.
         app.component('VersionMenu', VersionMenu);
+        app.component('Playground', Playground);
 
         // Pages are prerendered in Node, where there's no document.
         if (!inBrowser) {
             return;
         }
 
-        // The demos are the point of the site, so phones get the modal too. VitePress's
-        // appearance switch sets color-scheme on <html>, which theme 'page' follows, so the
-        // modal changes with it and run() never needs calling again.
-        run({ theme: 'page', enableOnMobile: true });
+        run(siteRunOptions);
 
         // The modal lives outside the app, so a new page would open under it. Closed as the
         // library closes it, which fires mailtoui:close. onBeforePageLoad, not

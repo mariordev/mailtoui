@@ -25,9 +25,13 @@ Try it: <a class="mailtoui" href="mailto:tony.stark@example.com">Contact Tony</a
 
 ### From npm
 
+Install the package:
+
 ```sh
 npm install mailtoui
 ```
+
+then import it and call `run()`:
 
 ```js
 import { run } from 'mailtoui';
@@ -35,11 +39,80 @@ import { run } from 'mailtoui';
 run();
 ```
 
-In a framework, call `run()` once your component has mounted. It's safe to call any number of times (React StrictMode, remounts): each call takes its options fresh from the defaults, and links added to the page later work without calling it again.
+### In a framework
+
+Call `run()` once your root component has mounted, never at the top of a module: it listens on `document`, which doesn't exist while a page renders on the server. Links your components render later work without calling it again.
+
+React:
+
+```jsx
+import { useEffect } from 'react';
+import { run } from 'mailtoui';
+
+export default function App() {
+    useEffect(() => {
+        run();
+    }, []);
+
+    // ...
+}
+```
+
+In Next.js, put it in a client component (`'use client'`).
+
+Vue, Nuxt included:
+
+```js
+import { onMounted } from 'vue';
+import { run } from 'mailtoui';
+
+onMounted(() => {
+    run();
+});
+```
+
+It's safe to call any number of times (React StrictMode, remounts): each call takes its options fresh from the defaults.
+
+### With a strict Content Security Policy
+
+By default, MailtoUI embeds its styles in a `<style>` element, which a `style-src` without `'unsafe-inline'` blocks. Link the stylesheet instead, pinned to the same major version as the script, and set `embedStyles: false`:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui.css" />
+
+<script
+    defer
+    src="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui-min.js"
+    data-options='{ "embedStyles": false }'
+></script>
+```
+
+Your policy then needs the CDN's origin in `script-src` and `style-src`, and nothing inline:
+
+```http
+Content-Security-Policy: script-src https://cdn.jsdelivr.net; style-src https://cdn.jsdelivr.net
+```
+
+From npm, import the stylesheet with your bundler, so it ships with your own CSS:
+
+```js
+import 'mailtoui/mailtoui.css';
+import { run } from 'mailtoui';
+
+run({ embedStyles: false });
+```
+
+The email apps' brand colors are set from script through the CSSOM, which `style-src` doesn't restrict, so they need nothing more.
 
 ## Options
 
-Pass options to `run()`, or, with the script tag, as JSON in its `data-options` attribute:
+Pass options to `run()`:
+
+```js
+run({ closeOnSelect: false, texts: { copy: 'Copy address' } });
+```
+
+or, with the script tag, as JSON in its `data-options` attribute:
 
 ```html
 <script
@@ -47,10 +120,6 @@ Pass options to `run()`, or, with the script tag, as JSON in its `data-options` 
     src="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui-min.js"
     data-options='{ "closeOnSelect": false, "texts": { "copy": "Copy address" } }'
 ></script>
-```
-
-```js
-run({ closeOnSelect: false, texts: { copy: 'Copy address' } });
 ```
 
 An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed. A 1.x option name throws an error that names its replacement. An option passed as `undefined` keeps its default.
@@ -90,7 +159,7 @@ run({ texts: { title: 'Escribir un correo', copy: 'Copiar', copied: 'Copiado' } 
 | `copyAllLabel`         | `"Copy all addresses"`                         | The accessible name of the copy button for several addresses.                                                          |
 | `copied`               | `"Copied"`                                     | What screen readers announce once the address is copied.                                                               |
 | `close`                | `"Close"`                                      | The close button's accessible name, which screen readers announce.                                                     |
-| `moreRecipients`       | `"More recipients: {count}"`                   | The `+n` chip's accessible name; `{count}` is the number of addresses it hides.                                        |
+| `moreRecipients`       | `"More recipients: {count}"`                   | The accessible name of the recipients chip, such as `+2`; `{count}` is the number of addresses it hides.               |
 | `recipientCount`       | `"{count} recipients, scroll for more"`        | Below a list of more than three addresses; `{count}` is the number of addresses.                                       |
 | `ccNotSupported`       | `"Cc not supported"`                           | Under Outlook, when the link has cc, which Outlook ignores.                                                            |
 | `bccNotSupported`      | `"Bcc not supported"`                          | Under Outlook, when the link has bcc.                                                                                  |
@@ -100,7 +169,7 @@ Texts are plain text: HTML tags and entities show as written. An unknown text or
 
 ## Events
 
-MailtoUI fires these events, which bubble, so listen for them on `document`:
+MailtoUI fires these events:
 
 | Event              | Fired on                      | When                                                                                                                                                                          |
 | ------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,6 +177,8 @@ MailtoUI fires these events, which bubble, so listen for them on `document`:
 | `mailtoui:close`   | The modal                     | The modal closes, however it closes. When a router removed the open modal, it fires on the document at the next mailto link click, whether or not that click opens the modal. |
 | `mailtoui:compose` | The selected email app's link | An email app is selected.                                                                                                                                                     |
 | `mailtoui:copy`    | The copy button               | The address is copied to the clipboard.                                                                                                                                       |
+
+They bubble, so listen for them on `document`:
 
 ```js
 document.addEventListener('mailtoui:compose', (event) => {
@@ -133,22 +204,22 @@ The modal follows the visitor's light or dark setting by default; the [`theme`](
 }
 ```
 
-| Property                                                                       | Default                                                 | What it colors                                                  |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------- |
-| `--mailtoui-surface-color`                                                     | `light-dark(#fff, #1c1c1f)`                             | The modal, the copy button, and the recipients list.            |
-| `--mailtoui-ink-color`                                                         | `light-dark(#18181b, #f4f4f5)`                          | The text.                                                       |
-| `--mailtoui-muted-color`                                                       | `light-dark(#71717a, #a1a1aa)`                          | The header lines, the notes, the icons, and the footer.         |
-| `--mailtoui-line-color`                                                        | `light-dark(#e4e4e7, #2e2e33)`                          | The borders, and the copy button and chip on hover.             |
-| `--mailtoui-field-color`                                                       | `light-dark(#f4f4f5, #2e2e34)`                          | The copy field, the device's email app tile, and the `+n` chip. |
-| `--mailtoui-hover-color`                                                       | `light-dark(#f4f4f5, #27272b)`                          | An email app row on hover or keyboard focus.                    |
-| `--mailtoui-accent-color`                                                      | `light-dark(#18181b, #f4f4f5)`                          | The keyboard focus ring.                                        |
-| `--mailtoui-success-color`                                                     | `light-dark(#15803d, #4ade80)`                          | The check that shows once the address is copied.                |
-| `--mailtoui-backdrop-color`                                                    | `light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62))` | The page behind the modal.                                      |
-| `--mailtoui-gmail-color`, `--mailtoui-outlook-color`, `--mailtoui-yahoo-color` | `#d93025`, `#0078d4`, `#6001d2`                         | The email apps' letter tiles, behind white letters.             |
-| `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                            |
-| `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                             |
+| Property                                                                       | Default                                                 | What it colors                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `--mailtoui-surface-color`                                                     | `light-dark(#fff, #1c1c1f)`                             | The modal, the copy button, and the recipients list.                  |
+| `--mailtoui-ink-color`                                                         | `light-dark(#18181b, #f4f4f5)`                          | The text.                                                             |
+| `--mailtoui-muted-color`                                                       | `light-dark(#71717a, #a1a1aa)`                          | The header lines, the notes, the icons, and the footer.               |
+| `--mailtoui-line-color`                                                        | `light-dark(#e4e4e7, #2e2e33)`                          | The borders, and the copy button and recipients chip on hover.        |
+| `--mailtoui-field-color`                                                       | `light-dark(#f4f4f5, #2e2e34)`                          | The copy field, the device's email app tile, and the recipients chip. |
+| `--mailtoui-hover-color`                                                       | `light-dark(#f4f4f5, #27272b)`                          | An email app row on hover or keyboard focus.                          |
+| `--mailtoui-accent-color`                                                      | `light-dark(#18181b, #f4f4f5)`                          | The keyboard focus ring.                                              |
+| `--mailtoui-success-color`                                                     | `light-dark(#15803d, #4ade80)`                          | The check that shows once the address is copied.                      |
+| `--mailtoui-backdrop-color`                                                    | `light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62))` | The page behind the modal.                                            |
+| `--mailtoui-gmail-color`, `--mailtoui-outlook-color`, `--mailtoui-yahoo-color` | `#d93025`, `#0078d4`, `#6001d2`                         | The email apps' letter tiles, behind white letters.                   |
+| `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                                  |
+| `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                                   |
 
-You can also override the `.mailtoui-*` classes directly. The styles are embedded at the top of `<head>`, so your own CSS at the same specificity wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
+The modal and your page keep their styles apart: your page's CSS doesn't change the modal, and the modal's CSS doesn't change your page. MailtoUI scopes its rules to the dialog's id, so to restyle a part on purpose, scope your rule the same way, as in `#mailtoui-modal .mailtoui-email-app { … }`. The styles are embedded at the top of `<head>`, so your rule wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
 
 To link the stylesheet yourself instead of having it embedded, set `embedStyles: false` and load `dist/mailtoui.css`, which is exactly the stylesheet the script would embed:
 
@@ -163,7 +234,7 @@ With a bundler, import it as `mailtoui/mailtoui.css`.
 - **Browser support:** Chrome and Edge 123, Opera 109, Firefox 121, Safari 17.5, and later versions. The copy button needs HTTPS, because the Clipboard API does; on plain HTTP it's left out.
 - **Load the library once per page.** With Turbo, htmx boost, or Astro view transitions, which re-run `<body>` scripts on every visit, put the script tag in `<head>` with `defer`.
 - **Script loaders** that run the tag without a current script (Cloudflare Rocket Loader, WordPress delay-JS plugins) stop it with an error, and `MailtoUI` stays undefined. Exclude the tag from the loader (for example with `data-cfasync="false"`) or use the npm package.
-- **Content Security Policy:** with the default `embedStyles: true`, `style-src` must allow the embedded `<style>` element. With `embedStyles: false` and `dist/mailtoui.css` linked, only that file's origin is needed. MailtoUI builds the modal without parsing HTML, so it works under Trusted Types enforcement.
+- **Content Security Policy:** with the default `embedStyles: true`, `style-src` must allow the embedded `<style>` element. To need only the stylesheet's origin instead, link it as [With a strict Content Security Policy](#with-a-strict-content-security-policy) shows. MailtoUI builds the modal without parsing HTML, so it works under Trusted Types enforcement.
 - **`theme: 'page'`** follows the `color-scheme` of your page. A site whose dark mode only sets a class needs a rule that sets `color-scheme` with it, such as `.dark { color-scheme: dark; }`.
 - **Outlook** opens without the link's cc and bcc, which Outlook ignores in a compose link. Personal and work accounts sign in at different sites, so set `outlookAccount` to `"work"` if your visitors mostly use Microsoft 365.
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
@@ -174,7 +245,7 @@ With a bundler, import it as `mailtoui/mailtoui.css`.
 
 2.0 is a major release with breaking changes, so upgrading takes more than a new version number. Check your options against [Renamed and removed options](#renamed-and-removed-options), then the [other changes](#other-changes) that may affect your page.
 
-To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4 or later. Versions before 1.0.4 insert the link's address as HTML, so a crafted mailto link can run script when the modal opens; 1.0.4 and 2.x fix it.
+To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4, the last 1.x release. 1.x is no longer maintained. Versions before 1.0.4 insert the link's address as HTML, so a crafted mailto link can run script when the modal opens; 1.0.4 and 2.x fix it.
 
 ### Renamed and removed options
 
@@ -209,13 +280,13 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - Texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
 - The modal is redesigned, and rebuilt as a native `<dialog>`: a list of email apps with letter tiles, a line under the title telling visitors what to do, the subject in the header, and a light and a dark look. Its markup, classes, and custom properties are all new, so CSS written for the 1.x modal no longer applies; start again from the properties in [Theming](#theming).
 - Sass variables became custom properties, listed in [Theming](#theming).
-- A link to several addresses shows the first one and a `+n` chip that lists them all, and the copy button reads "Copy all" and copies them all.
+- A link to several addresses shows the first one and a recipients chip, such as `+2`, that lists them all, and the copy button reads "Copy all" and copies them all.
 - Outlook's row says so when the link has cc or bcc, which Outlook ignores.
 - To ship your own stylesheet, set `embedStyles: false` and link `dist/mailtoui.css`. An element with the id `mailtoui-styles` no longer stops the styles from being embedded.
 - `mailtoui:copy` fires on the copy button, not on the address element.
 - The footer links to the MailtoUI website in a new tab.
 - Custom modal templates are no longer supported: MailtoUI always builds its own modal, so remove yours from the page.
-- `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so CSS written for `.<linkClass>-modal` must target `.mailtoui-modal`.
+- `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so with `linkClass: 'contact'`, CSS written for `.contact-modal` must target `.mailtoui-modal`.
 - The email apps' ids name the app: `mailtoui-gmail`, `mailtoui-outlook`, `mailtoui-yahoo`, and `mailtoui-device-app`, instead of `mailtoui-button-1` to `mailtoui-button-4`.
 - On plain HTTP the copy button is left out; 1.x copied through the deprecated `execCommand`.
 - Touch-first devices (phones, and tablets without a trackpad) count as mobile.

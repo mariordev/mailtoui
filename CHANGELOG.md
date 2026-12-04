@@ -19,12 +19,13 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - An ES module build (`import { run } from 'mailtoui'`), next to the script-tag build that now exposes `MailtoUI.run()`.
 - A redesigned modal: a native `<dialog>` that lists the email apps with letter tiles in their brand colors, tells visitors what to do under its title, shows the subject in its header, and has a light and a dark look.
 - The `theme` option: the visitor's system setting by default, light, dark, or the page's own `color-scheme`.
-- A link to several addresses shows the first one and a `+n` chip that lists them all, and "Copy all" copies them all.
+- A link to several addresses shows the first one and a recipients chip, such as `+2`, that lists them all, and "Copy all" copies them all.
 - Outlook's row notes when the link's cc or bcc won't reach it.
 - A standalone `dist/mailtoui.css` (`mailtoui/mailtoui.css`) for sites that link the stylesheet themselves, with `embedStyles: false`.
 - Theming through a short set of `--mailtoui-*` CSS custom properties.
+- The modal and your page keep their styles apart: your page's CSS no longer changes the modal, and the modal's CSS doesn't change your page. Restyle a part on purpose with `#mailtoui-modal .mailtoui-*`.
 - Keyboard focus stays inside the modal while it's open and returns to the link on close, the page behind it doesn't scroll, and screen readers announce a copy.
-- A website with live demos at [mariordev.github.io/mailtoui](https://mariordev.github.io/mailtoui/), replacing mailtoui.com. The docs for each major version are Markdown in `docs/`, which the site is built from.
+- A website with live demos and a Playground for every option at [mariordev.github.io/mailtoui](https://mariordev.github.io/mailtoui/), replacing mailtoui.com. The docs for each major version are Markdown in `docs/`, which the site is built from.
 
 ### Changed
 

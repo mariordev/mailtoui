@@ -58,10 +58,6 @@ export default defineConfig({
         // Bundlers never minify CSS held in a string literal, so it is minified here.
         cssMinify: true
     },
-    optimizeDeps: {
-        // Only this checkout's demo pages, never the HTML of nested worktrees.
-        entries: ['demo/*.html']
-    },
     server: {
         watch: {
             // Anchored to this config's root, so the main checkout never watches nested

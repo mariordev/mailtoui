@@ -30,9 +30,10 @@ export const themes = Object.freeze(['auto', 'light', 'dark', 'page']);
 
 /**
  * The default options. Every option a run() accepts is listed here, and its default's
- * type is the only type the option accepts.
+ * type is the only type the option accepts. Exported for the demo's test bench, which starts
+ * from them, not from index.js: it isn't part of the public API.
  */
-const defaultOptions = Object.freeze({
+export const defaultOptions = Object.freeze({
     /** The class that marks mailto links. */
     linkClass: 'mailtoui',
     /** Close the modal when an email app is selected. */

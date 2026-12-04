@@ -143,6 +143,7 @@ export default defineConfig({
         siteTitle: 'mailto<span class="wordmark-light">UI</span>',
         nav: [
             { text: 'Guide', link: '/v2/', activeMatch: '^/v[12]/' },
+            { text: 'Playground', link: '/playground' },
             {
                 component: 'VersionMenu',
                 props: {
@@ -150,7 +151,7 @@ export default defineConfig({
                     legacyLabel: 'v1.x',
                     items: [
                         { text: '2.x (current)', link: '/v2/' },
-                        { text: '1.x (legacy, security fixes only)', link: '/v1/' },
+                        { text: '1.x (no longer maintained)', link: '/v1/' },
                         { text: 'Changelog', link: `${repositoryUrl}/blob/master/CHANGELOG.md` }
                     ]
                 }
@@ -164,7 +165,7 @@ export default defineConfig({
         footer: {
             message: 'Released under the MIT License.',
             // The theme renders the footer as HTML.
-            copyright: `Built by <a href="${authorProfileUrl}">mariordev</a>`
+            copyright: `A project by <a href="${authorProfileUrl}">mariordev</a>`
         }
     }
 });
