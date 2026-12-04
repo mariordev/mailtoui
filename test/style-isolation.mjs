@@ -175,7 +175,9 @@ try {
                 return `${element.tagName} ${[box.x, box.y, box.width, box.height].map(Math.round)} ${computed.margin} ${computed.color} ${computed.font} ${computed.backgroundColor}`;
             });
             pageDialog.close();
-            return { layout, pageWidth: document.documentElement.clientWidth };
+            // The boxes, not the root's clientWidth, which counts a kept but empty gutter as page
+            // width although nothing on the page moves.
+            return layout;
         };
 
         const beforeLoad = await page.evaluate(readPage);
