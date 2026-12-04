@@ -69,6 +69,37 @@ onMounted(() => {
 
 It's safe to call any number of times (React StrictMode, remounts): each call takes its options fresh from the defaults.
 
+### With a strict Content Security Policy
+
+By default, MailtoUI embeds its styles in a `<style>` element, which a `style-src` without `'unsafe-inline'` blocks. Link the stylesheet instead, pinned to the same major version as the script, and set `embedStyles: false`:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui.css" />
+
+<script
+    defer
+    src="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui-min.js"
+    data-options='{ "embedStyles": false }'
+></script>
+```
+
+Your policy then needs the CDN's origin in `script-src` and `style-src`, and nothing inline:
+
+```http
+Content-Security-Policy: script-src https://cdn.jsdelivr.net; style-src https://cdn.jsdelivr.net
+```
+
+From npm, import the stylesheet with your bundler, so it ships with your own CSS:
+
+```js
+import 'mailtoui/mailtoui.css';
+import { run } from 'mailtoui';
+
+run({ embedStyles: false });
+```
+
+The email apps' brand colors are set from script through the CSSOM, which `style-src` doesn't restrict, so they need nothing more.
+
 ## Options
 
 Pass options to `run()`, or, with the script tag, as JSON in its `data-options` attribute:
@@ -195,7 +226,7 @@ With a bundler, import it as `mailtoui/mailtoui.css`.
 - **Browser support:** Chrome and Edge 123, Opera 109, Firefox 121, Safari 17.5, and later versions. The copy button needs HTTPS, because the Clipboard API does; on plain HTTP it's left out.
 - **Load the library once per page.** With Turbo, htmx boost, or Astro view transitions, which re-run `<body>` scripts on every visit, put the script tag in `<head>` with `defer`.
 - **Script loaders** that run the tag without a current script (Cloudflare Rocket Loader, WordPress delay-JS plugins) stop it with an error, and `MailtoUI` stays undefined. Exclude the tag from the loader (for example with `data-cfasync="false"`) or use the npm package.
-- **Content Security Policy:** with the default `embedStyles: true`, `style-src` must allow the embedded `<style>` element. With `embedStyles: false` and `dist/mailtoui.css` linked, only that file's origin is needed. MailtoUI builds the modal without parsing HTML, so it works under Trusted Types enforcement.
+- **Content Security Policy:** with the default `embedStyles: true`, `style-src` must allow the embedded `<style>` element. To need only the stylesheet's origin instead, link it as [With a strict Content Security Policy](#with-a-strict-content-security-policy) shows. MailtoUI builds the modal without parsing HTML, so it works under Trusted Types enforcement.
 - **`theme: 'page'`** follows the `color-scheme` of your page. A site whose dark mode only sets a class needs a rule that sets `color-scheme` with it, such as `.dark { color-scheme: dark; }`.
 - **Outlook** opens without the link's cc and bcc, which Outlook ignores in a compose link. Personal and work accounts sign in at different sites, so set `outlookAccount` to `"work"` if your visitors mostly use Microsoft 365.
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
