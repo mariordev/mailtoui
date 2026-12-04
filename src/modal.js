@@ -186,8 +186,9 @@ function buildModal(options) {
         dialog.setAttribute('aria-describedby', 'mailtoui-modal-instruction');
     }
 
-    // The content sits in a wrapper, so a click whose target is the dialog itself is always
-    // on the backdrop (Safari 17.5 has no closedby).
+    // The content sits in a wrapper, so a click whose target is the dialog itself is on the
+    // backdrop or the dialog's own border or scrollbar, which isOutsideDialogBox() tells apart
+    // (Safari 17.5 has no closedby).
     const content = createElementWithClass('div', 'mailtoui-modal-content');
     content.append(createHead(texts), createEmailAppList(texts), createFoot());
     dialog.append(content);

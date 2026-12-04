@@ -44,6 +44,21 @@ test("a router's restored copy of the dialog is removed at the next link click",
     await closeOpenModal();
 });
 
+test("a script's click on a restored copy's device app link doesn't open the dialog", async () => {
+    run({ linkClass: 'mailtoui-router-wrapper' });
+    document.body.classList.add('mailtoui-router-wrapper');
+    const restoredCopy = findModal().cloneNode(true);
+    restoredCopy.removeAttribute('id');
+    document.body.appendChild(restoredCopy);
+
+    restoredCopy.querySelector('#mailtoui-device-app').click();
+
+    expect(findModal().open).toBe(false);
+    restoredCopy.remove();
+    document.body.classList.remove('mailtoui-router-wrapper');
+    run();
+});
+
 test('a page click that is no mailto link leaves the page alone', () => {
     const restoredCopy = findModal().cloneNode(true);
     restoredCopy.removeAttribute('id');

@@ -102,12 +102,12 @@ Texts are plain text: HTML tags and entities show as written. An unknown text or
 
 MailtoUI fires these events, which bubble, so listen for them on `document`:
 
-| Event              | Fired on                                                        | When                                    |
-| ------------------ | --------------------------------------------------------------- | --------------------------------------- |
-| `mailtoui:open`    | The modal                                                       | The modal opens.                        |
-| `mailtoui:close`   | The modal, or the document when a router removed the open modal | The modal closes, however it closes.    |
-| `mailtoui:compose` | The selected email app's link                                   | An email app is selected.               |
-| `mailtoui:copy`    | The copy button                                                 | The address is copied to the clipboard. |
+| Event              | Fired on                      | When                                                                                                                               |
+| ------------------ | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `mailtoui:open`    | The modal                     | The modal opens.                                                                                                                   |
+| `mailtoui:close`   | The modal                     | The modal closes, however it closes. When a router removed the open modal, it fires on the document at the next mailto link click. |
+| `mailtoui:compose` | The selected email app's link | An email app is selected.                                                                                                          |
+| `mailtoui:copy`    | The copy button               | The address is copied to the clipboard.                                                                                            |
 
 ```js
 document.addEventListener('mailtoui:compose', (event) => {
