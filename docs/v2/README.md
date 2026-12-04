@@ -122,7 +122,7 @@ run({ texts: { title: 'Escribir un correo', copy: 'Copiar', copied: 'Copiado' } 
 | `copyAllLabel`         | `"Copy all addresses"`                         | The accessible name of the copy button for several addresses.                                                          |
 | `copied`               | `"Copied"`                                     | What screen readers announce once the address is copied.                                                               |
 | `close`                | `"Close"`                                      | The close button's accessible name, which screen readers announce.                                                     |
-| `moreRecipients`       | `"More recipients: {count}"`                   | The `+n` chip's accessible name; `{count}` is the number of addresses it hides.                                        |
+| `moreRecipients`       | `"More recipients: {count}"`                   | The accessible name of the recipients chip, such as `+2`; `{count}` is the number of addresses it hides.               |
 | `recipientCount`       | `"{count} recipients, scroll for more"`        | Below a list of more than three addresses; `{count}` is the number of addresses.                                       |
 | `ccNotSupported`       | `"Cc not supported"`                           | Under Outlook, when the link has cc, which Outlook ignores.                                                            |
 | `bccNotSupported`      | `"Bcc not supported"`                          | Under Outlook, when the link has bcc.                                                                                  |
@@ -165,20 +165,20 @@ The modal follows the visitor's light or dark setting by default; the [`theme`](
 }
 ```
 
-| Property                                                                       | Default                                                 | What it colors                                                  |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------- |
-| `--mailtoui-surface-color`                                                     | `light-dark(#fff, #1c1c1f)`                             | The modal, the copy button, and the recipients list.            |
-| `--mailtoui-ink-color`                                                         | `light-dark(#18181b, #f4f4f5)`                          | The text.                                                       |
-| `--mailtoui-muted-color`                                                       | `light-dark(#71717a, #a1a1aa)`                          | The header lines, the notes, the icons, and the footer.         |
-| `--mailtoui-line-color`                                                        | `light-dark(#e4e4e7, #2e2e33)`                          | The borders, and the copy button and chip on hover.             |
-| `--mailtoui-field-color`                                                       | `light-dark(#f4f4f5, #2e2e34)`                          | The copy field, the device's email app tile, and the `+n` chip. |
-| `--mailtoui-hover-color`                                                       | `light-dark(#f4f4f5, #27272b)`                          | An email app row on hover or keyboard focus.                    |
-| `--mailtoui-accent-color`                                                      | `light-dark(#18181b, #f4f4f5)`                          | The keyboard focus ring.                                        |
-| `--mailtoui-success-color`                                                     | `light-dark(#15803d, #4ade80)`                          | The check that shows once the address is copied.                |
-| `--mailtoui-backdrop-color`                                                    | `light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62))` | The page behind the modal.                                      |
-| `--mailtoui-gmail-color`, `--mailtoui-outlook-color`, `--mailtoui-yahoo-color` | `#d93025`, `#0078d4`, `#6001d2`                         | The email apps' letter tiles, behind white letters.             |
-| `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                            |
-| `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                             |
+| Property                                                                       | Default                                                 | What it colors                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `--mailtoui-surface-color`                                                     | `light-dark(#fff, #1c1c1f)`                             | The modal, the copy button, and the recipients list.                  |
+| `--mailtoui-ink-color`                                                         | `light-dark(#18181b, #f4f4f5)`                          | The text.                                                             |
+| `--mailtoui-muted-color`                                                       | `light-dark(#71717a, #a1a1aa)`                          | The header lines, the notes, the icons, and the footer.               |
+| `--mailtoui-line-color`                                                        | `light-dark(#e4e4e7, #2e2e33)`                          | The borders, and the copy button and recipients chip on hover.        |
+| `--mailtoui-field-color`                                                       | `light-dark(#f4f4f5, #2e2e34)`                          | The copy field, the device's email app tile, and the recipients chip. |
+| `--mailtoui-hover-color`                                                       | `light-dark(#f4f4f5, #27272b)`                          | An email app row on hover or keyboard focus.                          |
+| `--mailtoui-accent-color`                                                      | `light-dark(#18181b, #f4f4f5)`                          | The keyboard focus ring.                                              |
+| `--mailtoui-success-color`                                                     | `light-dark(#15803d, #4ade80)`                          | The check that shows once the address is copied.                      |
+| `--mailtoui-backdrop-color`                                                    | `light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62))` | The page behind the modal.                                            |
+| `--mailtoui-gmail-color`, `--mailtoui-outlook-color`, `--mailtoui-yahoo-color` | `#d93025`, `#0078d4`, `#6001d2`                         | The email apps' letter tiles, behind white letters.                   |
+| `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                                  |
+| `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                                   |
 
 You can also override the `.mailtoui-*` classes directly. The styles are embedded at the top of `<head>`, so your own CSS at the same specificity wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
 
@@ -241,13 +241,13 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - Texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
 - The modal is redesigned, and rebuilt as a native `<dialog>`: a list of email apps with letter tiles, a line under the title telling visitors what to do, the subject in the header, and a light and a dark look. Its markup, classes, and custom properties are all new, so CSS written for the 1.x modal no longer applies; start again from the properties in [Theming](#theming).
 - Sass variables became custom properties, listed in [Theming](#theming).
-- A link to several addresses shows the first one and a `+n` chip that lists them all, and the copy button reads "Copy all" and copies them all.
+- A link to several addresses shows the first one and a recipients chip, such as `+2`, that lists them all, and the copy button reads "Copy all" and copies them all.
 - Outlook's row says so when the link has cc or bcc, which Outlook ignores.
 - To ship your own stylesheet, set `embedStyles: false` and link `dist/mailtoui.css`. An element with the id `mailtoui-styles` no longer stops the styles from being embedded.
 - `mailtoui:copy` fires on the copy button, not on the address element.
 - The footer links to the MailtoUI website in a new tab.
 - Custom modal templates are no longer supported: MailtoUI always builds its own modal, so remove yours from the page.
-- `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so CSS written for `.<linkClass>-modal` must target `.mailtoui-modal`.
+- `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so with `linkClass: 'contact'`, CSS written for `.contact-modal` must target `.mailtoui-modal`.
 - The email apps' ids name the app: `mailtoui-gmail`, `mailtoui-outlook`, `mailtoui-yahoo`, and `mailtoui-device-app`, instead of `mailtoui-button-1` to `mailtoui-button-4`.
 - On plain HTTP the copy button is left out; 1.x copied through the deprecated `execCommand`.
 - Touch-first devices (phones, and tablets without a trackpad) count as mobile.
