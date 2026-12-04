@@ -11,12 +11,19 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 ### Security
 
 - The mailto address and option texts are set as text, not HTML. In 1.0.3 and earlier, a crafted mailto link could run script when the modal opened.
+- The modal is built element by element, never from HTML strings, so it works under Trusted Types enforcement.
+- The web email apps open with `noreferrer`, so they don't learn which page the visitor came from.
 
 ### Added
 
 - An ES module build (`import { run } from 'mailtoui'`), next to the script-tag build that now exposes `MailtoUI.run()`.
-- Theming through `--mailtoui-*` CSS custom properties.
-- The modal is a labeled dialog with a close button, Tab stays inside it while it's open, and screen readers announce a copy.
+- A redesigned modal: a native `<dialog>` that lists the email apps with letter tiles in their brand colors, shows the recipients and the subject in its header, and has a light and a dark look.
+- The `theme` option: the visitor's system setting by default, light, dark, or the page's own `color-scheme`.
+- A link to several addresses shows the first one and a `+n` chip that lists them all, and "Copy all" copies them all.
+- Outlook's row notes when the link's cc or bcc won't reach it.
+- A standalone `dist/mailtoui.css` (`mailtoui/mailtoui.css`) for sites that link the stylesheet themselves, with `embedStyles: false`.
+- Theming through a short set of `--mailtoui-*` CSS custom properties.
+- Keyboard focus stays inside the modal while it's open and returns to the link on close, the page behind it doesn't scroll, and screen readers announce a copy.
 - A website with live demos at [mariordev.github.io/mailtoui](https://mariordev.github.io/mailtoui/), replacing mailtoui.com. The docs for each major version are Markdown in `docs/`, which the site is built from.
 
 ### Changed
@@ -30,7 +37,9 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - Mobile is detected with a media query, so tablets without a trackpad count as mobile.
 - Outlook opens the compose page for personal accounts (Outlook.com), or for work and school accounts (Microsoft 365) with `outlookAccount: 'work'`. 1.x opened the work and school page, which opens no message for a personal account.
 - The modal grows in subtly, over 0.2s instead of 0.4s, and only fades in when reduced motion is on.
-- The footer links to the GitHub repository, since mailtoui.com is no longer the project's.
+- Copying shows a check on the copy button for a moment, and the button's word no longer changes.
+- The footer is the MailtoUI wordmark, linking to the new website, since mailtoui.com is no longer the project's.
+- `mailtoui:copy` fires on the copy button.
 - The build moved from gulp and browserify to Vite, with tests in Vitest.
 - Supported browsers are Chrome and Edge 123, Firefox 121, Safari 17.5, and later versions.
 
@@ -38,6 +47,8 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 
 - The icon options (`buttonIcon1` to `buttonIcon4`, and `buttonIconCopy`).
 - Custom modal templates. MailtoUI always builds its own modal.
+- Turning off the embedded styles with an element whose id is `mailtoui-styles`. Use `embedStyles: false`.
+- The 1.x custom properties and classes, replaced by the new modal's.
 
 ### Fixed
 
