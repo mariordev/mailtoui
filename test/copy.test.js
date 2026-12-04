@@ -111,11 +111,15 @@ test('a refused copy shows no check and fires no event', async () => {
     expect(onCopy).not.toHaveBeenCalled();
 });
 
-test('a copy that fails for another reason still rejects', async () => {
+test('a copy that fails for another reason rejects with a MailtoUI error that keeps the cause', async () => {
     link.click();
-    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Broken'));
+    const browserError = new Error('Broken');
+    navigator.clipboard.writeText.mockRejectedValueOnce(browserError);
 
-    await expect(copyAddresses(inModal('.mailtoui-copy-field'), ['a@example.com'], 'Copiado')).rejects.toThrow('Broken');
+    const copying = copyAddresses(inModal('.mailtoui-copy-field'), ['a@example.com'], 'Copiado');
+
+    await expect(copying).rejects.toThrow("MailtoUI: couldn't copy the addresses: Broken");
+    await expect(copying).rejects.toHaveProperty('cause', browserError);
 });
 
 test('a refusal after the dialog closed selects nothing', async () => {

@@ -62,7 +62,7 @@ export function createCopyStatus() {
  * any email app's To field, then show the check for a moment. When the browser refuses
  * the write (NotAllowedError: a cross-origin iframe without clipboard-write, or a denied
  * permission), the addresses are selected, if their dialog is still open, so copying them
- * by hand is one keystroke; any other error still rejects.
+ * by hand is one keystroke; any other error still rejects, as a MailtoUI error.
  *
  * @param  {Element}    copyField   The copy field, holding the button, the status, and the addresses.
  * @param  {String[]}   addresses   The link's to addresses.
@@ -94,8 +94,10 @@ export function copyAddresses(copyField, addresses, copiedText) {
     }
 
     function onCopyRefused(error) {
+        // Wrapped, so the console names MailtoUI rather than a bare browser error, as every
+        // other error the library raises does.
         if (error?.name !== 'NotAllowedError') {
-            throw error;
+            throw new Error(`MailtoUI: couldn't copy the addresses: ${error?.message ?? error}`, { cause: error });
         }
         // Selecting in a closed dialog would replace whatever the visitor selected since.
         if (copyField.isConnected && copyField.closest('.mailtoui-modal').open) {
