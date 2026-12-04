@@ -19,7 +19,7 @@ describe('resolveOptions', () => {
             theme: 'auto',
             embedStyles: true
         });
-        expect(texts.title).toBe('Send an email');
+        expect(texts.title).toBe('New email');
         expect(texts.deviceApp).toBe('Email app on this device');
     });
 
@@ -107,7 +107,7 @@ describe('texts', () => {
     });
 
     test('keep the default for a text passed as undefined', () => {
-        expect(resolveOptions({ texts: { title: undefined } }).texts.title).toBe('Send an email');
+        expect(resolveOptions({ texts: { title: undefined } }).texts.title).toBe('New email');
     });
 
     test('accept an empty string', () => {

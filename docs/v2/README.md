@@ -77,7 +77,7 @@ run({ texts: { title: 'Escribir un correo', copy: 'Copiar', copied: 'Copiado' } 
 
 | Text                   | Default                                 | Where it shows                                                                                   |
 | ---------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `title`                | `"Send an email"`                       | The modal title.                                                                                 |
+| `title`                | `"New email"`                           | The modal title.                                                                                 |
 | `to`                   | `"to"`                                  | Before the address in the header.                                                                |
 | `subject`              | `"Subject:"`                            | Before the subject in the header, when the link has one.                                         |
 | `gmail`                | `"Gmail"`                               | The Gmail email app.                                                                             |
@@ -205,7 +205,7 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - The modal doesn't exist until the first mailto link click, so code that looks up `#mailtoui-modal` at load gets `null`. Listen for the events on `document`.
 - Events are renamed with a `mailtoui:` prefix (`mailtoui:open`, `mailtoui:close`, `mailtoui:compose`, and `mailtoui:copy`) and now bubble.
 - Clicks on the modal's email apps now reach your page's own click handlers (1.x stopped them).
-- The default texts changed: the title reads "Send an email", the email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", and once the address is copied, the copy button shows a check while its word stays, and screen readers hear "Copied". Set [`texts`](#texts) to keep your own.
+- The default texts changed: the title reads "New email", the email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", and once the address is copied, the copy button shows a check while its word stays, and screen readers hear "Copied". Set [`texts`](#texts) to keep your own.
 - Texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
 - The modal is redesigned, and rebuilt as a native `<dialog>`: a list of email apps with letter tiles, the recipients and the subject in the header, and a light and a dark look. Its markup, classes, and custom properties are all new, so CSS written for the 1.x modal no longer applies; start again from the properties in [Theming](#theming).
 - Sass variables became custom properties, listed in [Theming](#theming).
