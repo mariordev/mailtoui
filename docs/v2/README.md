@@ -35,7 +35,39 @@ import { run } from 'mailtoui';
 run();
 ```
 
-In a framework, call `run()` once your component has mounted. It's safe to call any number of times (React StrictMode, remounts): each call takes its options fresh from the defaults, and links added to the page later work without calling it again.
+### In a framework
+
+Call `run()` once your root component has mounted, never at the top of a module: it listens on `document`, which doesn't exist while a page renders on the server. Links your components render later work without calling it again.
+
+React:
+
+```jsx
+import { useEffect } from 'react';
+import { run } from 'mailtoui';
+
+export default function App() {
+    useEffect(() => {
+        run();
+    }, []);
+
+    // ...
+}
+```
+
+In Next.js, put it in a client component (`'use client'`).
+
+Vue, Nuxt included:
+
+```js
+import { onMounted } from 'vue';
+import { run } from 'mailtoui';
+
+onMounted(() => {
+    run();
+});
+```
+
+It's safe to call any number of times (React StrictMode, remounts): each call takes its options fresh from the defaults.
 
 ## Options
 

@@ -43,6 +43,8 @@ import { run } from 'mailtoui';
 run();
 ```
 
+Using React or Vue? Call `run()` once your app has mounted, as [In a framework](https://mariordev.github.io/mailtoui/v2/#in-a-framework) shows.
+
 ## Documentation
 
 | Version | Status                      | Docs                                                                                 |

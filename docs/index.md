@@ -49,4 +49,6 @@ import { run } from 'mailtoui';
 run();
 ```
 
+Using React or Vue? Call `run()` once your app has mounted, as [In a framework](/v2/#in-a-framework) shows.
+
 Everything else is in the [2.x docs](/v2/).
