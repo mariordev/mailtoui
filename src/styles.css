@@ -1,0 +1,518 @@
+/*
+ * Theme MailtoUI by overriding these custom properties on .mailtoui-modal, the dialog, not
+ * on :root. Each color is a light-dark() pair, so one value serves both color schemes.
+ * Kept at one class, so a site's own .mailtoui-modal rule overrides them.
+ */
+.mailtoui-modal {
+    --mailtoui-animation-speed: 0.2s;
+    --mailtoui-backdrop-color: light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62));
+    --mailtoui-surface-color: light-dark(#fff, #1c1c1f);
+    --mailtoui-ink-color: light-dark(#18181b, #f4f4f5);
+    --mailtoui-muted-color: light-dark(#71717a, #a1a1aa);
+    --mailtoui-line-color: light-dark(#e4e4e7, #2e2e33);
+    --mailtoui-field-color: light-dark(#f4f4f5, #2e2e34);
+    --mailtoui-hover-color: light-dark(#f4f4f5, #27272b);
+    --mailtoui-accent-color: light-dark(#18181b, #f4f4f5);
+    --mailtoui-success-color: light-dark(#15803d, #4ade80);
+    --mailtoui-modal-radius: 14px;
+}
+
+/*
+ * The page's own CSS never reaches the modal: every rule here is scoped by the dialog's id,
+ * which outranks a page's element, state, and attribute selectors (button, a:hover,
+ * a[target='_blank']::after), and each element starts from the browser's own styles. A site
+ * restyles a part on purpose with #mailtoui-modal .mailtoui-<part>, or the properties above.
+ */
+#mailtoui-modal {
+    all: revert;
+    box-sizing: border-box;
+    width: 440px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--mailtoui-line-color);
+    border-radius: var(--mailtoui-modal-radius);
+    background-color: var(--mailtoui-surface-color);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.06),
+        0 12px 32px -8px rgba(0, 0, 0, 0.28);
+    color: var(--mailtoui-ink-color);
+    font:
+        15px/1.45 system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+
+    /* Inherited from the page's body unless set here, and the reset above keeps them inherited. */
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: left;
+    text-indent: 0;
+    text-transform: none;
+    text-shadow: none;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: manual;
+    cursor: auto;
+    visibility: visible;
+
+    /* 'page' sets nothing, so the dialog inherits the page's own color-scheme. */
+    &[data-theme='auto'] {
+        color-scheme: light dark;
+    }
+
+    &[data-theme='light'] {
+        color-scheme: light;
+    }
+
+    &[data-theme='dark'] {
+        color-scheme: dark;
+    }
+
+    &:modal {
+        animation: mailtoui-appear var(--mailtoui-animation-speed);
+    }
+
+    &::backdrop {
+        all: revert;
+        animation: mailtoui-fade var(--mailtoui-animation-speed);
+        background-color: var(--mailtoui-backdrop-color);
+    }
+
+    /* Paths keep their own shape attribute, which the full reset would drop, so only what a page sets on them is put back. */
+    & :where(*:not(path)),
+    & :where(*)::before,
+    & :where(*)::after {
+        all: revert;
+    }
+
+    & :where(path) {
+        fill: inherit;
+        stroke: inherit;
+        stroke-width: inherit;
+        stroke-linecap: inherit;
+        stroke-linejoin: inherit;
+        stroke-dasharray: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+        animation: none;
+    }
+
+    /* What every part assumes. Inside :where(), so every part's own rule below overrides them. */
+    & :where(*) {
+        box-sizing: border-box;
+    }
+
+    & :where(h2, p, ul, li) {
+        margin: 0;
+        padding: 0;
+    }
+
+    & :where(ul) {
+        list-style: none;
+    }
+
+    & :where(a, button) {
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-decoration: none;
+    }
+
+    & :where(button) {
+        margin: 0;
+        cursor: pointer;
+    }
+
+    & :where(:focus-visible) {
+        outline: 2px solid var(--mailtoui-accent-color);
+        outline-offset: 2px;
+    }
+
+    & .mailtoui-icon {
+        display: block;
+        flex: none;
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+    }
+}
+
+/* :modal only matches a dialog opened with showModal(), so a router's cached copy with open set stays hidden, with its id or without. */
+#mailtoui-modal:not(:modal),
+.mailtoui-modal:not(:modal) {
+    display: none;
+}
+
+/* Scrolling the page behind the dialog would move what the visitor clicked away from. */
+html:has(.mailtoui-modal:modal) {
+    overflow: hidden;
+}
+
+/* Hiding a scrollbar that takes space would widen the page and shift it sideways. */
+html:has(#mailtoui-modal[data-page-scrollbar]:modal) {
+    scrollbar-gutter: stable;
+}
+
+#mailtoui-modal .mailtoui-modal-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 24px 16px;
+}
+
+#mailtoui-modal .mailtoui-modal-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+#mailtoui-modal .mailtoui-modal-title {
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Pulled out by its own padding, so the icon, not the button, lines up with the rows' end icons. */
+#mailtoui-modal .mailtoui-modal-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -5px -7px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--mailtoui-muted-color);
+
+    &:hover {
+        background-color: var(--mailtoui-hover-color);
+        color: var(--mailtoui-ink-color);
+    }
+}
+
+#mailtoui-modal .mailtoui-instruction-line,
+#mailtoui-modal .mailtoui-subject-line {
+    margin-top: 2px;
+    color: var(--mailtoui-muted-color);
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#mailtoui-modal .mailtoui-email-apps {
+    display: grid;
+    /* Not 1fr, whose auto minimum lets a long name widen the row past the dialog instead of truncating. */
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 14px 8px;
+}
+
+#mailtoui-modal .mailtoui-email-app {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px;
+    border-radius: 10px;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--mailtoui-hover-color);
+    }
+
+    /* The row's own background shows the focus, so the ring sits inside it. */
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+
+    /* At rest the device tile matches the hover color, so it takes the surface color to stay visible. */
+    &:hover .mailtoui-device-tile,
+    &:focus-visible .mailtoui-device-tile {
+        background-color: var(--mailtoui-surface-color);
+    }
+}
+
+#mailtoui-modal .mailtoui-email-app-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--mailtoui-field-color);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Each letter tile's brand color is set on the element; white letters keep 4.5:1 on each. */
+#mailtoui-modal .mailtoui-letter-tile {
+    color: #fff;
+}
+
+#mailtoui-modal .mailtoui-email-app-text {
+    flex: 1;
+    min-width: 0;
+}
+
+#mailtoui-modal .mailtoui-email-app-name,
+#mailtoui-modal .mailtoui-email-app-note {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#mailtoui-modal .mailtoui-email-app-name {
+    font-weight: 500;
+}
+
+#mailtoui-modal .mailtoui-email-app-note {
+    color: var(--mailtoui-muted-color);
+    font-size: 12px;
+}
+
+#mailtoui-modal .mailtoui-email-app-end-icon {
+    display: flex;
+    color: var(--mailtoui-muted-color);
+}
+
+#mailtoui-modal .mailtoui-copy-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin: 0 14px 16px;
+    padding: 4px 4px 4px 16px;
+    border: 1px solid var(--mailtoui-line-color);
+    border-radius: 10px;
+    background-color: var(--mailtoui-field-color);
+    font-size: 14px;
+
+    & .mailtoui-recipients {
+        flex: 1;
+    }
+
+    /* Near the dialog's foot, so the list opens upward over the email apps. */
+    & .mailtoui-recipient-list {
+        top: auto;
+        bottom: calc(100% + 6px);
+    }
+}
+
+/* At most 45% of the field, so a long label never pushes the address out of view. */
+#mailtoui-modal .mailtoui-copy-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    max-width: 45%;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--mailtoui-line-color);
+    border-radius: 6px;
+    background-color: var(--mailtoui-surface-color);
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover {
+        background-color: var(--mailtoui-line-color);
+    }
+}
+
+#mailtoui-modal .mailtoui-copy-button-icon-only {
+    padding: 6px 9px;
+}
+
+#mailtoui-modal .mailtoui-copy-icon {
+    display: flex;
+    flex: none;
+}
+
+#mailtoui-modal .mailtoui-copy-button-copied .mailtoui-copy-icon {
+    color: var(--mailtoui-success-color);
+}
+
+#mailtoui-modal .mailtoui-copy-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Heard, not seen: the live region that announces a copy. */
+#mailtoui-modal .mailtoui-copy-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+}
+
+#mailtoui-modal .mailtoui-recipients {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#mailtoui-modal .mailtoui-recipient-first {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#mailtoui-modal .mailtoui-recipients-chip {
+    flex: none;
+    padding: 3px 7px;
+    border: 1px solid var(--mailtoui-line-color);
+    border-radius: 999px;
+    background-color: var(--mailtoui-field-color);
+    color: var(--mailtoui-ink-color);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+
+    &:hover,
+    &[aria-expanded='true'] {
+        background-color: var(--mailtoui-line-color);
+    }
+}
+
+#mailtoui-modal .mailtoui-recipient-list {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 6px);
+    left: 0;
+    width: max-content;
+    max-width: 280px;
+    padding: 4px;
+    border: 1px solid var(--mailtoui-line-color);
+    border-radius: 10px;
+    background-color: var(--mailtoui-surface-color);
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.3);
+    color: var(--mailtoui-ink-color);
+
+    &[hidden] {
+        display: none;
+    }
+
+    /* Three rows of 32px show at once, as recipients.js counts; a longer list scrolls. */
+    & ul {
+        max-height: calc(3 * 32px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    & li {
+        height: 32px;
+        padding: 0 10px;
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 32px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+#mailtoui-modal .mailtoui-recipient-count {
+    margin-top: 4px;
+    padding: 6px 10px 4px;
+    border-top: 1px solid var(--mailtoui-line-color);
+    color: var(--mailtoui-muted-color);
+    font-size: 12px;
+}
+
+/* The space below the copy field sets the footer apart, so it needs no divider. */
+#mailtoui-modal .mailtoui-modal-foot {
+    display: flex;
+    justify-content: center;
+    padding: 0 24px 16px;
+    font-size: 12px;
+}
+
+/* The wordmark, as on the site: mailto bold, UI regular. */
+#mailtoui-modal .mailtoui-wordmark {
+    border-radius: 4px;
+    color: var(--mailtoui-muted-color);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    &:hover {
+        color: var(--mailtoui-ink-color);
+    }
+}
+
+#mailtoui-modal .mailtoui-wordmark-ui {
+    font-weight: 400;
+}
+
+/* Narrow screens: the dialog sits at the bottom, where a thumb reaches it. */
+@media (max-width: 480px) {
+    #mailtoui-modal {
+        margin-block: auto max(16px, env(safe-area-inset-bottom));
+    }
+
+    #mailtoui-modal .mailtoui-email-app {
+        min-height: 56px;
+    }
+}
+
+/* Grows only a little, so the dialog reads as arriving rather than zooming in. */
+@keyframes mailtoui-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes mailtoui-fade {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/*
+ * Movement can make people with vestibular disorders unwell, so with reduced motion on the
+ * dialog only fades in. The same name, so the later rule wins.
+ */
+@media (prefers-reduced-motion: reduce) {
+    @keyframes mailtoui-appear {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+}

@@ -1,0 +1,121 @@
+/* Rules real sites and older frameworks ship, unlayered, written to reach every element. */
+html {
+    font-size: 20px;
+}
+body {
+    font:
+        italic small-caps 18px/2.2 Georgia,
+        serif;
+    color: #c00;
+    letter-spacing: 0.1em;
+    word-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 1px 1px 0 lime;
+    text-indent: 20px;
+    font-feature-settings: 'smcp';
+    white-space: pre-line;
+    cursor: crosshair;
+    hyphens: auto;
+    word-break: break-all;
+}
+*,
+*::before,
+*::after {
+    box-sizing: content-box;
+    transition: all 2s;
+}
+* {
+    margin: 0;
+    padding: 0;
+}
+dialog {
+    padding: 2em;
+    border: 5px solid red;
+    max-width: 300px;
+    background: yellow;
+    box-shadow: none;
+    border-radius: 0;
+}
+dialog::backdrop {
+    background: rgba(255, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+div {
+    border: 1px dashed blue;
+}
+span {
+    color: purple;
+    font-weight: 900;
+    vertical-align: middle;
+}
+p {
+    font-size: 22px;
+    line-height: 2;
+    margin-bottom: 1em;
+    color: green;
+}
+h2 {
+    font-size: 40px;
+    color: orange;
+    font-family: Impact, sans-serif;
+    margin-bottom: 20px;
+    border-bottom: 2px solid;
+}
+ul,
+li {
+    list-style: square;
+    margin-left: 20px;
+}
+li::before {
+    content: '→ ';
+}
+a {
+    color: magenta;
+    border-bottom: 2px solid;
+    font-weight: bold;
+    text-decoration: underline wavy;
+}
+a:hover,
+a:focus {
+    text-decoration: underline;
+    color: red;
+    background: yellow;
+}
+a[target='_blank']::after {
+    content: ' ↗';
+}
+button {
+    background: linear-gradient(red, blue);
+    color: white;
+    border: 3px solid black;
+    border-radius: 0;
+    padding: 20px;
+    min-width: 120px;
+    height: 60px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px red;
+    font-size: 22px;
+    line-height: 3;
+    vertical-align: bottom;
+}
+button:hover {
+    background: black;
+    transform: scale(1.2);
+}
+[type='button'] {
+    -webkit-appearance: button;
+    width: 200px;
+}
+svg {
+    width: 100px;
+    height: 100px;
+    display: block;
+    fill: red;
+}
+svg path {
+    stroke-width: 5;
+}
+:focus-visible {
+    outline: 4px dashed red;
+}

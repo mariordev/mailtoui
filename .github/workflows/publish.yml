@@ -1,0 +1,89 @@
+name: Publish
+
+# On a full release only, so a prerelease never becomes the version npm installs by default.
+on:
+  release:
+    types: [released]
+
+# id-token lets npm verify this run through trusted publishing, so no npm token is stored
+# in the repository, and signs the provenance that links the package to this commit.
+permissions:
+  contents: read
+  id-token: write
+
+# One run at a time, so two releases can't both pass the newer-than-latest check before
+# either is staged. GitHub keeps one pending run per group: a third release made while one
+# waits cancels the waiting run, which shows as canceled in Actions.
+# That version is skipped, since a newer one is then latest: its changes ship in the next
+# patch release.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, to check the tagged commit is on master.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      # Staged publishing needs npm 11.15.0 or later, which the Node release may not bundle.
+      - run: npm install --global npm@11
+      # A tag that doesn't match the version would publish something other than what the
+      # release names, and a prerelease version promoted to a full release would take latest.
+      - name: Check the tag is v plus package.json's plain X.Y.Z version
+        run: |
+          package_version=$(node --print "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$package_version" ]; then
+              echo "The tag $GITHUB_REF_NAME isn't v plus package.json's version $package_version." >&2
+              exit 1
+          fi
+          if ! [[ "$package_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "A full release takes a plain X.Y.Z version, not $package_version." >&2
+              exit 1
+          fi
+      # A release can target any branch, and anything published here carries provenance
+      # that makes it look reviewed.
+      - name: Check the tagged commit is on master
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+              echo "The tag $GITHUB_REF_NAME points at a commit that isn't on master." >&2
+              exit 1
+          fi
+      # Every publish here takes latest, so an older version (a patch for an earlier line)
+      # would move every install back to it.
+      - name: Check the version is newer than npm's latest
+        run: |
+          package_version=$(node --print "require('./package.json').version")
+          latest_version=$(npm view mailtoui dist-tags.latest)
+          if [ -z "$latest_version" ]; then
+              echo "npm view returned no latest version for mailtoui. Check the registry and re-run." >&2
+              exit 1
+          fi
+          if ! [[ "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "npm's latest is $latest_version, not a plain X.Y.Z version. Point latest back at the newest full release with npm dist-tag first." >&2
+              exit 1
+          fi
+          node --eval '
+              const [packageParts, latestParts] = process.argv.slice(1).map((version) => version.split(".").map(Number))
+              const firstDifference = packageParts.findIndex((part, index) => part !== latestParts[index])
+              process.exit(firstDifference !== -1 && packageParts[firstDifference] > latestParts[firstDifference] ? 0 : 1)
+          ' "$package_version" "$latest_version" || {
+              echo "$package_version isn't newer than npm's latest, $latest_version." >&2
+              exit 1
+          }
+      - run: npm ci
+      # Run here rather than left to prepublishOnly, since npm doesn't document whether
+      # stage publish runs that script, and a failing check must stop the release.
+      - run: npm run check
+      # Staged, not published: the version goes live only once a maintainer approves it on
+      # npm with 2FA, so a compromised workflow run can't ship a release on its own. The
+      # trusted publisher allows stage publish only, so a plain npm publish here would fail.
+      # The site isn't deployed from here: until the approval it would document a version
+      # npm doesn't serve. Run the Pages workflow from master once the version is approved.
+      - run: npm stage publish --provenance --access public --tag latest

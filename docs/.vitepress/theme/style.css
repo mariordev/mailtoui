@@ -1,0 +1,491 @@
+/* The old mailtoui.com's teal, on VitePress's default theme. */
+:root {
+    --vp-c-brand-1: #1f6f61;
+    --vp-c-brand-2: #26806f;
+    --vp-c-brand-3: #26806f;
+    --vp-c-brand-soft: rgba(77, 192, 181, 0.16);
+    --vp-button-brand-bg: #26806f;
+    --vp-button-brand-hover-bg: #1f6f61;
+    --vp-button-brand-active-bg: #1a5e52;
+    --hero-grid-color: rgba(60, 60, 67, 0.07);
+    /* Gold for the hero's mailto:, dark enough for 4.9:1 on white. */
+    --hero-mailto-color: #a16207;
+}
+
+.dark {
+    --hero-mailto-color: #e3b341;
+    --vp-c-brand-1: #5fd0c4;
+    --vp-c-brand-2: #4dc0b5;
+    --vp-c-brand-3: #26806f;
+    --hero-grid-color: rgba(255, 255, 245, 0.05);
+}
+
+/* The wordmark, as on the old banner: mailto heavy, UI light, in the brand's teal. */
+.VPNavBarTitle .title {
+    color: var(--vp-c-brand-1);
+    font-family: Roboto, var(--vp-font-family-base);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.wordmark-light {
+    font-weight: 300;
+}
+
+/*
+ * VitePress sets the title and a sidebar's heading at body size, so neither stands out from
+ * the links around it. One more class than VitePress's scoped rules, so these win.
+ */
+.VPNavBar .VPNavBarTitle .title {
+    font-size: 1.5rem;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item > .text {
+    font-size: 1rem;
+}
+
+/*
+ * VitePress caps the docs column at 43rem, so the code examples, most of them HTML and CSS
+ * with long lines, scroll sideways. One more class than VitePress's scoped rule, so it wins.
+ */
+.VPDoc.has-aside .content .content-container {
+    max-width: 56rem;
+}
+
+/*
+ * The page's 90rem limit leaves the wider column short of its cap on big screens. Raised
+ * only where the screen is at least that wide, since VitePress sizes the sidebar from the
+ * gap between the screen and this limit, and a limit wider than the screen squeezes it.
+ */
+@media (min-width: 100rem) {
+    :root {
+        --vp-layout-max-width: 100rem;
+    }
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item {
+    margin-bottom: 0.5rem;
+}
+
+.VPHero {
+    background-image:
+        linear-gradient(var(--hero-grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--hero-grid-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/*
+ * The heading's first line needs about 616px, and VitePress gives the text half 592px, so
+ * one word wrapped onto a third line. The demo beside it is far narrower than its half, so
+ * it gives up the room. Balanced wrapping covers the widths where three lines remain, so no
+ * word sits alone. One more class than VitePress's scoped rules, so these win.
+ */
+.VPHero .text {
+    text-wrap: balance;
+}
+
+/* Written as the URL scheme it is, so the heading names what the library enhances. */
+.hero-mailto {
+    color: var(--hero-mailto-color);
+    font-family: var(--vp-font-family-mono);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+@media (min-width: 960px) {
+    .VPHero.has-image .container .main,
+    .VPHero.has-image .container .text {
+        max-width: 640px;
+    }
+}
+
+/*
+ * Narrow screens: VitePress puts the hero image above the text in a fixed square, made for
+ * a picture. The demo reads after the text, at its own height.
+ */
+@media (max-width: 959px) {
+    .VPHome .VPHero .image {
+        order: 3;
+        margin: 1.5rem 0 0;
+    }
+
+    .VPHome .VPHero .image-container {
+        width: auto;
+        height: auto;
+    }
+}
+
+/*
+ * VitePress sets the cards' text smaller than the page's, which reads as fine print for the
+ * four points the home page makes. One more class than VitePress's scoped rules, so these win.
+ */
+.VPFeature .box .title {
+    font-size: 1.125rem;
+}
+
+.VPFeature .box .details {
+    font-size: 0.9375rem;
+}
+
+/* The feature icons are line drawings, so they take the brand color as their stroke. */
+.VPFeature .icon {
+    color: var(--vp-c-brand-1);
+}
+
+.VPFeature .icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.75;
+}
+
+/* Above the hero image's background layer, which otherwise takes the demo's clicks. */
+.hero-demo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 24px;
+}
+
+.hero-demo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 40px;
+    border: 2px solid var(--vp-c-brand-2);
+    border-radius: 26px;
+    background-color: var(--vp-c-bg);
+    color: var(--vp-c-brand-1);
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+}
+
+.hero-demo-link:hover,
+.hero-demo-link:focus-visible {
+    background-color: var(--vp-c-brand-3);
+    color: #fff;
+}
+
+/* Centered on the arrow's tail, so the arrow reads as coming from the note. */
+.hero-demo-note {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin: 0;
+    color: var(--vp-c-text-1);
+    font-family: 'Patrick Hand', cursive;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.hero-demo-note svg {
+    /* Half the note's two lines, so the tail ends level with the note's middle. */
+    margin-bottom: 1.15em;
+    width: 44px;
+    height: 72px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 4;
+}
+
+/* The playground: the panel above the scenarios on narrow screens, beside them on wide ones. */
+.playground {
+    display: grid;
+    gap: 24px;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 24px;
+
+    @media (min-width: 960px) {
+        grid-template-columns: 300px minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+        padding: 32px;
+    }
+
+    & a {
+        color: var(--vp-c-brand-1);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: var(--vp-c-brand-2);
+        }
+    }
+
+    & code {
+        font-family: var(--vp-font-family-mono);
+        font-size: 0.85em;
+    }
+
+    & button,
+    & select {
+        min-height: 36px;
+        padding: 6px 12px;
+        border: 1px solid var(--vp-c-border);
+        border-radius: 8px;
+        background-color: var(--vp-c-bg);
+        color: var(--vp-c-text-1);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--vp-c-brand-1);
+        }
+    }
+
+    /* Outlined in the brand teal, as the home page's demo link, so they stand out from the gray cards. */
+    & button {
+        border-color: var(--vp-c-brand-2);
+        color: var(--vp-c-brand-1);
+        font-weight: 600;
+        transition:
+            background-color 0.25s,
+            color 0.25s;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--vp-c-brand-3);
+            color: #fff;
+        }
+    }
+
+    /* Room for the chevron the field draws, since the native arrow can't be moved off the border. */
+    & select {
+        padding-right: 36px;
+        appearance: none;
+    }
+}
+
+.playground-panel {
+    display: grid;
+    gap: 16px;
+
+    @media (min-width: 960px) {
+        position: sticky;
+        top: calc(var(--vp-nav-height) + 24px);
+        max-height: calc(100vh - var(--vp-nav-height) - 48px);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+}
+
+.playground-settings,
+.playground-log,
+.playground-card {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.playground-settings {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+
+    /* Set apart from the last checkbox, so the actions read as acting on the whole panel. */
+    & .playground-buttons {
+        margin-top: 8px;
+    }
+}
+
+.playground-panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.playground-field {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+
+    /* The select's chevron, 12px in from its border, in the site's text color in either theme. */
+    &::after {
+        position: absolute;
+        right: 12px;
+        bottom: 11px;
+        width: 14px;
+        height: 14px;
+        background-color: currentColor;
+        content: '';
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+            center / contain no-repeat;
+        pointer-events: none;
+    }
+}
+
+.playground-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+
+    & input {
+        accent-color: var(--vp-c-brand-1);
+    }
+}
+
+.playground-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.playground-log {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    min-height: 160px;
+    padding: 16px;
+}
+
+.playground-log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.playground-log-entries {
+    max-height: 320px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    font-size: 12px;
+
+    @media (min-width: 960px) {
+        max-height: none;
+    }
+}
+
+.playground-log-entry {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px solid var(--vp-c-divider);
+
+    & time,
+    & span {
+        color: var(--vp-c-text-2);
+    }
+
+    & time {
+        font-variant-numeric: tabular-nums;
+    }
+
+    & span {
+        overflow-wrap: anywhere;
+    }
+}
+
+.playground-log-event strong {
+    color: var(--vp-c-brand-1);
+}
+
+.playground-log-error strong {
+    color: var(--vp-c-danger-1);
+}
+
+.playground-main {
+    min-width: 0;
+}
+
+.playground-title {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.playground-intro {
+    max-width: 48rem;
+    margin: 0 0 32px;
+    color: var(--vp-c-text-2);
+}
+
+.playground-group {
+    margin-bottom: 32px;
+}
+
+.playground-group-title {
+    margin: 0 0 12px;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.playground-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+
+    & + .playground-buttons {
+        margin-top: 12px;
+    }
+}
+
+.playground-card {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    padding: 14px 16px;
+}
+
+.playground .playground-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    font-weight: 600;
+}
+
+.playground-card-button {
+    justify-self: start;
+    font-weight: 600;
+}
+
+.playground-card-note {
+    margin: 0;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+}
+
+.playground-card-href {
+    overflow: hidden;
+    color: var(--vp-c-text-3);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playground-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+/* A site's own touch on the modal: the focus ring in the site's brand teal. */
+.playground-site-accent .mailtoui-modal {
+    --mailtoui-accent-color: var(--vp-c-brand-1);
+}
