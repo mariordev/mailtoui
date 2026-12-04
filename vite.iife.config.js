@@ -1,19 +1,6 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
-import { browserTargets, outDir } from './vite.config.js';
-
-const packageJson = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, 'package.json'), 'utf8'));
-
-// A /*! */ comment is the convention minifiers and CDNs keep as a license comment.
-const banner = `/*!
- * MailtoUI - ${packageJson.description}
- *
- * @version ${packageJson.version}
- * @link ${packageJson.homepage}
- * @author ${packageJson.author.name} - ${packageJson.author.url}
- * @license ${packageJson.license}
- */`;
+import { banner, browserTargets, outDir } from './vite.config.js';
 
 export default defineConfig({
     build: {

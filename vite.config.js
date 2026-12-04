@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -8,9 +9,24 @@ export const browserTargets = ['chrome123', 'edge123', 'firefox121', 'safari17.5
 
 export const outDir = path.resolve(import.meta.dirname, 'dist');
 
+const packageJson = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, 'package.json'), 'utf8'));
+
+// On every built file, so a copy of any one of them keeps the version and the license
+// notice the MIT license asks to travel with it. A /*! */ comment is the convention
+// minifiers and CDNs keep as a license comment.
+export const banner = `/*!
+ * mailtoUI - ${packageJson.description}
+ *
+ * @version ${packageJson.version}
+ * @link ${packageJson.homepage}
+ * @author ${packageJson.author.name} - ${packageJson.author.url}
+ * @license ${packageJson.license}
+ */`;
+
 /**
  * Write dist/mailtoui.css, for sites that link the stylesheet (embedStyles: false), from
- * the very string the build embeds in the JS, so the two can never differ.
+ * the very string the build embeds in the JS, so the two can never differ beyond the
+ * banner, which the embedded copy leaves out since no one copies it from the page.
  */
 function emitStandaloneStylesheet() {
     let minifiedCss = null;
@@ -37,7 +53,7 @@ function emitStandaloneStylesheet() {
             if (minifiedCss === null) {
                 throw new Error('MailtoUI build: the inline stylesheet was never transformed.');
             }
-            this.emitFile({ type: 'asset', fileName: 'mailtoui.css', source: minifiedCss });
+            this.emitFile({ type: 'asset', fileName: 'mailtoui.css', source: `${banner}\n${minifiedCss}` });
         }
     };
 }
@@ -56,7 +72,12 @@ export default defineConfig({
         // Bundlers minify the JS, so the ESM build stays readable.
         minify: false,
         // Bundlers never minify CSS held in a string literal, so it is minified here.
-        cssMinify: true
+        cssMinify: true,
+        rolldownOptions: {
+            output: {
+                postBanner: banner
+            }
+        }
     },
     server: {
         watch: {

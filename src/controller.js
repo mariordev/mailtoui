@@ -53,9 +53,14 @@ function onDocumentClick(event) {
         cleanUpAfterRouter();
         if (isInsideModal(target)) {
             onModalClick(event, target);
+            return;
         }
         // The page behind the dialog is inert, so a click outside it is a script's
-        // link.click(), which must not replace what the visitor is looking at.
+        // link.click(). Blocked, so the device's email app doesn't open behind the modal
+        // the visitor is still using.
+        if (findHandledMailtoLink(target) !== null) {
+            event.preventDefault();
+        }
         return;
     }
 
@@ -66,18 +71,38 @@ function onDocumentClick(event) {
     }
 
     // Another handler (a router, analytics) already took this click.
-    if (event.defaultPrevented || target.closest('.' + currentOptions.linkClass) === null) {
+    if (event.defaultPrevented) {
         return;
     }
 
-    const link = target.closest('a');
-    // The class may sit on a wrapper whose other links aren't mail links.
-    if (link === null || link.protocol !== 'mailto:') {
+    const link = findHandledMailtoLink(target);
+    if (link === null) {
         return;
     }
 
     cleanUpAfterRouter();
     onMailtoLinkClick(event, link);
+}
+
+/**
+ * The mailto link a click on the target follows, when mailtoUI handles it: the link class
+ * on the link or on an element around it.
+ *
+ * @param  {Element}                target  The clicked element.
+ * @return {HTMLAnchorElement|null}         The link, or null when mailtoUI leaves the click alone.
+ */
+function findHandledMailtoLink(target) {
+    if (target.closest('.' + currentOptions.linkClass) === null) {
+        return null;
+    }
+
+    const link = target.closest('a');
+    // The class may sit on a wrapper whose other links aren't mail links.
+    if (link === null || link.protocol !== 'mailto:') {
+        return null;
+    }
+
+    return link;
 }
 
 /**
