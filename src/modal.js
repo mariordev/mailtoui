@@ -498,7 +498,7 @@ function setButtonIcon(iconSpan, iconUrl, linkClass) {
 function hydrateModal(link, mailtoFields) {
     const { modal, options } = activeBuild;
     const findInModal = (suffix) => modal.querySelector('#' + prefix(options.linkClass, suffix));
-    const composeUrls = buildComposeUrls(mailtoFields);
+    const composeUrls = buildComposeUrls(mailtoFields, options.outlookAccount);
 
     for (const [buttonNumber, composeUrl] of [
         [1, composeUrls.gmail],

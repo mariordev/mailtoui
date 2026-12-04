@@ -32,7 +32,7 @@ describe('a custom template', () => {
         expect(template.querySelector('svg')).not.toBeNull();
         expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy it');
         expect(byId('mailtoui-email-address').textContent).toBe('a@example.com');
-        expect(byId('mailtoui-button-2').getAttribute('href')).toMatch(/^https:\/\/outlook\.office\.com\//);
+        expect(byId('mailtoui-button-2').getAttribute('href')).toMatch(/^https:\/\/outlook\.live\.com\//);
         expect(document.querySelectorAll('[data-mailtoui-built="modal"]')).toHaveLength(0);
     });
 
