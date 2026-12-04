@@ -15,7 +15,7 @@ MailtoUI turns your mailto links into a small menu: your visitors compose a new 
 <p align="center">
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshot-dark.png">
-        <img src="docs/public/screenshot-light.png" width="390" alt="The MailtoUI modal, listing Gmail, Outlook, Yahoo Mail, and the email app on this device, with a copy button next to the address">
+        <img src="docs/public/screenshot-light.png" width="440" alt="The MailtoUI modal, listing Gmail, Outlook, Yahoo Mail, and the email app on this device, with a copy button next to the address">
     </picture>
 </p>
 
