@@ -157,6 +157,10 @@ function buildModal(options) {
     // The stylesheet maps it to color-scheme, so dist/mailtoui.css carries the mapping too.
     dialog.setAttribute('data-theme', options.theme);
     dialog.setAttribute('aria-labelledby', 'mailtoui-modal-title');
+    // Screen readers announce what the dialog is for, as the line under the title tells everyone else.
+    if (texts.instruction !== '') {
+        dialog.setAttribute('aria-describedby', 'mailtoui-modal-instruction');
+    }
 
     // The content sits in a wrapper, so a click whose target is the dialog itself is always
     // on the backdrop (Safari 17.5 has no closedby).
@@ -209,6 +213,14 @@ function createHead(texts) {
     title.id = 'mailtoui-modal-title';
     title.textContent = texts.title;
     heading.append(title);
+
+    // An empty instruction leaves the line out rather than keeping an empty one.
+    if (texts.instruction !== '') {
+        const instructionLine = createElementWithClass('p', 'mailtoui-instruction-line');
+        instructionLine.id = 'mailtoui-modal-instruction';
+        instructionLine.textContent = texts.instruction;
+        heading.append(instructionLine);
+    }
 
     const closeButton = createElementWithClass('button', 'mailtoui-modal-close');
     closeButton.type = 'button';
@@ -279,8 +291,7 @@ function createFoot() {
 }
 
 /**
- * Fill the dialog with the clicked link's data: the compose URLs, the header's recipients
- * and subject, the Outlook note, and the copy field. Page-derived text only through
+ * Fill the dialog with the clicked link's data: the compose URLs, the header's subject, the Outlook note, and the copy field. Page-derived text only through
  * textContent, since a link may carry markup.
  */
 function fillModal(build, link, mailtoFields) {
@@ -319,9 +330,9 @@ function fillModal(build, link, mailtoFields) {
 
     const heading = dialog.querySelector('.mailtoui-modal-heading');
     const headingLines = [dialog.querySelector('.mailtoui-modal-title')];
-    // A link with no to address (mailto:?subject=x) has nothing to show or copy.
-    if (hasToAddress) {
-        headingLines.push(createToLine(mailtoFields.toAddresses, texts));
+    const instructionLine = dialog.querySelector('.mailtoui-instruction-line');
+    if (instructionLine !== null) {
+        headingLines.push(instructionLine);
     }
     if (mailtoFields.subject !== '') {
         headingLines.push(createSubjectLine(mailtoFields.subject, texts));
@@ -329,6 +340,7 @@ function fillModal(build, link, mailtoFields) {
     heading.replaceChildren(...headingLines);
 
     dialog.querySelector('.mailtoui-copy-field')?.remove();
+    // A link with no to address (mailto:?subject=x) has nothing to show or copy.
     if (hasToAddress) {
         dialog.querySelector('.mailtoui-modal-foot').before(createCopyField(mailtoFields.toAddresses, texts));
     }
@@ -351,18 +363,6 @@ function findCcAndBccNoteText(mailtoFields, texts) {
         return texts.bccNotSupported;
     }
     return '';
-}
-
-function createToLine(toAddresses, texts) {
-    const toLine = createElementWithClass('div', 'mailtoui-to-line');
-    if (texts.to !== '') {
-        const toLabel = createElementWithClass('span', 'mailtoui-to-label');
-        toLabel.textContent = texts.to;
-        toLine.append(toLabel);
-    }
-    toLine.append(createRecipients(toAddresses, texts, 'mailtoui-to-recipient-list'));
-
-    return toLine;
 }
 
 function createSubjectLine(subject, texts) {

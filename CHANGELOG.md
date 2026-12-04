@@ -17,7 +17,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 ### Added
 
 - An ES module build (`import { run } from 'mailtoui'`), next to the script-tag build that now exposes `MailtoUI.run()`.
-- A redesigned modal: a native `<dialog>` that lists the email apps with letter tiles in their brand colors, shows the recipients and the subject in its header, and has a light and a dark look.
+- A redesigned modal: a native `<dialog>` that lists the email apps with letter tiles in their brand colors, tells visitors what to do under its title, shows the subject in its header, and has a light and a dark look.
 - The `theme` option: the visitor's system setting by default, light, dark, or the page's own `color-scheme`.
 - A link to several addresses shows the first one and a `+n` chip that lists them all, and "Copy all" copies them all.
 - Outlook's row notes when the link's cc or bcc won't reach it.

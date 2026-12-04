@@ -75,26 +75,26 @@ Set only the texts you want to change, for example to translate the modal:
 run({ texts: { title: 'Escribir un correo', copy: 'Copiar', copied: 'Copiado' } });
 ```
 
-| Text                   | Default                                 | Where it shows                                                                                   |
-| ---------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `title`                | `"New email"`                           | The modal title.                                                                                 |
-| `to`                   | `"to"`                                  | Before the address in the header.                                                                |
-| `subject`              | `"Subject:"`                            | Before the subject in the header, when the link has one.                                         |
-| `gmail`                | `"Gmail"`                               | The Gmail email app.                                                                             |
-| `outlook`              | `"Outlook"`                             | The Outlook email app.                                                                           |
-| `yahoo`                | `"Yahoo Mail"`                          | The Yahoo Mail email app.                                                                        |
-| `deviceApp`            | `"Email app on this device"`            | The email app on the visitor's device.                                                           |
-| `copy`                 | `"Copy"`                                | The copy button. An empty text leaves only its icon.                                             |
-| `copyAll`              | `"Copy all"`                            | The copy button when the link has several addresses. An empty text leaves only its icon.         |
-| `copyLabel`            | `"Copy address"`                        | The copy button's accessible name, which screen readers announce, whether its word shows or not. |
-| `copyAllLabel`         | `"Copy all addresses"`                  | The accessible name of the copy button for several addresses.                                    |
-| `copied`               | `"Copied"`                              | What screen readers announce once the address is copied.                                         |
-| `close`                | `"Close"`                               | The close button's accessible name, which screen readers announce.                               |
-| `moreRecipients`       | `"More recipients: {count}"`            | The `+n` chip's accessible name; `{count}` is the number of addresses it hides.                  |
-| `recipientCount`       | `"{count} recipients, scroll for more"` | Below a list of more than three addresses; `{count}` is the number of addresses.                 |
-| `ccNotSupported`       | `"Cc not supported"`                    | Under Outlook, when the link has cc, which Outlook ignores.                                      |
-| `bccNotSupported`      | `"Bcc not supported"`                   | Under Outlook, when the link has bcc.                                                            |
-| `ccAndBccNotSupported` | `"Cc and bcc not supported"`            | Under Outlook, when the link has both.                                                           |
+| Text                   | Default                                        | Where it shows                                                                                                         |
+| ---------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `title`                | `"New email"`                                  | The modal title.                                                                                                       |
+| `instruction`          | `"Select an email app to write your message."` | The line under the title, which screen readers also announce as the dialog's description. An empty text leaves it out. |
+| `subject`              | `"Subject:"`                                   | Before the subject in the header, when the link has one.                                                               |
+| `gmail`                | `"Gmail"`                                      | The Gmail email app.                                                                                                   |
+| `outlook`              | `"Outlook"`                                    | The Outlook email app.                                                                                                 |
+| `yahoo`                | `"Yahoo Mail"`                                 | The Yahoo Mail email app.                                                                                              |
+| `deviceApp`            | `"Email app on this device"`                   | The email app on the visitor's device.                                                                                 |
+| `copy`                 | `"Copy"`                                       | The copy button. An empty text leaves only its icon.                                                                   |
+| `copyAll`              | `"Copy all"`                                   | The copy button when the link has several addresses. An empty text leaves only its icon.                               |
+| `copyLabel`            | `"Copy address"`                               | The copy button's accessible name, which screen readers announce, whether its word shows or not.                       |
+| `copyAllLabel`         | `"Copy all addresses"`                         | The accessible name of the copy button for several addresses.                                                          |
+| `copied`               | `"Copied"`                                     | What screen readers announce once the address is copied.                                                               |
+| `close`                | `"Close"`                                      | The close button's accessible name, which screen readers announce.                                                     |
+| `moreRecipients`       | `"More recipients: {count}"`                   | The `+n` chip's accessible name; `{count}` is the number of addresses it hides.                                        |
+| `recipientCount`       | `"{count} recipients, scroll for more"`        | Below a list of more than three addresses; `{count}` is the number of addresses.                                       |
+| `ccNotSupported`       | `"Cc not supported"`                           | Under Outlook, when the link has cc, which Outlook ignores.                                                            |
+| `bccNotSupported`      | `"Bcc not supported"`                          | Under Outlook, when the link has bcc.                                                                                  |
+| `ccAndBccNotSupported` | `"Cc and bcc not supported"`                   | Under Outlook, when the link has both.                                                                                 |
 
 Texts are plain text: HTML tags and entities show as written. An unknown text or one that isn't a string throws.
 
@@ -207,7 +207,7 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - Clicks on the modal's email apps now reach your page's own click handlers (1.x stopped them).
 - The default texts changed: the title reads "New email", the email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", and once the address is copied, the copy button shows a check while its word stays, and screen readers hear "Copied". Set [`texts`](#texts) to keep your own.
 - Texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
-- The modal is redesigned, and rebuilt as a native `<dialog>`: a list of email apps with letter tiles, the recipients and the subject in the header, and a light and a dark look. Its markup, classes, and custom properties are all new, so CSS written for the 1.x modal no longer applies; start again from the properties in [Theming](#theming).
+- The modal is redesigned, and rebuilt as a native `<dialog>`: a list of email apps with letter tiles, a line under the title telling visitors what to do, the subject in the header, and a light and a dark look. Its markup, classes, and custom properties are all new, so CSS written for the 1.x modal no longer applies; start again from the properties in [Theming](#theming).
 - Sass variables became custom properties, listed in [Theming](#theming).
 - A link to several addresses shows the first one and a `+n` chip that lists them all, and the copy button reads "Copy all" and copies them all.
 - Outlook's row says so when the link has cc or bcc, which Outlook ignores.

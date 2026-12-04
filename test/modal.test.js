@@ -40,7 +40,6 @@ describe('opening', () => {
         expect(findModal().tagName).toBe('DIALOG');
         expect(findModal().open).toBe(true);
         expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalled();
-        expect(inModal('.mailtoui-to-line .mailtoui-recipient-first').textContent).toBe('a@example.com');
         expect(inModal('.mailtoui-copy-field .mailtoui-recipient-first').textContent).toBe('a@example.com');
         expect(byId('mailtoui-gmail').getAttribute('href')).toBe(
             'https://mail.google.com/mail/?view=cm&fs=1&to=a%40example.com&su=Hello&cc=c%40example.com'
@@ -61,7 +60,7 @@ describe('opening', () => {
         expect(byId('mailtoui-modal-title').textContent).toBe('Write with');
         const names = [...findModal().querySelectorAll('.mailtoui-email-app-name')].map((name) => name.textContent);
         expect(names).toEqual(['Gmail in a tab', 'Outlook', 'Yahoo Mail', 'Email app on this device']);
-        expect(inModal('.mailtoui-to-label').textContent).toBe('to');
+        expect(inModal('.mailtoui-instruction-line').textContent).toBe('Select an email app to write your message.');
         expect(inModal('.mailtoui-copy-label').textContent).toBe('Copy');
     });
 
@@ -163,7 +162,7 @@ describe('opening', () => {
         const markup = encodeURIComponent('<img src=x onerror=alert(1)>');
         addMailtoLink(`mailto:${markup}@example.com,${markup}@example.org?subject=${markup}&cc=${markup}`).click();
 
-        expect(inModal('.mailtoui-to-line .mailtoui-recipient-first').textContent).toBe(
+        expect(inModal('.mailtoui-copy-field .mailtoui-recipient-first').textContent).toBe(
             '<img src=x onerror=alert(1)>@example.com'
         );
         expect(inModal('.mailtoui-subject-text').textContent).toBe('<img src=x onerror=alert(1)>');
@@ -173,10 +172,9 @@ describe('opening', () => {
         expect(findModal().querySelector('img')).toBeNull();
     });
 
-    test('a link with no to address shows no to line and no copy field', () => {
+    test('a link with no to address shows no copy field', () => {
         addMailtoLink('mailto:?subject=Hi').click();
 
-        expect(inModal('.mailtoui-to-line')).toBeNull();
         expect(inModal('.mailtoui-copy-field')).toBeNull();
         expect(inModal('.mailtoui-subject-text').textContent).toBe('Hi');
     });
@@ -192,6 +190,23 @@ describe('opening', () => {
 });
 
 describe('header', () => {
+    test('the instruction line says what to do and describes the dialog', () => {
+        link.click();
+
+        expect(inModal('.mailtoui-instruction-line').textContent).toBe('Select an email app to write your message.');
+        expect(findModal().getAttribute('aria-describedby')).toBe('mailtoui-modal-instruction');
+    });
+
+    test('an empty instruction leaves out the line and the description', () => {
+        run({ texts: { instruction: '' } });
+        onTestFinished(() => run(defaultRunOptions));
+
+        link.click();
+
+        expect(inModal('.mailtoui-instruction-line')).toBeNull();
+        expect(findModal().hasAttribute('aria-describedby')).toBe(false);
+    });
+
     test('the subject line shows the subject after its label', () => {
         link.click();
 
@@ -209,7 +224,7 @@ describe('header', () => {
         findModal().close();
         addMailtoLink('mailto:b@example.com').click();
 
-        expect(findModal().querySelectorAll('.mailtoui-to-line')).toHaveLength(1);
+        expect(findModal().querySelectorAll('.mailtoui-instruction-line')).toHaveLength(1);
         expect(inModal('.mailtoui-subject-line')).toBeNull();
         expect(findModal().querySelectorAll('.mailtoui-copy-field')).toHaveLength(1);
     });
@@ -248,10 +263,10 @@ describe('several recipients', () => {
         expect(chips()).toEqual([]);
     });
 
-    test('several show the first address and +n, in the header and the copy field', () => {
+    test('several show the first address and +n in the copy field', () => {
         addMailtoLink(severalHref).click();
 
-        expect(chips().map((chip) => chip.textContent)).toEqual(['+3', '+3']);
+        expect(chips().map((chip) => chip.textContent)).toEqual(['+3']);
         expect(chips()[0].getAttribute('aria-label')).toBe('More recipients: 3');
         expect(chips()[0].getAttribute('aria-expanded')).toBe('false');
         expect(inModal('.mailtoui-recipient-first').textContent).toBe('a@example.com');
@@ -279,51 +294,40 @@ describe('several recipients', () => {
 
     test('a click on the chip opens its list, and another closes it', () => {
         addMailtoLink(severalHref).click();
-        const [headerChip] = chips();
-        const headerList = byId(headerChip.getAttribute('aria-controls'));
+        const [chip] = chips();
+        const headerList = byId(chip.getAttribute('aria-controls'));
 
-        headerChip.click();
-        expect(headerChip.getAttribute('aria-expanded')).toBe('true');
+        chip.click();
+        expect(chip.getAttribute('aria-expanded')).toBe('true');
         expect(headerList.hidden).toBe(false);
 
-        headerChip.click();
-        expect(headerChip.getAttribute('aria-expanded')).toBe('false');
+        chip.click();
+        expect(chip.getAttribute('aria-expanded')).toBe('false');
         expect(headerList.hidden).toBe(true);
-    });
-
-    test('opening one list closes the other', () => {
-        addMailtoLink(severalHref).click();
-        const [headerChip, copyFieldChip] = chips();
-
-        headerChip.click();
-        copyFieldChip.click();
-
-        expect(headerChip.getAttribute('aria-expanded')).toBe('false');
-        expect(copyFieldChip.getAttribute('aria-expanded')).toBe('true');
     });
 
     test('a click elsewhere in the dialog closes the list, and a click inside it keeps it open', () => {
         addMailtoLink(severalHref).click();
-        const [headerChip] = chips();
-        headerChip.click();
+        const [chip] = chips();
+        chip.click();
 
         inModal('.mailtoui-recipient-list li').click();
-        expect(headerChip.getAttribute('aria-expanded')).toBe('true');
+        expect(chip.getAttribute('aria-expanded')).toBe('true');
 
         byId('mailtoui-modal-title').click();
-        expect(headerChip.getAttribute('aria-expanded')).toBe('false');
+        expect(chip.getAttribute('aria-expanded')).toBe('false');
     });
 
     test('Esc with a list open closes only the list', () => {
         addMailtoLink(severalHref).click();
-        const [headerChip] = chips();
-        headerChip.click();
+        const [chip] = chips();
+        chip.click();
 
         const keydown = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
-        headerChip.dispatchEvent(keydown);
+        chip.dispatchEvent(keydown);
 
         expect(keydown.defaultPrevented).toBe(true);
-        expect(headerChip.getAttribute('aria-expanded')).toBe('false');
+        expect(chip.getAttribute('aria-expanded')).toBe('false');
         expect(findModal().open).toBe(true);
     });
 
@@ -338,12 +342,12 @@ describe('several recipients', () => {
 
     test('a backdrop click with a list open closes only the list', () => {
         addMailtoLink(severalHref).click();
-        const [headerChip] = chips();
-        headerChip.click();
+        const [chip] = chips();
+        chip.click();
 
         clickBackdrop(findModal());
 
-        expect(headerChip.getAttribute('aria-expanded')).toBe('false');
+        expect(chip.getAttribute('aria-expanded')).toBe('false');
         expect(findModal().open).toBe(true);
     });
 });

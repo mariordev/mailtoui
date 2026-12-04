@@ -120,7 +120,7 @@ html:has(.mailtoui-modal:modal) {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 20px 24px 10px;
+    padding: 20px 24px 16px;
 }
 
 .mailtoui-modal-heading {
@@ -130,7 +130,7 @@ html:has(.mailtoui-modal:modal) {
 
 .mailtoui-modal-title {
     overflow: hidden;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.45;
     text-overflow: ellipsis;
@@ -157,25 +157,11 @@ html:has(.mailtoui-modal:modal) {
     }
 }
 
-.mailtoui-to-line,
+.mailtoui-instruction-line,
 .mailtoui-subject-line {
     margin-top: 2px;
     color: var(--mailtoui-muted-color);
     font-size: 13px;
-}
-
-.mailtoui-to-line {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 0;
-}
-
-.mailtoui-to-label {
-    flex: none;
-}
-
-.mailtoui-subject-line {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
