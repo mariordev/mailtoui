@@ -5,7 +5,9 @@
 import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { run } from '../../../src/index.js';
 import { defaultOptions } from '../../../src/options.js';
-import stylesheetUrl from '../../../src/styles.css?url';
+// As text, never ?url: VitePress takes an emitted CSS file for the site's own stylesheet and
+// links it on every page in place of the theme's.
+import libraryCss from '../../../src/styles.css?inline';
 import { scenarioGroups, textPresets } from './playground-scenarios.js';
 import { siteRunOptions } from './site-run-options.js';
 
@@ -27,7 +29,7 @@ const settings = reactive({ ...defaultSettings });
 const logEntries = ref([]);
 const addedScenarios = ref([]);
 let logEntryCount = 0;
-let linkedStylesheet = null;
+let siteSuppliedStyles = null;
 
 function logEntry(label, detail, kind = 'page') {
     logEntryCount += 1;
@@ -50,15 +52,15 @@ function loadSettings() {
 
 function applySettings() {
     document.documentElement.classList.toggle('playground-site-accent', settings.siteAccentColor);
-    // With embedStyles off, the site links the stylesheet itself, as it would dist/mailtoui.css.
+    // With embedStyles off, the page supplies the stylesheet itself, as a site that links
+    // dist/mailtoui.css does.
     if (settings.embedStyles) {
-        linkedStylesheet?.remove();
-        linkedStylesheet = null;
-    } else if (linkedStylesheet === null) {
-        linkedStylesheet = document.createElement('link');
-        linkedStylesheet.rel = 'stylesheet';
-        linkedStylesheet.href = stylesheetUrl;
-        document.head.append(linkedStylesheet);
+        siteSuppliedStyles?.remove();
+        siteSuppliedStyles = null;
+    } else if (siteSuppliedStyles === null) {
+        siteSuppliedStyles = document.createElement('style');
+        siteSuppliedStyles.textContent = libraryCss;
+        document.head.append(siteSuppliedStyles);
     }
 
     // Only what differs from the defaults, so a change to a library default reaches the page.
@@ -146,7 +148,7 @@ onBeforeUnmount(() => {
     for (const type of libraryEventTypes) {
         document.removeEventListener(type, onLibraryEvent);
     }
-    linkedStylesheet?.remove();
+    siteSuppliedStyles?.remove();
     document.documentElement.classList.remove('playground-site-accent');
     run(siteRunOptions);
 });
