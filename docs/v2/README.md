@@ -57,23 +57,24 @@ An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI w
 
 With `defer`, an inline script after the tag runs before MailtoUI has loaded. Put your options in `data-options` instead, or call `MailtoUI.run({...})` from a `DOMContentLoaded` listener.
 
-| Option                 | Type    | Default                    | Description                                                                                                                    |
-| ---------------------- | ------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `linkClass`            | string  | `"mailtoui"`               | The class that marks your mailto links. It also prefixes every id and class of the modal, so `contact` gives `.contact-modal`. |
-| `autoClose`            | boolean | `true`                     | Close the modal when an email client is selected.                                                                              |
-| `disableOnMobile`      | boolean | `true`                     | On touch-first devices (phones, and tablets without a trackpad), skip the modal and open the default email app.                |
-| `title`                | string  | `"Compose new email with"` | The modal title.                                                                                                               |
-| `buttonText1`          | string  | `"Gmail in browser"`       | The Gmail button's text.                                                                                                       |
-| `buttonText2`          | string  | `"Outlook in browser"`     | The Outlook button's text.                                                                                                     |
-| `buttonText3`          | string  | `"Yahoo in browser"`       | The Yahoo button's text.                                                                                                       |
-| `buttonText4`          | string  | `"Default email app"`      | The default email app button's text.                                                                                           |
-| `buttonTextCopy`       | string  | `"Copy"`                   | The copy button's text.                                                                                                        |
-| `buttonTextCopyAction` | string  | `"Copied!"`                | The copy button's text once the address is copied.                                                                             |
-| `buttonIcon1`          | string  | A globe icon               | The Gmail button's icon URL.                                                                                                   |
-| `buttonIcon2`          | string  | A globe icon               | The Outlook button's icon URL.                                                                                                 |
-| `buttonIcon3`          | string  | A globe icon               | The Yahoo button's icon URL.                                                                                                   |
-| `buttonIcon4`          | string  | A window icon              | The default email app button's icon URL.                                                                                       |
-| `buttonIconCopy`       | string  | A clipboard icon           | The copy button's icon URL.                                                                                                    |
+| Option                 | Type    | Default                    | Description                                                                                                                                                 |
+| ---------------------- | ------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `linkClass`            | string  | `"mailtoui"`               | The class that marks your mailto links. It also prefixes every id and class of the modal, so `contact` gives `.contact-modal`.                              |
+| `autoClose`            | boolean | `true`                     | Close the modal when an email client is selected.                                                                                                           |
+| `disableOnMobile`      | boolean | `true`                     | On touch-first devices (phones, and tablets without a trackpad), skip the modal and open the default email app.                                             |
+| `outlookAccount`       | string  | `"personal"`               | Which Outlook the Outlook button opens: `"personal"` for Outlook.com, Hotmail, and Live accounts, or `"work"` for work and school (Microsoft 365) accounts. |
+| `title`                | string  | `"Compose new email with"` | The modal title.                                                                                                                                            |
+| `buttonText1`          | string  | `"Gmail in browser"`       | The Gmail button's text.                                                                                                                                    |
+| `buttonText2`          | string  | `"Outlook in browser"`     | The Outlook button's text.                                                                                                                                  |
+| `buttonText3`          | string  | `"Yahoo in browser"`       | The Yahoo button's text.                                                                                                                                    |
+| `buttonText4`          | string  | `"Default email app"`      | The default email app button's text.                                                                                                                        |
+| `buttonTextCopy`       | string  | `"Copy"`                   | The copy button's text.                                                                                                                                     |
+| `buttonTextCopyAction` | string  | `"Copied!"`                | The copy button's text once the address is copied.                                                                                                          |
+| `buttonIcon1`          | string  | A globe icon               | The Gmail button's icon URL.                                                                                                                                |
+| `buttonIcon2`          | string  | A globe icon               | The Outlook button's icon URL.                                                                                                                              |
+| `buttonIcon3`          | string  | A globe icon               | The Yahoo button's icon URL.                                                                                                                                |
+| `buttonIcon4`          | string  | A window icon              | The default email app button's icon URL.                                                                                                                    |
+| `buttonIconCopy`       | string  | A clipboard icon           | The copy button's icon URL.                                                                                                                                 |
 
 Texts are plain text: HTML tags and entities show as written.
 
@@ -160,7 +161,7 @@ Use the classes the stylesheet styles, and give the dialog element `role="dialog
 - **Load the library once per page.** With Turbo, htmx boost, or Astro view transitions, which re-run `<body>` scripts on every visit, put the script tag in `<head>` with `defer`.
 - **Script loaders** that run the tag without a current script (Cloudflare Rocket Loader, WordPress delay-JS plugins) stop it with an error, and `MailtoUI` stays undefined. Exclude the tag from the loader (for example with `data-cfasync="false"`) or use the npm package.
 - **Content Security Policy:** `style-src` must allow the embedded `<style>` element (or ship your own stylesheet), and `img-src` must allow `data:` for the default icons, plus the origin of any custom icon. Trusted Types enforcement isn't supported.
-- **Outlook** opens without the link's cc and bcc, since its compose page documents no way to pass them.
+- **Outlook** opens without the link's cc and bcc, which Outlook ignores in a compose link. Personal and work accounts sign in at different sites, so set `outlookAccount` to `"work"` if your visitors mostly use Microsoft 365.
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
 - **Routers:** navigating away while the modal is open (browser back or forward) leaves the next page unscrollable until the first click or key press. A router that swaps `<head>` removes the embedded styles until the next click or key press.
 - **TypeScript:** no type declarations ship, so add `declare module 'mailtoui'`.

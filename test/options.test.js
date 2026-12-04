@@ -26,6 +26,14 @@ describe('resolveOptions', () => {
         expect(() => resolveOptions('x')).toThrow('not a string');
     });
 
+    test('outlookAccount takes personal by default, or work, and nothing else', () => {
+        expect(resolveOptions(undefined).outlookAccount).toBe('personal');
+        expect(resolveOptions({ outlookAccount: 'work' }).outlookAccount).toBe('work');
+        expect(() => resolveOptions({ outlookAccount: 'business' })).toThrow(
+            '"outlookAccount" option must be "personal" or "work", not "business"'
+        );
+    });
+
     test("throws on a linkClass that isn't a CSS class name", () => {
         expect(() => resolveOptions({ linkClass: 'a b' })).toThrow('"linkClass" option must be a CSS class name');
         expect(() => resolveOptions({ linkClass: '1mail' })).toThrow('"linkClass" option must be a CSS class name');

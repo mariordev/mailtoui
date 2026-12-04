@@ -26,7 +26,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - Unknown or invalid options throw an error that names the problem.
 - Copying uses the Clipboard API, and is left out on plain HTTP.
 - Mobile is detected with a media query, so tablets without a trackpad count as mobile.
-- Outlook opens its current compose page.
+- Outlook opens the compose page for personal accounts (Outlook.com), or for work and school accounts (Microsoft 365) with `outlookAccount: 'work'`. 1.x opened the work and school page, which opens no message for a personal account.
 - The modal grows in subtly, over 0.2s instead of 0.4s, and only fades in when reduced motion is on.
 - The footer links to the GitHub repository, since mailtoui.com is no longer the project's.
 - The build moved from gulp and browserify to Vite, with tests in Vitest.

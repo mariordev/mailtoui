@@ -1,3 +1,5 @@
+import { outlookAccounts } from './compose-urls.js';
+
 /*
  * Default icons. An SVG loaded as an image needs its xmlns to render, and currentColor
  * inside one resolves to black, which the mask only uses for its shape.
@@ -19,6 +21,8 @@ const defaultOptions = Object.freeze({
     autoClose: true,
     /** On touch-first devices, skip the modal and open the default email app. */
     disableOnMobile: true,
+    /** Which Outlook the Outlook button opens: 'personal' (Outlook.com) or 'work' (Microsoft 365). */
+    outlookAccount: 'personal',
     title: 'Compose new email with',
     buttonText1: 'Gmail in browser',
     buttonText2: 'Outlook in browser',
@@ -74,6 +78,12 @@ export function resolveOptions(userOptions) {
     if (!linkClassPattern.test(resolvedOptions.linkClass)) {
         throw new Error(
             `MailtoUI: the "linkClass" option must be a CSS class name (a letter or underscore, then letters, digits, "-", or "_"), not "${resolvedOptions.linkClass}".`
+        );
+    }
+
+    if (!outlookAccounts.includes(resolvedOptions.outlookAccount)) {
+        throw new Error(
+            `MailtoUI: the "outlookAccount" option must be ${outlookAccounts.map((account) => `"${account}"`).join(' or ')}, not "${resolvedOptions.outlookAccount}".`
         );
     }
 
