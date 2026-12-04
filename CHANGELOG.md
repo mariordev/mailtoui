@@ -23,7 +23,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - Outlook's row notes when the link's cc or bcc won't reach it.
 - A standalone `dist/mailtoui.css` (`mailtoui/mailtoui.css`) for sites that link the stylesheet themselves, with `embedStyles: false`.
 - Theming through a short set of `--mailtoui-*` CSS custom properties.
-- The modal keeps to itself: your page's own CSS for buttons, links, and text no longer changes it, and it changes nothing on your page. Restyle a part on purpose with `#mailtoui-modal .mailtoui-*`.
+- The modal and your page keep their styles apart: your page's CSS no longer changes the modal, and the modal's CSS doesn't change your page. Restyle a part on purpose with `#mailtoui-modal .mailtoui-*`.
 - Keyboard focus stays inside the modal while it's open and returns to the link on close, the page behind it doesn't scroll, and screen readers announce a copy.
 - A website with live demos and a Playground for every option at [mariordev.github.io/mailtoui](https://mariordev.github.io/mailtoui/), replacing mailtoui.com. The docs for each major version are Markdown in `docs/`, which the site is built from.
 
