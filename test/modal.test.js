@@ -30,7 +30,7 @@ describe('opening', () => {
         expect(byId('mailtoui-gmail').getAttribute('href')).toBe(
             'https://mail.google.com/mail/?view=cm&fs=1&to=a%40example.com&su=Hello&cc=c%40example.com'
         );
-        expect(byId('mailtoui-deviceApp').getAttribute('href')).toBe(link.href);
+        expect(byId('mailtoui-device-app').getAttribute('href')).toBe(link.href);
     });
 
     test('texts fill the modal as plain text, each merged over its default', () => {
@@ -40,7 +40,7 @@ describe('opening', () => {
         expect(byId('mailtoui-gmail-text').textContent).toBe('Gmail in a tab');
         expect(byId('mailtoui-outlook-text').textContent).toBe('Outlook');
         expect(byId('mailtoui-yahoo-text').textContent).toBe('Yahoo Mail');
-        expect(byId('mailtoui-deviceApp-text').textContent).toBe('Email app on this device');
+        expect(byId('mailtoui-device-app-text').textContent).toBe('Email app on this device');
         expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
     });
 
@@ -48,7 +48,7 @@ describe('opening', () => {
         link.click();
 
         expect([...modal().querySelectorAll('.mailtoui-button')].map((emailAppLink) => emailAppLink.id)).toEqual(
-            emailApps.map((emailApp) => 'mailtoui-' + emailApp.id)
+            emailApps.map((emailApp) => 'mailtoui-' + emailApp.elementName)
         );
     });
 
@@ -85,7 +85,7 @@ describe('opening', () => {
 
         expect(byId('mailtoui-outlook').getAttribute('target')).toBe('_blank');
         expect(byId('mailtoui-outlook').getAttribute('rel')).toBe('noopener');
-        expect(byId('mailtoui-deviceApp').hasAttribute('target')).toBe(false);
+        expect(byId('mailtoui-device-app').hasAttribute('target')).toBe(false);
     });
 
     test('a link appended after run() opens the modal (issue #15)', () => {
@@ -249,7 +249,7 @@ describe('a link clicked while the modal is open', () => {
         otherLink.click();
 
         expect(byId('mailtoui-email-address').textContent).toBe('other@example.com');
-        expect(byId('mailtoui-deviceApp').getAttribute('href')).toBe(otherLink.href);
+        expect(byId('mailtoui-device-app').getAttribute('href')).toBe(otherLink.href);
         expect(events).not.toHaveBeenCalled();
         document.removeEventListener('mailtoui:open', events);
         document.removeEventListener('mailtoui:close', events);

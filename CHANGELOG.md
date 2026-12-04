@@ -23,7 +23,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 
 - Events are prefixed with `mailtoui:` and bubble, so they can be handled on `document`.
 - Options are renamed: `disableOnMobile` is now `enableOnMobile`, with the opposite meaning, and `autoClose` is now `closeOnSelect`. The texts moved into one `texts` object (`texts.title`, `texts.gmail`, `texts.copy`, and so on), where each text you leave out keeps its default. A 1.x option name throws an error that names its replacement.
-- The email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", the title reads "Send an email", and their ids name the app (`mailtoui-gmail`, not `mailtoui-button-1`).
+- The email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", the title reads "New email", and their ids name the app (`mailtoui-gmail`, not `mailtoui-button-1`).
 - `linkClass` only marks links. The modal's ids and classes are always `mailtoui-*`, whatever `linkClass` is.
 - Unknown or invalid options throw an error that names the problem, and every error starts with "MailtoUI:".
 - Copying uses the Clipboard API, and is left out on plain HTTP.

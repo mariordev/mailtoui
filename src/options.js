@@ -3,7 +3,7 @@ import { emailApps, outlookAccounts } from './email-apps.js';
 
 /** Every text the modal shows or announces, by key. The texts option overrides any of them. */
 const defaultTexts = Object.freeze({
-    title: 'Send an email',
+    title: 'New email',
     to: 'to',
     subject: 'Subject:',
     gmail: 'Gmail',

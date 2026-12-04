@@ -18,11 +18,14 @@ export const outlookAccounts = Object.freeze(Object.keys(outlookComposeUrls));
  * The email apps, in the order the modal shows them. A web email app (kind 'web') opens
  * the URL its buildComposeUrl returns in a new tab; the device's own email app (kind
  * 'device') opens the clicked link itself, so it gets every field the link carried.
- * textKey names the app's entry in the texts option.
+ * textKey names the app's entry in the texts option. elementName is the app's name in
+ * ids and classes, kebab-case like every other one, since ids are case-sensitive and a
+ * site styling #mailtoui-device-app must match.
  */
 export const emailApps = Object.freeze([
     Object.freeze({
         id: 'gmail',
+        elementName: 'gmail',
         textKey: 'gmail',
         kind: 'web',
         letter: 'G',
@@ -40,6 +43,7 @@ export const emailApps = Object.freeze([
     }),
     Object.freeze({
         id: 'outlook',
+        elementName: 'outlook',
         textKey: 'outlook',
         kind: 'web',
         letter: 'O',
@@ -54,6 +58,7 @@ export const emailApps = Object.freeze([
     }),
     Object.freeze({
         id: 'yahoo',
+        elementName: 'yahoo',
         textKey: 'yahoo',
         kind: 'web',
         letter: 'Y',
@@ -70,6 +75,7 @@ export const emailApps = Object.freeze([
     // No letter or brand color: it's whichever app the device has, shown with a device icon.
     Object.freeze({
         id: 'deviceApp',
+        elementName: 'device-app',
         textKey: 'deviceApp',
         kind: 'device',
         letter: null,

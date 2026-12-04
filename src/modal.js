@@ -32,7 +32,7 @@ let modalMarkupTemplate = null;
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Every email app's element id, which the click routing and the markup share. */
-const emailAppSelector = emailApps.map((emailApp) => '#mailtoui-' + emailApp.id).join(', ');
+const emailAppSelector = emailApps.map((emailApp) => '#mailtoui-' + emailApp.elementName).join(', ');
 
 /*
  * The icons the old markup shows until the 2.0 modal replaces it. An SVG loaded as an image
@@ -286,8 +286,8 @@ function createModal(options) {
     markup.getElementById('mailtoui-modal-title').textContent = texts.title;
     markup.getElementById('mailtoui-modal-close').setAttribute('aria-label', texts.close);
     for (const emailApp of emailApps) {
-        markup.getElementById(`mailtoui-${emailApp.id}-text`).textContent = texts[emailApp.textKey];
-        setButtonIcon(markup.getElementById(`mailtoui-${emailApp.id}-icon`), findEmailAppIconUrl(emailApp));
+        markup.getElementById(`mailtoui-${emailApp.elementName}-text`).textContent = texts[emailApp.textKey];
+        setButtonIcon(markup.getElementById(`mailtoui-${emailApp.elementName}-icon`), findEmailAppIconUrl(emailApp));
     }
     markup.getElementById('mailtoui-button-text-copy').textContent = texts.copy;
     setButtonIcon(markup.getElementById('mailtoui-button-icon-copy'), svgDataUri(clipboardSvg));
@@ -322,7 +322,7 @@ function hydrateModal(link, mailtoFields) {
     const composeUrls = buildComposeUrls(mailtoFields, options.outlookAccount);
 
     for (const emailApp of emailApps) {
-        const emailAppLink = modal.querySelector('#mailtoui-' + emailApp.id);
+        const emailAppLink = modal.querySelector('#mailtoui-' + emailApp.elementName);
         switch (emailApp.kind) {
             case 'web':
                 emailAppLink.href = composeUrls[emailApp.id];
@@ -361,7 +361,7 @@ export function openModal() {
     document.documentElement.classList.add('mailtoui-no-scroll');
     document.body.classList.add('mailtoui-no-scroll');
     modalOpenFlag = true;
-    modal.querySelector('#mailtoui-' + emailApps[0].id).focus();
+    modal.querySelector('#mailtoui-' + emailApps[0].elementName).focus();
     dispatchMailtouiEvent(modal, 'mailtoui:open');
 }
 

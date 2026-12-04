@@ -75,7 +75,7 @@ run({ texts: { title: 'Escribir un correo', copy: 'Copiar', copied: 'Copiado' } 
 
 | Text        | Default                      | Where it shows                                                                |
 | ----------- | ---------------------------- | ----------------------------------------------------------------------------- |
-| `title`     | `"Send an email"`            | The modal title.                                                              |
+| `title`     | `"New email"`                | The modal title.                                                              |
 | `gmail`     | `"Gmail"`                    | The Gmail email app.                                                          |
 | `outlook`   | `"Outlook"`                  | The Outlook email app.                                                        |
 | `yahoo`     | `"Yahoo Mail"`               | The Yahoo Mail email app.                                                     |
@@ -153,7 +153,7 @@ To ship your own stylesheet instead, give it the id `mailtoui-styles` and Mailto
 - **Browser support:** Chrome and Edge 123, Opera 109, Firefox 121, Safari 17.5, and later versions. The copy button needs HTTPS, because the Clipboard API does; on plain HTTP it's left out.
 - **Load the library once per page.** With Turbo, htmx boost, or Astro view transitions, which re-run `<body>` scripts on every visit, put the script tag in `<head>` with `defer`.
 - **Script loaders** that run the tag without a current script (Cloudflare Rocket Loader, WordPress delay-JS plugins) stop it with an error, and `MailtoUI` stays undefined. Exclude the tag from the loader (for example with `data-cfasync="false"`) or use the npm package.
-- **Content Security Policy:** `style-src` must allow the embedded `<style>` element (or ship your own stylesheet), and `img-src` must allow `data:` for the default icons, plus the origin of any custom icon. Trusted Types enforcement isn't supported.
+- **Content Security Policy:** `style-src` must allow the embedded `<style>` element (or ship your own stylesheet), and `img-src` must allow `data:` for the default icons. Trusted Types enforcement isn't supported.
 - **Outlook** opens without the link's cc and bcc, which Outlook ignores in a compose link. Personal and work accounts sign in at different sites, so set `outlookAccount` to `"work"` if your visitors mostly use Microsoft 365.
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
 - **Routers:** navigating away while the modal is open (browser back or forward) leaves the next page unscrollable until the first click or key press. A router that swaps `<head>` removes the embedded styles until the next click or key press.
@@ -194,7 +194,7 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - The modal doesn't exist until the first mailto link click, so code that looks up `#mailtoui-modal` at load gets `null`. Listen for the events on `document`.
 - Events are renamed with a `mailtoui:` prefix (`mailtoui:open`, `mailtoui:close`, `mailtoui:compose`, and `mailtoui:copy`) and now bubble.
 - Clicks on the modal's email apps now reach your page's own click handlers (1.x stopped them).
-- The default texts changed: the title reads "Send an email", the email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", and the copy button reads "Copied" once the address is copied. Set [`texts`](#texts) to keep your own.
+- The default texts changed: the title reads "New email", the email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", and the copy button reads "Copied" once the address is copied. Set [`texts`](#texts) to keep your own.
 - Texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
 - CSS aimed at `.mailtoui-button-icon svg` no longer applies, since the icons are masks.
 - A Content Security Policy's `img-src` must allow `data:` for the default icons.
@@ -203,7 +203,7 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - A site that ships its own `#mailtoui-styles` must add the 2.0 rules (the icon masks, the address without a copy button, and the close button reset).
 - Custom modal templates are no longer supported: MailtoUI always builds its own modal, so remove yours from the page.
 - `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so CSS written for `.<linkClass>-modal` must target `.mailtoui-modal`.
-- The email apps' ids name the app: `mailtoui-gmail`, `mailtoui-outlook`, `mailtoui-yahoo`, and `mailtoui-deviceApp`, instead of `mailtoui-button-1` to `mailtoui-button-4`.
+- The email apps' ids name the app: `mailtoui-gmail`, `mailtoui-outlook`, `mailtoui-yahoo`, and `mailtoui-device-app`, instead of `mailtoui-button-1` to `mailtoui-button-4`.
 - On plain HTTP the copy button is left out; 1.x copied through the deprecated `execCommand`.
 - Touch-first devices (phones, and tablets without a trackpad) count as mobile.
 - A link with the class must be a real `mailto:` link; one with another `href` is left alone.
