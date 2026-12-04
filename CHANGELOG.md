@@ -4,6 +4,13 @@ All notable changes to mailtoUI are documented in this file. The format is based
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1](https://github.com/mariordev/mailtoui/releases/tag/v2.0.1) - Unreleased
+
+### Fixed
+
+- The ES module build and the standalone stylesheet open with the same license banner as the script-tag build, so a copy of any of them keeps its version and license notice.
+- The banner writes the name as mailtoUI.
+
 ## [2.0.0](https://github.com/mariordev/mailtoui/releases/tag/v2.0.0) - 2026-12-04
 
 A modernized release with breaking changes. [Upgrading from 1.x](https://mariordev.github.io/mailtoui/v2/#upgrading-from-1x) lists each one.
