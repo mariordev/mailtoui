@@ -143,6 +143,7 @@ export default defineConfig({
         siteTitle: 'mailto<span class="wordmark-light">UI</span>',
         nav: [
             { text: 'Guide', link: '/v2/', activeMatch: '^/v[12]/' },
+            { text: 'Playground', link: '/playground' },
             {
                 component: 'VersionMenu',
                 props: {

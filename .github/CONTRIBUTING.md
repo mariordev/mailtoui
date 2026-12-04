@@ -31,7 +31,7 @@ npm run lint -- --fix
 npm run format
 ```
 
-To work on MailtoUI with the demo page, and to run the tests:
+To work on MailtoUI in the site's Playground page, and to run the tests:
 
 ```
 npm run dev

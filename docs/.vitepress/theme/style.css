@@ -198,3 +198,257 @@
     stroke-linecap: round;
     stroke-width: 4;
 }
+
+/* The playground: the panel above the scenarios on narrow screens, beside them on wide ones. */
+.playground {
+    display: grid;
+    gap: 24px;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 24px;
+
+    @media (min-width: 960px) {
+        grid-template-columns: 300px minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+        padding: 32px;
+    }
+
+    & a {
+        color: var(--vp-c-brand-1);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: var(--vp-c-brand-2);
+        }
+    }
+
+    & code {
+        font-family: var(--vp-font-family-mono);
+        font-size: 0.85em;
+    }
+
+    & button,
+    & select {
+        min-height: 36px;
+        padding: 6px 12px;
+        border: 1px solid var(--vp-c-divider);
+        border-radius: 8px;
+        background-color: var(--vp-c-bg);
+        color: var(--vp-c-text-1);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--vp-c-brand-1);
+        }
+    }
+
+    /* VitePress strips select's arrow, so one is drawn back. */
+    & select {
+        appearance: auto;
+    }
+}
+
+.playground-panel {
+    display: grid;
+    gap: 16px;
+
+    @media (min-width: 960px) {
+        position: sticky;
+        top: calc(var(--vp-nav-height) + 24px);
+        max-height: calc(100vh - var(--vp-nav-height) - 48px);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+}
+
+.playground-settings,
+.playground-log,
+.playground-card {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+    background-color: var(--vp-c-bg-soft);
+}
+
+.playground-settings {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+}
+
+.playground-panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.playground-field {
+    display: grid;
+    gap: 4px;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+}
+
+.playground-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+
+    & input {
+        accent-color: var(--vp-c-brand-1);
+    }
+}
+
+.playground-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.playground-log {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    min-height: 160px;
+    padding: 16px;
+}
+
+.playground-log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.playground-log-entries {
+    max-height: 320px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    font-size: 12px;
+
+    @media (min-width: 960px) {
+        max-height: none;
+    }
+}
+
+.playground-log-entry {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px solid var(--vp-c-divider);
+
+    & time,
+    & span {
+        color: var(--vp-c-text-2);
+    }
+
+    & time {
+        font-variant-numeric: tabular-nums;
+    }
+
+    & span {
+        overflow-wrap: anywhere;
+    }
+}
+
+.playground-log-event strong {
+    color: var(--vp-c-brand-1);
+}
+
+.playground-log-error strong {
+    color: var(--vp-c-danger-1);
+}
+
+.playground-main {
+    min-width: 0;
+}
+
+.playground-title {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.playground-intro {
+    max-width: 48rem;
+    margin: 0 0 32px;
+    color: var(--vp-c-text-2);
+}
+
+.playground-group {
+    margin-bottom: 32px;
+}
+
+.playground-group-title {
+    margin: 0 0 12px;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.playground-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+
+    & + .playground-buttons {
+        margin-top: 12px;
+    }
+}
+
+.playground-card {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    padding: 14px 16px;
+}
+
+.playground .playground-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    font-weight: 600;
+}
+
+.playground-card-button {
+    justify-self: start;
+    font-weight: 600;
+}
+
+.playground-card-note {
+    margin: 0;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+}
+
+.playground-card-href {
+    overflow: hidden;
+    color: var(--vp-c-text-3);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playground-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+/* A site's own touch on the modal: the focus ring in the site's brand teal. */
+.playground-site-accent .mailtoui-modal {
+    --mailtoui-accent-color: var(--vp-c-brand-1);
+}

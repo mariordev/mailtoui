@@ -7,7 +7,7 @@ export default [
     js.configs.recommended,
     prettier,
     {
-        files: ['src/**/*.js', 'demo/**/*.js', 'test/**/*.js', 'docs/.vitepress/theme/**/*.js'],
+        files: ['src/**/*.js', 'test/**/*.js', 'docs/.vitepress/theme/**/*.js'],
         languageOptions: { globals: globals.browser }
     },
     {

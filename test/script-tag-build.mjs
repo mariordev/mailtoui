@@ -18,7 +18,7 @@ const pageHtml = `<!doctype html>
 </html>`;
 
 const { window } = new JSDOM(pageHtml, {
-    url: pathToFileURL('demo/').href,
+    url: pathToFileURL('./').href,
     runScripts: 'dangerously',
     resources: 'usable',
     pretendToBeVisual: true,

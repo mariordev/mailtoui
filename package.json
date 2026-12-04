@@ -36,7 +36,7 @@
         "dist"
     ],
     "scripts": {
-        "dev": "vite --open /demo/",
+        "dev": "vitepress dev docs --open /mailtoui/playground",
         "build": "vite build && vite build -c vite.iife.config.js",
         "test": "vitest run",
         "test:watch": "vitest",
