@@ -151,7 +151,7 @@ export default defineConfig({
                     legacyLabel: 'v1.x',
                     items: [
                         { text: '2.x (current)', link: '/v2/' },
-                        { text: '1.x (legacy, security fixes only)', link: '/v1/' },
+                        { text: '1.x (no longer maintained)', link: '/v1/' },
                         { text: 'Changelog', link: `${repositoryUrl}/blob/master/CHANGELOG.md` }
                     ]
                 }

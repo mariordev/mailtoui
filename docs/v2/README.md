@@ -245,7 +245,7 @@ With a bundler, import it as `mailtoui/mailtoui.css`.
 
 2.0 is a major release with breaking changes, so upgrading takes more than a new version number. Check your options against [Renamed and removed options](#renamed-and-removed-options), then the [other changes](#other-changes) that may affect your page.
 
-To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4 or later. Versions before 1.0.4 insert the link's address as HTML, so a crafted mailto link can run script when the modal opens; 1.0.4 and 2.x fix it.
+To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4, the last 1.x release. 1.x is no longer maintained. Versions before 1.0.4 insert the link's address as HTML, so a crafted mailto link can run script when the modal opens; 1.0.4 and 2.x fix it.
 
 ### Renamed and removed options
 

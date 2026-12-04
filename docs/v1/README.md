@@ -1,7 +1,7 @@
 # MailtoUI 1.x
 
 > [!WARNING]
-> 1.x is legacy and gets security fixes only. Versions before 1.0.4 insert the mailto link's address as HTML, so a crafted link can run script when the modal opens. Use 1.0.4 or later, or [upgrade to 2.x](../v2/README.md#upgrading-from-1x), which fixes it too.
+> 1.x is no longer maintained, and 1.0.4 is its last release. Versions before 1.0.4 insert the mailto link's address as HTML, so a crafted link can run script when the modal opens. Use 1.0.4, or [upgrade to 2.x](../v2/README.md#upgrading-from-1x), which fixes it too.
 
 ## What is MailtoUI?
 
@@ -17,7 +17,7 @@ We've all done it at some point. You visit a site, you want to contact someone. 
 
 ### CDN
 
-The easiest way to load MailtoUI is from a CDN. Add it to the bottom of your page, just before the closing `</body>` tag. `mailtoui@1` loads the latest 1.x release, so you get its security fixes.
+The easiest way to load MailtoUI is from a CDN. Add it to the bottom of your page, just before the closing `</body>` tag. `mailtoui@1` loads 1.0.4, the last 1.x release.
 
 ```html
 <body>
