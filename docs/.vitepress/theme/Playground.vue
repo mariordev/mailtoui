@@ -290,17 +290,18 @@ onBeforeUnmount(() => {
                         <p class="playground-card-note">Runs <code>link.click()</code> on the first scenario.</p>
                     </article>
                     <article class="playground-card">
-                        <button type="button" class="playground-card-button" @click="closeFromCode">
-                            Close from code in 3 seconds
-                        </button>
-                        <p class="playground-card-note">Open a scenario next; the modal closes and logs one close.</p>
+                        <button type="button" class="playground-card-button" @click="closeFromCode">Close from code</button>
+                        <p class="playground-card-note">
+                            Closes the modal 3 seconds later. Open a scenario next; it closes and logs one close.
+                        </p>
                     </article>
                     <article class="playground-card">
                         <button type="button" class="playground-card-button" @click="removeModalLikeRouter">
-                            Remove the modal in 3 seconds
+                            Remove the modal
                         </button>
                         <p class="playground-card-note">
-                            As a router changing page would. Open a scenario next; the next mailto link logs the close.
+                            3 seconds later, as a router changing page would. Open a scenario next; the next mailto link logs
+                            the close.
                         </p>
                     </article>
                     <article class="playground-card">
