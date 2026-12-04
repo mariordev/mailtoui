@@ -8,6 +8,14 @@
         <link id="dark-theme" rel="stylesheet" href="./v1-dark-theme.css" disabled />
     </head>
     <body>
+        <header class="demo-header">
+            <p class="demo-brand"><strong>mailto</strong>UI test bench</p>
+            <nav class="demo-nav" aria-label="Demo pages">
+                <a href="./index.html">Test bench</a>
+                <a href="./script-tag.html">Script tag build</a>
+                <a href="./v1.html" aria-current="page">1.0.3 reference</a>
+            </nav>
+        </header>
         <main class="demo">
             <h1>MailtoUI 1.0.3 demo</h1>
             <p class="demo-note">Loads MailtoUI 1.0.3 from jsDelivr, the reference for visual parity.</p>
@@ -30,8 +38,6 @@
                 <label><input id="theme-switch" type="checkbox" /> Dark theme</label>
                 <button id="add-link" type="button">Add a mailto link</button>
             </div>
-
-            <div class="demo-spacer"></div>
         </main>
         <script src="./demo-page.js"></script>
         <script

@@ -1,53 +1,340 @@
-/* Light unless a dark theme sets color-scheme, so every light-dark() below follows the switch. */
+/* The demo pages' own look. Light unless the page sets color-scheme, so every light-dark() follows it. */
 :root {
     color-scheme: light;
+
+    --demo-background-color: light-dark(#fafafa, #111113);
+    --demo-surface-color: light-dark(#fff, #1c1c1f);
+    --demo-ink-color: light-dark(#18181b, #f4f4f5);
+    --demo-muted-color: light-dark(#71717a, #a1a1aa);
+    --demo-line-color: light-dark(#e4e4e7, #2e2e33);
+    --demo-link-color: light-dark(#2563eb, #93b4f8);
+    --demo-control-color: light-dark(#f4f4f5, #27272b);
 }
 
-html {
-    scroll-behavior: smooth;
+* {
+    box-sizing: border-box;
 }
 
 body {
-    background-color: light-dark(#fff, #18181b);
-    color: light-dark(#111827, #f4f4f5);
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
     margin: 0;
+    background-color: var(--demo-background-color);
+    color: var(--demo-ink-color);
+    font:
+        15px/1.5 system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
 }
 
-.demo {
-    margin: 0 auto;
-    max-width: 24rem;
-    padding: 8rem 1rem;
+a {
+    color: var(--demo-link-color);
 }
 
-.demo h1 {
-    font-size: 1.875rem;
-    font-weight: 400;
-    margin: 0 0 3rem;
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
 }
 
-.demo p {
-    margin: 0 0 2rem;
+button,
+select {
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--demo-line-color);
+    border-radius: 8px;
+    background-color: var(--demo-surface-color);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--demo-control-color);
+    }
 }
 
-.demo a {
-    color: light-dark(#2563eb, #93b4f8);
+.demo-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--demo-line-color);
+    background-color: var(--demo-surface-color);
+}
+
+.demo-brand {
+    margin: 0;
+    font-size: 17px;
+}
+
+.demo-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    & a {
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: var(--demo-muted-color);
+        text-decoration: none;
+
+        &:hover {
+            background-color: var(--demo-control-color);
+            color: var(--demo-ink-color);
+        }
+
+        &[aria-current='page'] {
+            background-color: var(--demo-control-color);
+            color: var(--demo-ink-color);
+            font-weight: 600;
+        }
+    }
 }
 
 .demo-note {
-    color: light-dark(#4b5563, #a1a1aa);
+    margin: 0 0 24px;
+    color: var(--demo-muted-color);
+}
+
+/* The script-tag and 1.0.3 pages: one column of links. */
+.demo {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 40px 20px 150vh;
+
+    & h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    & #links {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 24px;
+
+        & p {
+            margin: 0;
+            padding: 14px 16px;
+            border: 1px solid var(--demo-line-color);
+            border-radius: 12px;
+            background-color: var(--demo-surface-color);
+        }
+    }
 }
 
 .demo-controls {
-    border-top: 1px solid light-dark(#d1d5db, #3f3f46);
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    padding-top: 2rem;
+    align-items: center;
+    gap: 16px;
 }
 
-/* Tall enough to scroll, so a modal that lets the page scroll behind it shows. */
-.demo-spacer {
-    height: 150vh;
+/* The test bench: the panel above the scenarios on narrow screens, beside them on wide ones. */
+.bench {
+    display: grid;
+    gap: 24px;
+    padding: 20px;
+
+    @media (min-width: 960px) {
+        grid-template-columns: 300px minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+        padding: 32px;
+    }
+}
+
+.bench-panel {
+    display: grid;
+    gap: 16px;
+
+    @media (min-width: 960px) {
+        position: sticky;
+        top: 32px;
+        max-height: calc(100vh - 64px);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+}
+
+.bench-settings,
+.bench-log {
+    padding: 16px;
+    border: 1px solid var(--demo-line-color);
+    border-radius: 14px;
+    background-color: var(--demo-surface-color);
+}
+
+.bench-settings {
+    display: grid;
+    gap: 12px;
+}
+
+.bench-panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bench-field {
+    display: grid;
+    gap: 4px;
+    color: var(--demo-muted-color);
+    font-size: 13px;
+
+    & select {
+        color: var(--demo-ink-color);
+        font-size: 14px;
+    }
+}
+
+.bench-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.bench-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bench-log {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    min-height: 160px;
+}
+
+.bench-log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bench-log-entries {
+    max-height: 320px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    font-size: 12px;
+
+    @media (min-width: 960px) {
+        max-height: none;
+    }
+}
+
+.bench-log-entry {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px solid var(--demo-line-color);
+
+    & time {
+        color: var(--demo-muted-color);
+        font-variant-numeric: tabular-nums;
+    }
+
+    & span {
+        overflow-wrap: anywhere;
+        color: var(--demo-muted-color);
+    }
+}
+
+.bench-log-event strong {
+    color: var(--demo-link-color);
+}
+
+.bench-log-error strong {
+    color: light-dark(#b91c1c, #f87171);
+}
+
+.bench-main {
+    min-width: 0;
+}
+
+.bench-group {
+    margin-bottom: 32px;
+}
+
+.bench-group-title {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--demo-muted-color);
+    text-transform: uppercase;
+}
+
+.bench-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+
+    & + .bench-cards:not(:empty),
+    & + .bench-buttons {
+        margin-top: 12px;
+    }
+}
+
+.bench-card {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--demo-line-color);
+    border-radius: 12px;
+    background-color: var(--demo-surface-color);
+}
+
+.bench-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    font-weight: 600;
+}
+
+.bench-card-button {
+    justify-self: start;
+    font-weight: 600;
+}
+
+.bench-card-note {
+    margin: 0;
+    color: var(--demo-muted-color);
+    font-size: 13px;
+}
+
+.bench-card-href {
+    overflow: hidden;
+    color: var(--demo-muted-color);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bench-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+/* Tall enough to scroll, so the scroll lock behind the open modal shows. */
+.bench-scroll-note {
+    padding-bottom: 100vh;
+    color: var(--demo-muted-color);
+}
+
+/* A site's own touch on the modal: the focus ring in the page's link blue. */
+.bench-site-accent .mailtoui-modal {
+    --mailtoui-accent-color: var(--demo-link-color);
 }
