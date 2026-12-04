@@ -1,7 +1,4 @@
-/**
- * The script-tag build's entry. It runs MailtoUI as soon as it loads, with the options in
- * its own tag's data-options, and exposes run() as the MailtoUI global.
- */
+// The script-tag build's entry: runs MailtoUI with its own tag's data-options, and exposes run() as the MailtoUI global.
 import { run } from './index.js';
 import { readOptionsFromScript } from './options.js';
 

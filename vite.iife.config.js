@@ -22,7 +22,7 @@ export default defineConfig({
         // The ESM build runs first and empties dist; this one only adds to it.
         emptyOutDir: false,
         lib: {
-            entry: path.resolve(import.meta.dirname, 'src/auto-run.js'),
+            entry: path.resolve(import.meta.dirname, 'src/script-tag.js'),
             formats: ['iife'],
             name: 'MailtoUI',
             fileName: () => 'mailtoui-min.js'
