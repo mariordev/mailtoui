@@ -19,14 +19,17 @@ export default {
             return;
         }
 
-        // The demos are the point of the site, so phones get the modal too.
-        run({ enableOnMobile: true });
+        // The demos are the point of the site, so phones get the modal too. VitePress's
+        // appearance switch sets color-scheme on <html>, which theme 'page' follows, so the
+        // modal changes with it and run() never needs calling again.
+        run({ theme: 'page', enableOnMobile: true });
 
-        // The modal lives outside the app, so a new page would open under it. Escape closes
-        // it through the library's own handler. onBeforePageLoad, not onBeforeRouteChange,
-        // because only it runs for browser back and forward as well as for link clicks.
+        // The modal lives outside the app, so a new page would open under it. Closed as the
+        // library closes it, which fires mailtoui:close. onBeforePageLoad, not
+        // onBeforeRouteChange, because only it runs for browser back and forward as well as
+        // for link clicks.
         router.onBeforePageLoad = () => {
-            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            document.querySelector('dialog.mailtoui-modal[open]')?.close();
         };
     }
 };

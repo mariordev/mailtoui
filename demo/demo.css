@@ -1,8 +1,15 @@
+/* Light unless a dark theme sets color-scheme, so every light-dark() below follows the switch. */
+:root {
+    color-scheme: light;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
+    background-color: light-dark(#fff, #18181b);
+    color: light-dark(#111827, #f4f4f5);
     font-family: system-ui, sans-serif;
     line-height: 1.5;
     margin: 0;
@@ -25,22 +32,22 @@ body {
 }
 
 .demo a {
-    color: #2563eb;
+    color: light-dark(#2563eb, #93b4f8);
 }
 
 .demo-note {
-    color: #4b5563;
+    color: light-dark(#4b5563, #a1a1aa);
 }
 
 .demo-controls {
-    border-top: 1px solid #d1d5db;
+    border-top: 1px solid light-dark(#d1d5db, #3f3f46);
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     padding-top: 2rem;
 }
 
-/* Tall enough to scroll, so a close that loses the scroll position shows. */
+/* Tall enough to scroll, so a modal that lets the page scroll behind it shows. */
 .demo-spacer {
     height: 150vh;
 }

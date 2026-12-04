@@ -198,24 +198,3 @@
     stroke-linecap: round;
     stroke-width: 4;
 }
-
-/*
- * The modal follows the site's dark mode. It doubles as the theming example: the library
- * sets its defaults on .mailtoui-modal, so overrides go there too.
- */
-.dark .mailtoui-modal {
-    --mailtoui-overlay-bg-color: rgba(0, 0, 0, 0.6);
-    --mailtoui-modal-color: #dfdfd6;
-    --mailtoui-modal-head-bg-color: #1b1b1f;
-    --mailtoui-modal-title-color: #fffff5;
-    --mailtoui-modal-close-color-1: #98989f;
-    --mailtoui-modal-close-color-2: #fffff5;
-    --mailtoui-modal-content-bg-color: #202127;
-    --mailtoui-button-bg-color: #2e2e32;
-    --mailtoui-button-color: #dfdfd6;
-    --mailtoui-button-hover-bg-color: #26806f;
-    --mailtoui-button-hover-color: #fff;
-    --mailtoui-email-bg-color: #161618;
-    --mailtoui-email-color: #dfdfd6;
-    --mailtoui-brand-color: #98989f;
-}

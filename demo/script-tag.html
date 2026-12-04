@@ -9,7 +9,7 @@
         <script
             defer
             src="/dist/mailtoui-min.js"
-            data-options='{ "texts": { "copy": "Copia", "copied": "Copiado!" }, "closeOnSelect": false, "enableOnMobile": false }'
+            data-options='{ "texts": { "copy": "Copia", "copied": "Copiado!" }, "closeOnSelect": false, "enableOnMobile": false, "theme": "page" }'
         ></script>
         <script defer src="./demo-page.js"></script>
     </head>
@@ -32,6 +32,18 @@
                 </p>
                 <p>
                     <a class="mailtoui" href="mailto:user4@example.com?cc=user1@example.com">Mailto link with cc</a>
+                </p>
+                <p>
+                    <a
+                        class="mailtoui"
+                        href="mailto:tony.stark@example.com,pepper.potts@example.com,happy.hogan@example.com?to=rhodey@example.com,natasha@example.com&cc=bruce.banner@example.com&bcc=nick.fury@example.com&subject=Question about your keynote on clean energy at next month's Stark Expo"
+                        >Mailto link to six people, with cc, bcc, and a long subject</a
+                    >
+                </p>
+                <p>
+                    <a class="mailtoui" href="mailto:anthony.edward.stark.office.of.the.ceo@starkindustries.example.com"
+                        >Mailto link with a long address</a
+                    >
                 </p>
             </div>
 
