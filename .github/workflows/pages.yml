@@ -1,10 +1,8 @@
 name: Pages
 
-# Called by the Publish workflow once a release is on npm, so the site follows what npm
-# installs rather than master. By hand, from the chosen branch, for a docs fix between
-# releases.
+# By hand, from master, once a staged release is approved on npm, so the site follows what
+# npm installs rather than every merge. Also by hand for a docs fix between releases.
 on:
-  workflow_call:
   workflow_dispatch:
 
 permissions:

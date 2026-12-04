@@ -1,4 +1,4 @@
-// The one list of checks, shared by the pre-merge check, CI and prepublishOnly.
+// The one list of checks, shared by the pre-merge check, CI, the Publish workflow, and prepublishOnly.
 import { spawnSync } from 'node:child_process';
 
 const steps = ['lint', 'format:check', 'test', 'build', 'test:size', 'test:package', 'docs:build'];

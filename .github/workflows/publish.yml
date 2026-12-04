@@ -12,9 +12,8 @@ permissions:
   id-token: write
 
 # One run at a time, so two releases can't both pass the newer-than-latest check before
-# either publishes, and their site deploys finish in the order of the releases (a manual
-# Pages run can still come between them). GitHub keeps one pending run per group: a third
-# release made while one waits cancels the waiting run, which shows as canceled in Actions.
+# either is staged. GitHub keeps one pending run per group: a third release made while one
+# waits cancels the waiting run, which shows as canceled in Actions.
 # That version is skipped, since a newer one is then latest: its changes ship in the next
 # patch release.
 concurrency:
@@ -33,7 +32,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
-      # Trusted publishing needs npm 11.5.1 or later, which the Node release may not bundle.
+      # Staged publishing needs npm 11.15.0 or later, which the Node release may not bundle.
       - run: npm install --global npm@11
       # A tag that doesn't match the version would publish something other than what the
       # release names, and a prerelease version promoted to a full release would take latest.
@@ -79,14 +78,12 @@ jobs:
               exit 1
           }
       - run: npm ci
-      # prepublishOnly runs npm run check first, so a failing check stops the publish.
-      - run: npm publish --provenance --access public --tag latest
-
-  # Only after a successful publish, so the site never documents a version npm doesn't have.
-  deploy-site:
-    needs: publish
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
+      # Run here rather than left to prepublishOnly, since npm doesn't document whether
+      # stage publish runs that script, and a failing check must stop the release.
+      - run: npm run check
+      # Staged, not published: the version goes live only once a maintainer approves it on
+      # npm with 2FA, so a compromised workflow run can't ship a release on its own. The
+      # trusted publisher allows stage publish only, so a plain npm publish here would fail.
+      # The site isn't deployed from here: until the approval it would document a version
+      # npm doesn't serve. Run the Pages workflow from master once the version is approved.
+      - run: npm stage publish --provenance --access public --tag latest

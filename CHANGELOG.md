@@ -4,7 +4,7 @@ All notable changes to MailtoUI are documented in this file. The format is based
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0](https://github.com/mariordev/mailtoui/releases/tag/v2.0.0) - Unreleased
+## [2.0.0](https://github.com/mariordev/mailtoui/releases/tag/v2.0.0) - 2026-12-04
 
 A modernized release with breaking changes. [Upgrading from 1.x](https://mariordev.github.io/mailtoui/v2/#upgrading-from-1x) lists each one.
 
