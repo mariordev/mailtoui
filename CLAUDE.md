@@ -10,4 +10,4 @@
 ## Releasing
 
 - Publishing a full GitHub release (tag `vX.Y.Z`, matching `package.json`'s version) runs the Publish workflow. It stages the version on npm as `latest`, with provenance through npm trusted publishing, only when the tagged commit is on `master` and the version is newer than npm's `latest`. The version goes live once a maintainer approves it on npm with 2FA; then the Pages workflow is run by hand from `master` to deploy the site. Prereleases don't run it, and aren't published to npm.
-- 2.x is published only from that workflow, never with `npm publish` from a laptop. 1.x is the exception: its releases are published by hand from the `1.x` branch, with `npm publish --tag v1` once 2.0 is on npm, so they never take `latest`.
+- 2.x is published only from that workflow, never with `npm publish` from a laptop. 1.x is no longer maintained (1.0.4 is its last release). If it is ever reopened, its releases are published by hand from the `1.x` branch with `npm publish --tag v1`, so they never take `latest`.
