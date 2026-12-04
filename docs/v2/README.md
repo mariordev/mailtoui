@@ -102,7 +102,13 @@ The email apps' brand colors are set from script through the CSSOM, which `style
 
 ## Options
 
-Pass options to `run()`, or, with the script tag, as JSON in its `data-options` attribute:
+Pass options to `run()`:
+
+```js
+run({ closeOnSelect: false, texts: { copy: 'Copy address' } });
+```
+
+or, with the script tag, as JSON in its `data-options` attribute:
 
 ```html
 <script
@@ -110,10 +116,6 @@ Pass options to `run()`, or, with the script tag, as JSON in its `data-options` 
     src="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui-min.js"
     data-options='{ "closeOnSelect": false, "texts": { "copy": "Copy address" } }'
 ></script>
-```
-
-```js
-run({ closeOnSelect: false, texts: { copy: 'Copy address' } });
 ```
 
 An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed. A 1.x option name throws an error that names its replacement. An option passed as `undefined` keeps its default.
