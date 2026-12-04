@@ -1,6 +1,7 @@
 // Listens on the document for clicks, and routes each one to the dialog or to a mailto link.
 import { parseMailtoLink } from './mailto-link.js';
 import {
+    isInsideBuiltModal,
     isInsideModal,
     isModalOpen,
     onModalClick,
@@ -60,7 +61,7 @@ function onDocumentClick(event) {
 
     // The closed dialog's own links (the device app's is a mailto link) never open it, nor do
     // those of a copy a router restored and the library hasn't removed yet.
-    if (target.closest('[data-mailtoui-built="modal"]') !== null) {
+    if (isInsideBuiltModal(target)) {
         return;
     }
 

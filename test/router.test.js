@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from 'vitest';
+import { beforeAll, expect, onTestFinished, test, vi } from 'vitest';
 import { run } from '../src/index.js';
 import { addMailtoLink, closeOpenModal, findModal } from './dom-helpers.js';
 
@@ -46,20 +46,45 @@ test("a router's restored copy of the dialog is removed at the next link click",
 
 test("a script's click on a restored copy's device app link doesn't open the dialog", async () => {
     run({ linkClass: 'mailtoui-router-wrapper' });
+    onTestFinished(() => run());
     document.body.classList.add('mailtoui-router-wrapper');
+    onTestFinished(() => document.body.classList.remove('mailtoui-router-wrapper'));
+    // Filled by a link first, so the copy's device app link holds a mailto href.
+    link.click();
+    await closeOpenModal();
     const restoredCopy = findModal().cloneNode(true);
     restoredCopy.removeAttribute('id');
     document.body.appendChild(restoredCopy);
+    onTestFinished(() => restoredCopy.remove());
+    const copyDeviceAppLink = restoredCopy.querySelector('#mailtoui-device-app');
+    expect(copyDeviceAppLink.protocol).toBe('mailto:');
 
-    restoredCopy.querySelector('#mailtoui-device-app').click();
+    copyDeviceAppLink.click();
 
     expect(findModal().open).toBe(false);
-    restoredCopy.remove();
-    document.body.classList.remove('mailtoui-router-wrapper');
-    run();
 });
 
-test('a page click that is no mailto link leaves the page alone', () => {
+test('a dialog a router removed while open reports its close at the next mailto click, even one it lets through', async () => {
+    run({ enableOnMobile: false });
+    onTestFinished(() => run());
+    link.click();
+    const events = [];
+    const recordEvent = (event) => events.push(event.type);
+    document.addEventListener('mailtoui:close', recordEvent);
+    onTestFinished(() => document.removeEventListener('mailtoui:close', recordEvent));
+    const isTouchPhone = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true });
+    onTestFinished(() => isTouchPhone.mockRestore());
+
+    findModal().remove();
+    link.click();
+
+    expect(events).toEqual(['mailtoui:close']);
+    expect(globalThis.lastClickDefaultPrevented).toBe(false);
+});
+
+test('a page click that is no mailto link leaves the page alone', async () => {
+    link.click();
+    await closeOpenModal();
     const restoredCopy = findModal().cloneNode(true);
     restoredCopy.removeAttribute('id');
     document.body.appendChild(restoredCopy);

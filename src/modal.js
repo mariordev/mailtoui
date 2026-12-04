@@ -18,6 +18,9 @@ let activeBuild = null;
  *
  * @return {Boolean}    True while the library's dialog is open and in the page.
  */
+/** Every dialog the library built, the current one and any copy a router restored. */
+const builtModalSelector = '[data-mailtoui-built="modal"]';
+
 export function isModalOpen() {
     return activeBuild !== null && activeBuild.dialog.isConnected && activeBuild.dialog.open;
 }
@@ -33,11 +36,29 @@ export function isInsideModal(element) {
 }
 
 /**
- * Remove the copies of the dialog a router restored from its cache (Turbo, Astro view
- * transitions, htmx boost). They're hidden by the stylesheet, but would pile up.
+ * Check whether an element is part of any dialog the library built, including a copy a
+ * router restored and removeStaleModals() hasn't removed yet.
+ *
+ * @param  {Element}    element     The element to check.
+ * @return {Boolean}                True when a built dialog contains it.
+ */
+export function isInsideBuiltModal(element) {
+    return element.closest(builtModalSelector) !== null;
+}
+
+/**
+ * Clean up after a router: report the close of the current dialog if the router removed it
+ * while open, and remove the copies it restored from its cache (Turbo, Astro view
+ * transitions, htmx boost), which are hidden by the stylesheet but would pile up.
  */
 export function removeStaleModals() {
-    for (const builtModal of document.querySelectorAll('[data-mailtoui-built="modal"]')) {
+    // Reported at the first mailto click after the removal, whether or not that click opens
+    // the dialog again (a phone with enableOnMobile off, or a link that fails to parse).
+    if (activeBuild !== null && !activeBuild.dialog.isConnected) {
+        reportClose(activeBuild);
+    }
+
+    for (const builtModal of document.querySelectorAll(builtModalSelector)) {
         if (builtModal !== activeBuild?.dialog) {
             builtModal.remove();
         }
@@ -170,7 +191,7 @@ export function openModal() {
 function buildModal(options) {
     const { texts } = options;
 
-    for (const builtModal of document.querySelectorAll('[data-mailtoui-built="modal"]')) {
+    for (const builtModal of document.querySelectorAll(builtModalSelector)) {
         builtModal.remove();
     }
 
