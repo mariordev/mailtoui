@@ -56,7 +56,6 @@ select {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 12px 24px;
     padding: 16px 20px;
     border-bottom: 1px solid var(--demo-line-color);
@@ -68,67 +67,9 @@ select {
     font-size: 17px;
 }
 
-.demo-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-
-    & a {
-        padding: 6px 10px;
-        border-radius: 8px;
-        color: var(--demo-muted-color);
-        text-decoration: none;
-
-        &:hover {
-            background-color: var(--demo-control-color);
-            color: var(--demo-ink-color);
-        }
-
-        &[aria-current='page'] {
-            background-color: var(--demo-control-color);
-            color: var(--demo-ink-color);
-            font-weight: 600;
-        }
-    }
-}
-
 .demo-note {
     margin: 0 0 24px;
     color: var(--demo-muted-color);
-}
-
-/* The script-tag and 1.0.3 pages: one column of links. */
-.demo {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 40px 20px 150vh;
-
-    & h1 {
-        margin: 0 0 8px;
-        font-size: 24px;
-        font-weight: 600;
-    }
-
-    & #links {
-        display: grid;
-        gap: 12px;
-        margin-bottom: 24px;
-
-        & p {
-            margin: 0;
-            padding: 14px 16px;
-            border: 1px solid var(--demo-line-color);
-            border-radius: 12px;
-            background-color: var(--demo-surface-color);
-        }
-    }
-}
-
-.demo-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
 }
 
 /* The test bench: the panel above the scenarios on narrow screens, beside them on wide ones. */
