@@ -43,6 +43,8 @@ Or install it from npm:
 npm install mailtoui
 ```
 
+then import it and call `run()`:
+
 ```js
 import { run } from 'mailtoui';
 

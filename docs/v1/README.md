@@ -76,13 +76,15 @@ That's it. Your mailto links are now ready to use MailtoUI. Save your work and r
 
 ### Running MailtoUI manually
 
-When you install MailtoUI with npm or yarn, it can't run itself on page load, as it does from the `<script>` tag. MailtoUI supports the `require` method of loading modules. Load MailtoUI into your script and run it once the DOM is ready. With Vue.js, for example, that's the `mounted()` method:
+When you install MailtoUI with npm or yarn, it can't run itself on page load, as it does from the `<script>` tag. MailtoUI supports the `require` method of loading modules. Load MailtoUI into your script and run it once the DOM is ready. With Vue.js, for example, that's the `mounted()` method. In your markup:
 
 ```html
 <div id="app">
     <a class="mailtoui" :href="mailtoHref">{{ email }}</a>
 </div>
 ```
+
+and in your script:
 
 ```js
 const Vue = require('path/to/your/node_modules/vue/dist/vue.js');

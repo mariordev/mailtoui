@@ -25,9 +25,13 @@ Try it: <a class="mailtoui" href="mailto:tony.stark@example.com">Contact Tony</a
 
 ### From npm
 
+Install the package:
+
 ```sh
 npm install mailtoui
 ```
+
+then import it and call `run()`:
 
 ```js
 import { run } from 'mailtoui';
@@ -165,7 +169,7 @@ Texts are plain text: HTML tags and entities show as written. An unknown text or
 
 ## Events
 
-MailtoUI fires these events, which bubble, so listen for them on `document`:
+MailtoUI fires these events:
 
 | Event              | Fired on                      | When                                                                                                                                                                          |
 | ------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -173,6 +177,8 @@ MailtoUI fires these events, which bubble, so listen for them on `document`:
 | `mailtoui:close`   | The modal                     | The modal closes, however it closes. When a router removed the open modal, it fires on the document at the next mailto link click, whether or not that click opens the modal. |
 | `mailtoui:compose` | The selected email app's link | An email app is selected.                                                                                                                                                     |
 | `mailtoui:copy`    | The copy button               | The address is copied to the clipboard.                                                                                                                                       |
+
+They bubble, so listen for them on `document`:
 
 ```js
 document.addEventListener('mailtoui:compose', (event) => {
