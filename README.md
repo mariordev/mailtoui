@@ -1,5 +1,10 @@
 <p align="center">
-    <a href="https://mariordev.github.io/mailtoui/"><img src="docs/public/heading.jpg" width="360" alt="MailtoUI"></a>
+    <a href="https://mariordev.github.io/mailtoui/">
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="docs/public/wordmark-dark.svg">
+            <img src="docs/public/wordmark-light.svg" width="300" alt="mailtoUI">
+        </picture>
+    </a>
 </p>
 
 <p align="center">A simple way to enhance your mailto links with a convenient user interface.</p>
@@ -10,12 +15,12 @@
     <a href="https://github.com/mariordev/mailtoui/blob/master/LICENSE"><img src="https://img.shields.io/github/license/mariordev/mailtoui.svg" alt="License"></a>
 </p>
 
-MailtoUI turns your mailto links into a small menu: your visitors compose a new message in Gmail, Outlook, or Yahoo Mail in the browser, open the email app on their device, or copy the address. It's ideal for static sites or any site where you'd rather not build a contact form, and it has no dependencies.
+mailtoUI turns your mailto links into a small menu: your visitors compose a new message in Gmail, Outlook, or Yahoo Mail in the browser, open the email app on their device, or copy the address. It's ideal for static sites or any site where you'd rather not build a contact form, and it has no dependencies.
 
 <p align="center">
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshot-dark.png">
-        <img src="docs/public/screenshot-light.png" width="440" alt="The MailtoUI modal, listing Gmail, Outlook, Yahoo Mail, and the email app on this device, with a copy button next to the address">
+        <img src="docs/public/screenshot-light.png" width="440" alt="The mailtoUI modal, listing Gmail, Outlook, Yahoo Mail, and the email app on this device, with a copy button next to the address">
     </picture>
 </p>
 
@@ -58,7 +63,7 @@ Upgrading from 1.x? [Upgrading from 1.x](docs/v2/README.md#upgrading-from-1x) li
 
 ## Contributing
 
-If you're interested in contributing to MailtoUI, please follow the directions in the [contributing docs](.github/CONTRIBUTING.md) **before working on a pull request**.
+If you're interested in contributing to mailtoUI, please follow the directions in the [contributing docs](.github/CONTRIBUTING.md) **before working on a pull request**.
 
 ## License
 
