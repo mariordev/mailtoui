@@ -1,11 +1,10 @@
 name: Pages
 
-# On a full release (a prerelease promoted to one included), so the site follows what npm
+# Called by the Publish workflow once a release is on npm, so the site follows what npm
 # installs rather than master. By hand, from the chosen branch, for a docs fix between
-# releases. Prereleases never start a run, so they can't displace a pending deploy.
+# releases.
 on:
-  release:
-    types: [released]
+  workflow_call:
   workflow_dispatch:
 
 permissions:

@@ -1,7 +1,6 @@
 name: Publish
 
-# On a full release only, like the Pages workflow, so a prerelease never becomes the version
-# npm installs by default.
+# On a full release only, so a prerelease never becomes the version npm installs by default.
 on:
   release:
     types: [released]
@@ -12,16 +11,17 @@ permissions:
   contents: read
   id-token: write
 
-# Two releases published at once would race for the same version.
-concurrency:
-  group: publish
-  cancel-in-progress: false
+# No concurrency group: GitHub keeps one pending run per group and cancels the rest, which
+# would drop a release made while another one publishes.
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # The whole history, to check the tagged commit is on master.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -29,14 +29,49 @@ jobs:
       # Trusted publishing needs npm 11.5.1 or later, which the Node release may not bundle.
       - run: npm install --global npm@11
       # A tag that doesn't match the version would publish something other than what the
-      # release names.
-      - name: Check the tag matches package.json
+      # release names, and a prerelease version promoted to a full release would take latest.
+      - name: Check the tag is v plus package.json's plain X.Y.Z version
         run: |
           package_version=$(node --print "require('./package.json').version")
-          if [ "${GITHUB_REF_NAME#v}" != "$package_version" ]; then
-              echo "The tag $GITHUB_REF_NAME doesn't match package.json's version $package_version." >&2
+          if [ "$GITHUB_REF_NAME" != "v$package_version" ]; then
+              echo "The tag $GITHUB_REF_NAME isn't v plus package.json's version $package_version." >&2
               exit 1
           fi
+          if ! [[ "$package_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "A full release takes a plain X.Y.Z version, not $package_version." >&2
+              exit 1
+          fi
+      # A release can target any branch, and anything published here carries provenance
+      # that makes it look reviewed.
+      - name: Check the tagged commit is on master
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+              echo "The tag $GITHUB_REF_NAME points at a commit that isn't on master." >&2
+              exit 1
+          fi
+      # Every publish here takes latest, so an older version (a patch for an earlier line)
+      # would move every install back to it.
+      - name: Check the version is newer than npm's latest
+        run: |
+          package_version=$(node --print "require('./package.json').version")
+          latest_version=$(npm view mailtoui dist-tags.latest)
+          node --eval '
+              const [packageParts, latestParts] = process.argv.slice(1).map((version) => version.split(".").map(Number))
+              const firstDifference = packageParts.findIndex((part, index) => part !== latestParts[index])
+              process.exit(firstDifference !== -1 && packageParts[firstDifference] > latestParts[firstDifference] ? 0 : 1)
+          ' "$package_version" "$latest_version" || {
+              echo "$package_version isn't newer than npm's latest, $latest_version." >&2
+              exit 1
+          }
       - run: npm ci
       # prepublishOnly runs npm run check first, so a failing check stops the publish.
-      - run: npm publish --provenance --access public
+      - run: npm publish --provenance --access public --tag latest
+
+  # Only after a successful publish, so the site never documents a version npm doesn't have.
+  deploy-site:
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
