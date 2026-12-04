@@ -1,6 +1,15 @@
 // Listens on the document for clicks, and routes each one to the dialog or to a mailto link.
 import { parseMailtoLink } from './mailto-link.js';
-import { isInsideModal, isModalOpen, onModalClick, openModal, prepareModalForLink, removeStaleModals } from './modal.js';
+import {
+    isInsideBuiltModal,
+    isInsideModal,
+    isModalOpen,
+    onModalClick,
+    onModalEscape,
+    openModal,
+    prepareModalForLink,
+    removeStaleModals
+} from './modal.js';
 import { syncStyleTag } from './styles.js';
 
 /** The options the latest run() resolved. */
@@ -20,8 +29,9 @@ export function applyRunOptions(resolvedOptions) {
 
     if (!documentListenerAttached) {
         // Capture phase, so a router's or site's handler that stops propagation can't
-        // swallow a mailto click.
+        // swallow a mailto click, and Esc is heard before the dialog closes on it.
         document.addEventListener('click', onDocumentClick, true);
+        document.addEventListener('keydown', onDocumentKeydown, true);
         documentListenerAttached = true;
     }
 }
@@ -49,6 +59,12 @@ function onDocumentClick(event) {
         return;
     }
 
+    // The closed dialog's own links (the device app's is a mailto link) never open it, nor do
+    // those of a copy a router restored and the library hasn't removed yet.
+    if (isInsideBuiltModal(target)) {
+        return;
+    }
+
     // Another handler (a router, analytics) already took this click.
     if (event.defaultPrevented || target.closest('.' + currentOptions.linkClass) === null) {
         return;
@@ -62,6 +78,17 @@ function onDocumentClick(event) {
 
     cleanUpAfterRouter();
     onMailtoLinkClick(event, link);
+}
+
+/**
+ * Esc while the dialog is open, wherever focus is.
+ *
+ * @param {KeyboardEvent}   event   The keydown.
+ */
+function onDocumentKeydown(event) {
+    if (event.key === 'Escape' && isModalOpen()) {
+        onModalEscape(event);
+    }
 }
 
 /**

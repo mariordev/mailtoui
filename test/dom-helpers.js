@@ -26,9 +26,19 @@ export function runQueuedTasks() {
 }
 
 /**
- * Click the dialog's backdrop as a pointer does: pressed and released on the dialog itself.
+ * Click the dialog's backdrop as a pointer does: pressed and released on the dialog itself,
+ * outside its box (jsdom gives every box zero size at 0, 0).
  */
 export function clickBackdrop(dialog) {
+    const outsideTheBox = { bubbles: true, clientX: -1, clientY: -1 };
+    dialog.dispatchEvent(new PointerEvent('pointerdown', outsideTheBox));
+    dialog.dispatchEvent(new MouseEvent('click', outsideTheBox));
+}
+
+/**
+ * Click the dialog's own border or scrollbar: pressed and released on the dialog, inside its box.
+ */
+export function clickDialogEdge(dialog) {
     dialog.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
     dialog.click();
 }

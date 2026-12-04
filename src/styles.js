@@ -10,12 +10,12 @@ let embeddedStyleTag = null;
  * the tag goes, but only once no dialog is open, so an open dialog never loses its styles.
  *
  * @param {Boolean} embedStyles     The current embedStyles option.
- * @param {Boolean} isDialogOpen    Whether the library's dialog is open.
+ * @param {Boolean} isModalOpen    Whether the library's dialog is open.
  */
-export function syncStyleTag(embedStyles, isDialogOpen) {
+export function syncStyleTag(embedStyles, isModalOpen) {
     if (embedStyles) {
         embedStyleTag();
-    } else if (!isDialogOpen) {
+    } else if (!isModalOpen) {
         removeStyleTags(null);
     }
 }

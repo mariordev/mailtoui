@@ -2,7 +2,7 @@ import { afterEach, beforeAll, describe, expect, onTestFinished, test, vi } from
 import { homepage } from '../package.json';
 import { run } from '../src/index.js';
 import { emailApps } from '../src/email-apps.js';
-import { addMailtoLink, clickBackdrop, closeOpenModal, findModal, runQueuedTasks } from './dom-helpers.js';
+import { addMailtoLink, clickBackdrop, clickDialogEdge, closeOpenModal, findModal, runQueuedTasks } from './dom-helpers.js';
 
 let link;
 const byId = (id) => document.getElementById(id);
@@ -331,6 +331,18 @@ describe('several recipients', () => {
         expect(findModal().open).toBe(true);
     });
 
+    test('Esc with a list open and focus on the body closes only the list', () => {
+        addMailtoLink(severalHref).click();
+        const [chip] = chips();
+        chip.click();
+
+        const keydown = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+        document.body.dispatchEvent(keydown);
+
+        expect(keydown.defaultPrevented).toBe(true);
+        expect(chip.getAttribute('aria-expanded')).toBe('false');
+    });
+
     test('Esc with no list open is left to the dialog', () => {
         link.click();
 
@@ -338,6 +350,27 @@ describe('several recipients', () => {
         byId('mailtoui-gmail').dispatchEvent(keydown);
 
         expect(keydown.defaultPrevented).toBe(false);
+    });
+
+    test("a click on the dialog's own border or scrollbar keeps it open", () => {
+        link.click();
+
+        clickDialogEdge(findModal());
+
+        expect(findModal().open).toBe(true);
+    });
+
+    test("a script's click on the closed dialog's device app link doesn't open it again", async () => {
+        run({ linkClass: 'mailtoui-test-wrapper' });
+        onTestFinished(() => run(defaultRunOptions));
+        document.body.classList.add('mailtoui-test-wrapper');
+        onTestFinished(() => document.body.classList.remove('mailtoui-test-wrapper'));
+        link.click();
+        await closeOpenModal();
+
+        byId('mailtoui-device-app').click();
+
+        expect(findModal().open).toBe(false);
     });
 
     test('a backdrop click with a list open closes only the list', () => {
