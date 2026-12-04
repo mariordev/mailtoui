@@ -1,7 +1,6 @@
 /*
- * Theme MailtoUI by overriding these custom properties on .mailtoui-modal (the modal's
- * root, renamed with linkClass), not on :root. The names stay --mailtoui-* whatever
- * linkClass is.
+ * Theme MailtoUI by overriding these custom properties on .mailtoui-modal, the modal's
+ * root, not on :root.
  */
 .mailtoui-modal {
     --mailtoui-animation-speed: 0.2s;
@@ -192,17 +191,9 @@
     top: var(--mailtoui-button-icon-top);
 }
 
-/* Inline <svg> icons in a custom modal template. */
-.mailtoui-button-icon svg {
-    height: var(--mailtoui-button-icon-height);
-    width: var(--mailtoui-button-icon-width);
-}
-
 /*
- * The library's icons: an image used as a mask over the text color. Only this class gets
- * the mask, so a custom template's inline <svg> icons never paint as solid blocks. The
- * size has fallbacks, so a site's own stylesheet without the custom properties never
- * gets 0x0 icons.
+ * The icons: an image used as a mask over the text color. The size has fallbacks, so a
+ * site's own stylesheet without the custom properties never gets 0x0 icons.
  */
 .mailtoui-button-icon-mask {
     background-color: currentColor;
@@ -341,7 +332,7 @@
 
 /*
  * Movement can make people with vestibular disorders unwell, so with reduced motion on the
- * modal only fades in. The same name, so the later rule wins and linkClass renames both.
+ * modal only fades in. The same name, so the later rule wins.
  */
 @media (prefers-reduced-motion: reduce) {
     @keyframes mailtoui-appear {

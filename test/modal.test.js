@@ -1,5 +1,7 @@
 import { afterEach, beforeAll, describe, expect, onTestFinished, test, vi } from 'vitest';
 import { run } from '../src/index.js';
+import { emailApps } from '../src/email-apps.js';
+import { cssUrl } from '../src/modal.js';
 import { addMailtoLink, closeOpenModal, pressKey } from './dom-helpers.js';
 
 let link;
@@ -8,7 +10,7 @@ const byId = (id) => document.getElementById(id);
 
 beforeAll(() => {
     link = addMailtoLink('mailto:a@example.com?subject=Hello&cc=c@example.com');
-    run({ title: 'Write with', buttonText1: 'Gmail' });
+    run({ texts: { title: 'Write with', gmail: 'Gmail in a tab', close: 'Cerrar' } });
 });
 
 afterEach(() => {
@@ -23,20 +25,31 @@ describe('opening', () => {
         expect(modal().style.display).toBe('block');
         expect(modal().getAttribute('aria-hidden')).toBe('false');
         expect(document.body.classList.contains('mailtoui-no-scroll')).toBe(true);
-        expect(document.activeElement.id).toBe('mailtoui-button-1');
+        expect(document.activeElement.id).toBe('mailtoui-gmail');
         expect(byId('mailtoui-email-address').textContent).toBe('a@example.com');
-        expect(byId('mailtoui-button-1').getAttribute('href')).toBe(
+        expect(byId('mailtoui-gmail').getAttribute('href')).toBe(
             'https://mail.google.com/mail/?view=cm&fs=1&to=a%40example.com&su=Hello&cc=c%40example.com'
         );
-        expect(byId('mailtoui-button-4').getAttribute('href')).toBe(link.href);
+        expect(byId('mailtoui-deviceApp').getAttribute('href')).toBe(link.href);
     });
 
-    test('options fill the modal as plain text', () => {
+    test('texts fill the modal as plain text, each merged over its default', () => {
         link.click();
 
         expect(byId('mailtoui-modal-title').textContent).toBe('Write with');
-        expect(byId('mailtoui-button-text-1').textContent).toBe('Gmail');
-        expect(byId('mailtoui-button-text-2').textContent).toBe('Outlook in browser');
+        expect(byId('mailtoui-gmail-text').textContent).toBe('Gmail in a tab');
+        expect(byId('mailtoui-outlook-text').textContent).toBe('Outlook');
+        expect(byId('mailtoui-yahoo-text').textContent).toBe('Yahoo Mail');
+        expect(byId('mailtoui-deviceApp-text').textContent).toBe('Email app on this device');
+        expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
+    });
+
+    test('a row for each email app, in the order of the list', () => {
+        link.click();
+
+        expect([...modal().querySelectorAll('.mailtoui-button')].map((emailAppLink) => emailAppLink.id)).toEqual(
+            emailApps.map((emailApp) => 'mailtoui-' + emailApp.id)
+        );
     });
 
     test('the modal is a dialog with a close button', () => {
@@ -47,12 +60,12 @@ describe('opening', () => {
         expect(content.getAttribute('aria-modal')).toBe('true');
         expect(content.getAttribute('aria-labelledby')).toBe('mailtoui-modal-title');
         expect(byId('mailtoui-modal-close').tagName).toBe('BUTTON');
-        expect(byId('mailtoui-modal-close').getAttribute('aria-label')).toBe('Close');
+        expect(byId('mailtoui-modal-close').getAttribute('aria-label')).toBe('Cerrar');
     });
 
     test('icons are masks set through a custom property', () => {
         link.click();
-        const icon = byId('mailtoui-button-icon-1');
+        const icon = byId('mailtoui-gmail-icon');
 
         expect(icon.classList.contains('mailtoui-button-icon-mask')).toBe(true);
         expect(icon.style.getPropertyValue('--mailtoui-button-icon-image')).toMatch(/^url\("data:image\/svg\+xml,/);
@@ -67,12 +80,12 @@ describe('opening', () => {
         expect(footerLink.getAttribute('rel')).toBe('noopener');
     });
 
-    test('web clients open in a new tab and the default app in the same one', () => {
+    test("web email apps open in a new tab and the device's email app in the same one", () => {
         link.click();
 
-        expect(byId('mailtoui-button-2').getAttribute('target')).toBe('_blank');
-        expect(byId('mailtoui-button-2').getAttribute('rel')).toBe('noopener');
-        expect(byId('mailtoui-button-4').hasAttribute('target')).toBe(false);
+        expect(byId('mailtoui-outlook').getAttribute('target')).toBe('_blank');
+        expect(byId('mailtoui-outlook').getAttribute('rel')).toBe('noopener');
+        expect(byId('mailtoui-deviceApp').hasAttribute('target')).toBe(false);
     });
 
     test('a link appended after run() opens the modal (issue #15)', () => {
@@ -142,19 +155,19 @@ describe('events', () => {
         }
 
         link.click();
-        byId('mailtoui-button-2').click();
+        byId('mailtoui-outlook').click();
 
         expect(received).toEqual(['mailtoui:open', 'mailtoui:compose', 'mailtoui:close']);
     });
 });
 
-describe('client buttons (issue #12)', () => {
-    test('a client click lets the browser follow the link and fires one compose event', () => {
+describe('email apps (issue #12)', () => {
+    test('an email app click lets the browser follow the link and fires one compose event', () => {
         const onCompose = vi.fn();
         document.addEventListener('mailtoui:compose', onCompose);
         link.click();
 
-        byId('mailtoui-button-1').click();
+        byId('mailtoui-gmail').click();
 
         expect(globalThis.lastClickDefaultPrevented).toBe(false);
         expect(onCompose).toHaveBeenCalledTimes(1);
@@ -162,12 +175,12 @@ describe('client buttons (issue #12)', () => {
         document.removeEventListener('mailtoui:compose', onCompose);
     });
 
-    test('a click inside a client button reaches the page', () => {
+    test('a click inside an email app reaches the page', () => {
         const onPageClick = vi.fn();
         document.body.addEventListener('click', onPageClick);
         link.click();
 
-        byId('mailtoui-button-text-3').click();
+        byId('mailtoui-yahoo-text').click();
 
         expect(onPageClick).toHaveBeenCalled();
         document.body.removeEventListener('click', onPageClick);
@@ -236,7 +249,7 @@ describe('a link clicked while the modal is open', () => {
         otherLink.click();
 
         expect(byId('mailtoui-email-address').textContent).toBe('other@example.com');
-        expect(byId('mailtoui-button-4').getAttribute('href')).toBe(otherLink.href);
+        expect(byId('mailtoui-deviceApp').getAttribute('href')).toBe(otherLink.href);
         expect(events).not.toHaveBeenCalled();
         document.removeEventListener('mailtoui:open', events);
         document.removeEventListener('mailtoui:close', events);
@@ -271,15 +284,15 @@ describe('focus', () => {
 });
 
 describe('run() again', () => {
-    test('three runs leave one modal, and a client click fires one compose event', () => {
-        run({ title: 'Write with', buttonText1: 'Gmail' });
-        run({ title: 'Write with', buttonText1: 'Gmail' });
-        run({ title: 'Write with', buttonText1: 'Gmail' });
+    test('three runs leave one modal, and an email app click fires one compose event', () => {
+        run({ texts: { title: 'Write with' } });
+        run({ texts: { title: 'Write with' } });
+        run({ texts: { title: 'Write with' } });
         const onCompose = vi.fn();
         document.addEventListener('mailtoui:compose', onCompose);
 
         link.click();
-        byId('mailtoui-button-1').click();
+        byId('mailtoui-gmail').click();
 
         expect(document.querySelectorAll('#mailtoui-modal')).toHaveLength(1);
         expect(onCompose).toHaveBeenCalledTimes(1);
@@ -294,7 +307,7 @@ describe('run() again', () => {
         document.addEventListener('mailtoui:open', record);
         document.addEventListener('mailtoui:close', record);
 
-        run({ title: 'Email us with', buttonText1: 'Gmail' });
+        run({ texts: { title: 'Email us with' } });
         link.click();
 
         expect(byId('mailtoui-modal-title').textContent).toBe('Email us with');
@@ -304,10 +317,27 @@ describe('run() again', () => {
         document.removeEventListener('mailtoui:close', record);
     });
 
-    test('with another linkClass while the modal is open throws', () => {
+    test('with closeOnSelect off, an email app click leaves the modal open', () => {
+        run({ closeOnSelect: false });
+        onTestFinished(() => run({ texts: { title: 'Write with' } }));
+        const onClose = vi.fn();
+        document.addEventListener('mailtoui:close', onClose);
+        onTestFinished(() => document.removeEventListener('mailtoui:close', onClose));
         link.click();
 
-        expect(() => run({ linkClass: 'contact' })).toThrow('close the modal before calling run() with another linkClass');
-        expect(document.getElementById('mailtoui-styles')).not.toBeNull();
+        byId('mailtoui-yahoo').click();
+
+        expect(modal().style.display).toBe('block');
+        expect(onClose).not.toHaveBeenCalled();
+    });
+});
+
+describe('cssUrl', () => {
+    test('wraps a URL as a quoted CSS url()', () => {
+        expect(cssUrl('https://example.com/icon.svg')).toBe('url("https://example.com/icon.svg")');
+    });
+
+    test('escapes backslashes and quotes', () => {
+        expect(cssUrl('data:image/svg+xml,<svg a="b\\c"/>')).toBe('url("data:image/svg+xml,<svg a=\\"b\\\\c\\"/>")');
     });
 });

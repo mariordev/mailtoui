@@ -1,12 +1,5 @@
-/**
- * MailtoUI - A simple way to enhance your mailto links with a convenient user interface.
- *
- * It gives your site visitors the flexibility to compose a new email message using a
- * browser-based email client or their default local email application.
- *
- * Importing this module has no side effects: nothing touches the document until run().
- */
-import { applyRunOptions } from './modal.js';
+// The ES module entry: run() lets visitors pick an email app for every mailto link, and importing it touches no document.
+import { applyRunOptions } from './controller.js';
 import { resolveOptions } from './options.js';
 
 /**

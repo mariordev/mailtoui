@@ -1,56 +1,83 @@
-import { outlookAccounts } from './email-apps.js';
+// The options run() accepts: their defaults, their checks, and reading them from a script tag.
+import { emailApps, outlookAccounts } from './email-apps.js';
 
-/*
- * Default icons. An SVG loaded as an image needs its xmlns to render, and currentColor
- * inside one resolves to black, which the mask only uses for its shape.
- */
-const worldSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g class="nc-icon-wrapper" stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" fill="currentColor" stroke="currentColor"><path data-cap="butt" data-color="color-2" fill="none" stroke-miterlimit="10" d="M5.704,2.979 c0.694,0.513,1.257,1.164,1.767,2.02C7.917,5.746,8.908,7.826,8,9c-1.027,1.328-4,1.776-4,3c0,0.921,1.304,1.972,2,3 c1.047,1.546,0.571,3.044,0,4c-0.296,0.496-0.769,0.92-1.293,1.234" stroke-linecap="butt"/> <path data-cap="butt" data-color="color-2" fill="none" stroke-miterlimit="10" d="M20.668,5.227 C18.509,6.262,15.542,6.961,15,7c-1.045,0.075-1.2-0.784-2-2c-0.6-0.912-2-2.053-2-3c0-0.371,0.036-0.672,0.131-0.966" stroke-linecap="butt"/> <circle fill="none" stroke="currentColor" stroke-miterlimit="10" cx="12" cy="12" r="11"/> <path data-cap="butt" data-color="color-2" fill="none" stroke-miterlimit="10" d="M19.014,12.903 C19.056,15.987,15.042,19.833,13,19c-1.79-0.73-0.527-2.138-0.986-6.097c-0.191-1.646,1.567-3,3.5-3S18.992,11.247,19.014,12.903z" stroke-linecap="butt"/></g></svg>`;
-const uiSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g class="nc-icon-wrapper" stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" fill="currentColor" stroke="currentColor"><line data-color="color-2" fill="none" stroke-miterlimit="10" x1="5" y1="6" x2="6" y2="6"/> <line data-color="color-2" fill="none" stroke-miterlimit="10" x1="10" y1="6" x2="11" y2="6"/> <line data-color="color-2" fill="none" stroke-miterlimit="10" x1="15" y1="6" x2="19" y2="6"/> <line fill="none" stroke="currentColor" stroke-miterlimit="10" x1="1" y1="10" x2="23" y2="10"/> <rect x="1" y="2" fill="none" stroke="currentColor" stroke-miterlimit="10" width="22" height="20"/></g></svg>`;
-const clipboardSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g class="nc-icon-wrapper" stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" stroke="currentColor"><polyline fill="none" stroke="currentColor" stroke-miterlimit="10" points="20,4 22,4 22,23 2,23 2,4 4,4 "/> <path fill="none" stroke="currentColor" stroke-miterlimit="10" d="M14,3c0-1.105-0.895-2-2-2 s-2,0.895-2,2H7v4h10V3H14z"/> <line data-color="color-2" fill="none" stroke-miterlimit="10" x1="7" y1="11" x2="17" y2="11"/> <line data-color="color-2" fill="none" stroke-miterlimit="10" x1="7" y1="15" x2="17" y2="15"/> <line data-color="color-2" fill="none" stroke-miterlimit="10" x1="7" y1="19" x2="11" y2="19"/></g></svg>`;
+/** Every text the modal shows or announces, by key. The texts option overrides any of them. */
+const defaultTexts = Object.freeze({
+    title: 'Send an email',
+    to: 'to',
+    subject: 'Subject:',
+    gmail: 'Gmail',
+    outlook: 'Outlook',
+    yahoo: 'Yahoo Mail',
+    deviceApp: 'Email app on this device',
+    copy: 'Copy',
+    copyAll: 'Copy all',
+    copyLabel: 'Copy address',
+    copyAllLabel: 'Copy all addresses',
+    copied: 'Copied',
+    close: 'Close',
+    /** The recipients chip's accessible name; {count} is the number of addresses it hides. */
+    moreRecipients: 'More recipients: {count}',
+    ccNotSupported: 'Cc not supported',
+    bccNotSupported: 'Bcc not supported',
+    ccAndBccNotSupported: 'Cc and bcc not supported'
+});
 
-const svgDataUri = (svg) => 'data:image/svg+xml,' + encodeURIComponent(svg);
+/** The values the theme option accepts. */
+export const themes = Object.freeze(['auto', 'light', 'dark', 'page']);
 
 /**
  * The default options. Every option a run() accepts is listed here, and its default's
  * type is the only type the option accepts.
  */
 const defaultOptions = Object.freeze({
-    /** The class that marks mailto links, and the prefix of every id and class the modal uses. */
+    /** The class that marks mailto links. */
     linkClass: 'mailtoui',
-    /** Close the modal when an email client is clicked. */
-    autoClose: true,
-    /** On touch-first devices, skip the modal and open the default email app. */
-    disableOnMobile: true,
-    /** Which Outlook the Outlook button opens: 'personal' (Outlook.com) or 'work' (Microsoft 365). */
+    /** Close the modal when an email app is selected. */
+    closeOnSelect: true,
+    /** On touch-first devices, show the modal too, rather than opening the device's email app. */
+    enableOnMobile: false,
+    /** Which Outlook the Outlook email app opens: 'personal' (Outlook.com) or 'work' (Microsoft 365). */
     outlookAccount: 'personal',
-    title: 'Compose new email with',
-    buttonText1: 'Gmail in browser',
-    buttonText2: 'Outlook in browser',
-    buttonText3: 'Yahoo in browser',
-    buttonText4: 'Default email app',
-    /** Icon URLs, rendered as single-color masks. */
-    buttonIcon1: svgDataUri(worldSvg),
-    buttonIcon2: svgDataUri(worldSvg),
-    buttonIcon3: svgDataUri(worldSvg),
-    buttonIcon4: svgDataUri(uiSvg),
-    buttonIconCopy: svgDataUri(clipboardSvg),
-    buttonTextCopy: 'Copy',
-    /** The copy button's text once the address is copied. */
-    buttonTextCopyAction: 'Copied!'
+    /** The modal's color scheme: 'auto' (the visitor's system setting), 'light', 'dark', or 'page'. */
+    theme: 'auto',
+    /** Embed the stylesheet in the page; false means the site links dist/mailtoui.css itself. */
+    embedStyles: true,
+    /** The modal's texts, merged key by key over the defaults. */
+    texts: defaultTexts
 });
 
-const iconOptionNames = ['buttonIcon1', 'buttonIcon2', 'buttonIcon3', 'buttonIcon4', 'buttonIconCopy'];
-const allowedIconProtocols = ['http:', 'https:', 'data:'];
+/*
+ * 1.x option names, each with what replaced it. A site upgrading from 1.x gets told what to
+ * write instead, rather than a bare "unknown option" that sends it to the docs.
+ */
+const replacedOptionMessages = Object.freeze({
+    disableOnMobile: 'is now "enableOnMobile", with the opposite meaning',
+    autoClose: 'is now "closeOnSelect"',
+    title: 'is now "texts.title"',
+    // From the list, so the old numbers follow the email apps' order.
+    ...Object.fromEntries(
+        emailApps.map((emailApp, index) => ['buttonText' + (index + 1), `is now "texts.${emailApp.textKey}"`])
+    ),
+    buttonTextCopy: 'is now "texts.copy"',
+    buttonTextCopyAction: 'is now "texts.copied"',
+    ...Object.fromEntries(
+        ['buttonIcon1', 'buttonIcon2', 'buttonIcon3', 'buttonIcon4', 'buttonIconCopy'].map((name) => [
+            name,
+            'was removed; the email apps show letters'
+        ])
+    )
+});
 
-// linkClass is joined into selectors, so it must be a plain CSS identifier.
+// linkClass is joined into a selector, so it must be a plain CSS identifier.
 const linkClassPattern = /^[A-Za-z_][\w-]*$/;
 
 /**
- * Resolve the options for one run(): the defaults plus the given ones, fresh each time,
- * with every icon resolved to an absolute URL. Throws on anything invalid.
+ * Resolve the options for one run(): the defaults plus the given ones, fresh each time.
+ * Throws on anything invalid.
  *
  * @param  {Object|undefined}   userOptions     The options passed to run().
- * @return {Object}                             The resolved options.
+ * @return {Object}                             The resolved options, frozen, texts included.
  */
 export function resolveOptions(userOptions) {
     if (userOptions !== undefined && !isPlainObject(userOptions)) {
@@ -60,11 +87,18 @@ export function resolveOptions(userOptions) {
     const resolvedOptions = { ...defaultOptions };
 
     for (const [name, value] of Object.entries(userOptions ?? {})) {
+        if (Object.hasOwn(replacedOptionMessages, name)) {
+            throw new Error(`MailtoUI: the "${name}" option ${replacedOptionMessages[name]}.`);
+        }
         if (!Object.hasOwn(defaultOptions, name)) {
             throw new Error(`MailtoUI: unknown option "${name}".`);
         }
-        // As in 1.x, so run({ title: config.title }) with no title set keeps the default.
+        // As in 1.x, so run({ linkClass: config.linkClass }) with none set keeps the default.
         if (value === undefined) {
+            continue;
+        }
+        if (name === 'texts') {
+            resolvedOptions.texts = resolveTexts(value);
             continue;
         }
         if (typeof value !== typeof defaultOptions[name]) {
@@ -83,52 +117,43 @@ export function resolveOptions(userOptions) {
 
     if (!outlookAccounts.includes(resolvedOptions.outlookAccount)) {
         throw new Error(
-            `MailtoUI: the "outlookAccount" option must be ${outlookAccounts.map((account) => `"${account}"`).join(' or ')}, not "${resolvedOptions.outlookAccount}".`
+            `MailtoUI: the "outlookAccount" option must be ${listChoices(outlookAccounts)}, not "${resolvedOptions.outlookAccount}".`
         );
     }
 
-    // The defaults go through the same step, so resolved values compare equal to them.
-    for (const name of iconOptionNames) {
-        resolvedOptions[name] = resolveIconUrl(name, resolvedOptions[name]);
+    if (!themes.includes(resolvedOptions.theme)) {
+        throw new Error(`MailtoUI: the "theme" option must be ${listChoices(themes)}, not "${resolvedOptions.theme}".`);
     }
 
     return Object.freeze(resolvedOptions);
 }
 
 /**
- * Resolve an icon option to an absolute URL. Relative URLs resolve against the page, as
- * 1.x fetched them, rather than against whichever stylesheet uses the URL.
- *
- * @param  {String} name    The option's name, for the error message.
- * @param  {String} value   The option's value.
- * @return {String}         The absolute URL.
+ * Merge the texts option over the default texts, so a site that translates one text
+ * keeps every other default.
  */
-function resolveIconUrl(name, value) {
-    const trimmedValue = value.trim();
-
-    if (trimmedValue === '') {
-        throw new Error(`MailtoUI: the "${name}" option is empty; give it an image URL.`);
-    }
-    if (trimmedValue.startsWith('<')) {
-        throw new Error(`MailtoUI: the "${name}" option must be an image URL, not markup.`);
+function resolveTexts(userTexts) {
+    // Not a typeof check, which would let null and arrays through.
+    if (!isPlainObject(userTexts)) {
+        throw new Error(`MailtoUI: the "texts" option must be an object, not ${describeValue(userTexts)}.`);
     }
 
-    let url;
-    try {
-        url = new URL(value, document.baseURI);
-    } catch (error) {
-        throw new Error(`MailtoUI: the "${name}" option isn't a valid URL: "${value}".`, { cause: error });
+    const resolvedTexts = { ...defaultTexts };
+
+    for (const [key, text] of Object.entries(userTexts)) {
+        if (!Object.hasOwn(defaultTexts, key)) {
+            throw new Error(`MailtoUI: unknown text "texts.${key}".`);
+        }
+        if (text === undefined) {
+            continue;
+        }
+        if (typeof text !== 'string') {
+            throw new Error(`MailtoUI: the text "texts.${key}" must be a string, not ${describeValue(text)}.`);
+        }
+        resolvedTexts[key] = text;
     }
 
-    if (!allowedIconProtocols.includes(url.protocol)) {
-        throw new Error(`MailtoUI: the "${name}" option must be an http:, https:, or data: URL, not ${url.protocol}`);
-    }
-    // An unencoded # (as in fill="#fff") would cut the image off at the fragment.
-    if (url.protocol === 'data:' && url.hash !== '') {
-        throw new Error(`MailtoUI: the "${name}" option's data: URL contains "#"; encode it as %23.`);
-    }
-
-    return url.href;
+    return Object.freeze(resolvedTexts);
 }
 
 /**
@@ -159,28 +184,6 @@ export function readOptionsFromScript(scriptElement) {
 }
 
 /**
- * Join a linkClass and a suffix that carries its own leading dash ('-no-scroll').
- *
- * @param  {String} linkClass   The linkClass option.
- * @param  {String} suffix      The suffix, or '' for the linkClass alone.
- * @return {String}             The prefixed name.
- */
-export function prefix(linkClass, suffix) {
-    return linkClass + suffix;
-}
-
-/**
- * Wrap an absolute URL as a quoted CSS url(), escaping the characters that could end the
- * string early. The URL parser already stripped newlines.
- *
- * @param  {String} absoluteUrl     The URL to wrap.
- * @return {String}                 The CSS url() value.
- */
-export function cssUrl(absoluteUrl) {
-    return 'url("' + absoluteUrl.replaceAll('\\', '\\\\').replaceAll('"', '\\"') + '")';
-}
-
-/**
  * Check for an object literal (or JSON object), never an array, null or a class instance.
  */
 function isPlainObject(value) {
@@ -201,4 +204,13 @@ function describeValue(value) {
     }
     const type = typeof value;
     return `${type === 'object' ? 'an' : 'a'} ${type}`;
+}
+
+// '"a", "b", or "c"', or '"a" or "b"' for two.
+function listChoices(choices) {
+    const quotedChoices = choices.map((choice) => `"${choice}"`);
+    if (quotedChoices.length === 2) {
+        return quotedChoices.join(' or ');
+    }
+    return quotedChoices.slice(0, -1).join(', ') + ', or ' + quotedChoices.at(-1);
 }

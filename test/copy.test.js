@@ -8,7 +8,7 @@ const byId = (id) => document.getElementById(id);
 
 beforeAll(() => {
     link = addMailtoLink('mailto:a@example.com');
-    run({ buttonTextCopyAction: 'Copiado!' });
+    run({ texts: { copied: 'Copiado!' } });
 });
 
 afterEach(() => {

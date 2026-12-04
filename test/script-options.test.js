@@ -10,9 +10,9 @@ function scriptWithOptions(optionsJson) {
 }
 
 test('reads data-options from the given script element', () => {
-    expect(readOptionsFromScript(scriptWithOptions('{ "buttonText1": "Gmail", "autoClose": false }'))).toEqual({
-        buttonText1: 'Gmail',
-        autoClose: false
+    expect(readOptionsFromScript(scriptWithOptions('{ "texts": { "gmail": "Gmail" }, "closeOnSelect": false }'))).toEqual({
+        texts: { gmail: 'Gmail' },
+        closeOnSelect: false
     });
 });
 
@@ -22,7 +22,7 @@ test('gives {} when the script element has no options', () => {
 });
 
 test('throws on malformed JSON (issue #10)', () => {
-    expect(() => readOptionsFromScript(scriptWithOptions('{ "autoClose": false; }'))).toThrow(
+    expect(() => readOptionsFromScript(scriptWithOptions('{ "closeOnSelect": false; }'))).toThrow(
         "MailtoUI: data-options isn't valid JSON"
     );
 });

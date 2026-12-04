@@ -1,10 +1,26 @@
 import { describe, expect, test } from 'vitest';
-import { cssUrl, resolveOptions } from '../src/options.js';
+import { emailApps } from '../src/email-apps.js';
+import { resolveOptions } from '../src/options.js';
 
 describe('resolveOptions', () => {
     test('starts fresh from the defaults each time', () => {
-        expect(resolveOptions({ title: 'Hi' }).title).toBe('Hi');
-        expect(resolveOptions(undefined).title).toBe('Compose new email with');
+        expect(resolveOptions({ closeOnSelect: false }).closeOnSelect).toBe(false);
+        expect(resolveOptions(undefined).closeOnSelect).toBe(true);
+    });
+
+    test('has the 2.0 defaults', () => {
+        const { texts, ...options } = resolveOptions(undefined);
+
+        expect(options).toEqual({
+            linkClass: 'mailtoui',
+            closeOnSelect: true,
+            enableOnMobile: false,
+            outlookAccount: 'personal',
+            theme: 'auto',
+            embedStyles: true
+        });
+        expect(texts.title).toBe('Send an email');
+        expect(texts.deviceApp).toBe('Email app on this device');
     });
 
     test('throws on an unknown option', () => {
@@ -12,12 +28,13 @@ describe('resolveOptions', () => {
     });
 
     test('throws on a wrong type', () => {
-        expect(() => resolveOptions({ autoClose: 'false' })).toThrow('"autoClose" option must be a boolean');
-        expect(() => resolveOptions({ title: {} })).toThrow('must be a string, not an object.');
+        expect(() => resolveOptions({ closeOnSelect: 'false' })).toThrow('"closeOnSelect" option must be a boolean');
+        expect(() => resolveOptions({ embedStyles: 1 })).toThrow('"embedStyles" option must be a boolean, not a number.');
+        expect(() => resolveOptions({ linkClass: {} })).toThrow('must be a string, not an object.');
     });
 
     test('an option passed as undefined keeps its default', () => {
-        expect(resolveOptions({ title: undefined }).title).toBe('Compose new email with');
+        expect(resolveOptions({ linkClass: undefined }).linkClass).toBe('mailtoui');
     });
 
     test("throws on an argument that isn't a plain object", () => {
@@ -34,69 +51,91 @@ describe('resolveOptions', () => {
         );
     });
 
+    test('theme takes auto, light, dark, or page, and nothing else', () => {
+        for (const theme of ['auto', 'light', 'dark', 'page']) {
+            expect(resolveOptions({ theme }).theme).toBe(theme);
+        }
+        expect(() => resolveOptions({ theme: 'system' })).toThrow(
+            '"theme" option must be "auto", "light", "dark", or "page", not "system"'
+        );
+        expect(() => resolveOptions({ theme: true })).toThrow('"theme" option must be a string');
+    });
+
     test("throws on a linkClass that isn't a CSS class name", () => {
         expect(() => resolveOptions({ linkClass: 'a b' })).toThrow('"linkClass" option must be a CSS class name');
         expect(() => resolveOptions({ linkClass: '1mail' })).toThrow('"linkClass" option must be a CSS class name');
     });
+
+    test('the resolved options are frozen', () => {
+        expect(Object.isFrozen(resolveOptions(undefined))).toBe(true);
+    });
 });
 
-describe('icon options', () => {
-    test('resolve to absolute URLs against the page', () => {
-        expect(resolveOptions({ buttonIcon1: '/icons/gmail.svg' }).buttonIcon1).toBe(
-            new URL('/icons/gmail.svg', document.baseURI).href
+describe('1.x option names', () => {
+    test.each([
+        ['disableOnMobile', false, 'the "disableOnMobile" option is now "enableOnMobile", with the opposite meaning'],
+        ['autoClose', false, 'the "autoClose" option is now "closeOnSelect"'],
+        ['title', 'Hi', 'the "title" option is now "texts.title"'],
+        ['buttonText1', 'Gmail', 'the "buttonText1" option is now "texts.gmail"'],
+        ['buttonText2', 'Outlook', 'the "buttonText2" option is now "texts.outlook"'],
+        ['buttonText3', 'Yahoo', 'the "buttonText3" option is now "texts.yahoo"'],
+        ['buttonText4', 'App', 'the "buttonText4" option is now "texts.deviceApp"'],
+        ['buttonTextCopy', 'Copia', 'the "buttonTextCopy" option is now "texts.copy"'],
+        ['buttonTextCopyAction', 'Copiado', 'the "buttonTextCopyAction" option is now "texts.copied"'],
+        ['buttonIcon1', '/icon.svg', 'the "buttonIcon1" option was removed; the email apps show letters'],
+        ['buttonIconCopy', '/icon.svg', 'the "buttonIconCopy" option was removed; the email apps show letters']
+    ])('%s throws, naming what replaced it', (name, value, message) => {
+        expect(() => resolveOptions({ [name]: value })).toThrow('MailtoUI: ' + message + '.');
+    });
+
+    test('throw even when passed as undefined', () => {
+        expect(() => resolveOptions({ autoClose: undefined })).toThrow('is now "closeOnSelect"');
+    });
+});
+
+describe('texts', () => {
+    test('merge key by key over the defaults', () => {
+        const { texts } = resolveOptions({ texts: { copy: 'Copia' } });
+
+        expect(texts.copy).toBe('Copia');
+        expect(texts).toEqual({ ...resolveOptions(undefined).texts, copy: 'Copia' });
+    });
+
+    test('are frozen once merged', () => {
+        expect(Object.isFrozen(resolveOptions({ texts: { copy: 'Copia' } }).texts)).toBe(true);
+        expect(Object.isFrozen(resolveOptions(undefined).texts)).toBe(true);
+    });
+
+    test('keep the default for a text passed as undefined', () => {
+        expect(resolveOptions({ texts: { title: undefined } }).texts.title).toBe('Send an email');
+    });
+
+    test('accept an empty string', () => {
+        expect(resolveOptions({ texts: { copy: '' } }).texts.copy).toBe('');
+    });
+
+    test("throw on a value that isn't a plain object", () => {
+        expect(() => resolveOptions({ texts: null })).toThrow('the "texts" option must be an object, not null.');
+        expect(() => resolveOptions({ texts: ['Copia'] })).toThrow('the "texts" option must be an object, not an array.');
+        expect(() => resolveOptions({ texts: 'Copia' })).toThrow('the "texts" option must be an object, not a string.');
+    });
+
+    test('throw on an unknown key', () => {
+        expect(() => resolveOptions({ texts: { buttonTextCopy: 'Copia' } })).toThrow('unknown text "texts.buttonTextCopy"');
+    });
+
+    test("throw on a text that isn't a string", () => {
+        expect(() => resolveOptions({ texts: { copy: 1 } })).toThrow(
+            'the text "texts.copy" must be a string, not a number.'
         );
+        expect(() => resolveOptions({ texts: { copy: null } })).toThrow('the text "texts.copy" must be a string, not null.');
     });
 
-    test('default to SVG data URIs with an xmlns', () => {
-        const defaultIcon = resolveOptions(undefined).buttonIcon1;
+    test('have a default for every email app', () => {
+        const { texts } = resolveOptions(undefined);
 
-        expect(defaultIcon.startsWith('data:image/svg+xml,')).toBe(true);
-        expect(decodeURIComponent(defaultIcon)).toContain('xmlns="http://www.w3.org/2000/svg"');
-        expect(new URL(defaultIcon).hash).toBe('');
-    });
-
-    test('throw on markup', () => {
-        expect(() => resolveOptions({ buttonIcon1: '<svg viewBox="0 0 24 24"></svg>' })).toThrow(
-            '"buttonIcon1" option must be an image URL, not markup'
-        );
-    });
-
-    test('throw on a javascript: URL', () => {
-        expect(() => resolveOptions({ buttonIconCopy: 'javascript:alert(1)' })).toThrow(
-            '"buttonIconCopy" option must be an http:, https:, or data: URL'
-        );
-    });
-
-    test('throw on an empty or whitespace-only value', () => {
-        expect(() => resolveOptions({ buttonIcon2: '' })).toThrow('"buttonIcon2" option is empty');
-        expect(() => resolveOptions({ buttonIcon2: '   ' })).toThrow('"buttonIcon2" option is empty');
-    });
-
-    test('throw on a data: URL with an unencoded "#"', () => {
-        expect(() => resolveOptions({ buttonIcon3: 'data:image/svg+xml,<svg fill="#fff"></svg>' })).toThrow(
-            'encode it as %23'
-        );
-    });
-
-    test('throw on an unparseable URL, naming the option and keeping the cause', () => {
-        let thrownError;
-        try {
-            resolveOptions({ buttonIcon4: 'http://exa mple.com/icon.svg' });
-        } catch (error) {
-            thrownError = error;
+        for (const emailApp of emailApps) {
+            expect(typeof texts[emailApp.textKey]).toBe('string');
         }
-
-        expect(thrownError.message).toContain('"buttonIcon4" option isn\'t a valid URL');
-        expect(thrownError.cause).toBeInstanceOf(TypeError);
-    });
-});
-
-describe('cssUrl', () => {
-    test('wraps a URL as a quoted CSS url()', () => {
-        expect(cssUrl('https://example.com/icon.svg')).toBe('url("https://example.com/icon.svg")');
-    });
-
-    test('escapes backslashes and quotes', () => {
-        expect(cssUrl('data:image/svg+xml,<svg a="b\\c"/>')).toBe('url("data:image/svg+xml,<svg a=\\"b\\\\c\\"/>")');
     });
 });
