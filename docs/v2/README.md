@@ -187,7 +187,7 @@ document.addEventListener('mailtoui:compose', (event) => {
 });
 ```
 
-The modal is a `<dialog>` with the id `mailtoui-modal`, created at the first mailto link click, not when the script runs, and rebuilt after a `run()` with new options, so listeners on its own elements don't last. To close it from your own code, for example before a single-page app changes page, call its `close()`, which fires `mailtoui:close` as every other way of closing does:
+The modal is a `<dialog>` with the id `mailtoui-modal`, created at the first mailto link click, not when the script runs, and rebuilt after every later `run()`, so listeners on its own elements don't last. To close it from your own code, for example before a single-page app changes page, call its `close()`, which fires `mailtoui:close` as every other way of closing does:
 
 ```js
 document.querySelector('#mailtoui-modal[open]')?.close();
@@ -204,20 +204,20 @@ The modal follows the visitor's light or dark setting by default; the [`theme`](
 }
 ```
 
-| Property                                                                       | Default                                                 | What it colors                                                        |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------- |
-| `--mailtoui-surface-color`                                                     | `light-dark(#fff, #1c1c1f)`                             | The modal, the copy button, and the recipients list.                  |
-| `--mailtoui-ink-color`                                                         | `light-dark(#18181b, #f4f4f5)`                          | The text.                                                             |
-| `--mailtoui-muted-color`                                                       | `light-dark(#71717a, #a1a1aa)`                          | The header lines, the notes, the icons, and the footer.               |
-| `--mailtoui-line-color`                                                        | `light-dark(#e4e4e7, #2e2e33)`                          | The borders, and the copy button and recipients chip on hover.        |
-| `--mailtoui-field-color`                                                       | `light-dark(#f4f4f5, #2e2e34)`                          | The copy field, the device's email app tile, and the recipients chip. |
-| `--mailtoui-hover-color`                                                       | `light-dark(#f4f4f5, #27272b)`                          | An email app row on hover or keyboard focus.                          |
-| `--mailtoui-accent-color`                                                      | `light-dark(#18181b, #f4f4f5)`                          | The keyboard focus ring.                                              |
-| `--mailtoui-success-color`                                                     | `light-dark(#15803d, #4ade80)`                          | The check that shows once the address is copied.                      |
-| `--mailtoui-backdrop-color`                                                    | `light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62))` | The page behind the modal.                                            |
-| `--mailtoui-gmail-color`, `--mailtoui-outlook-color`, `--mailtoui-yahoo-color` | `#d93025`, `#0078d4`, `#6001d2`                         | The email apps' letter tiles, behind white letters.                   |
-| `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                                  |
-| `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                                   |
+| Property                                                                       | Default                                                 | What it colors                                                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `--mailtoui-surface-color`                                                     | `light-dark(#fff, #1c1c1f)`                             | The modal, the copy button, the recipients list, and the device's email app tile while its row is hovered or focused. |
+| `--mailtoui-ink-color`                                                         | `light-dark(#18181b, #f4f4f5)`                          | The text.                                                                                                             |
+| `--mailtoui-muted-color`                                                       | `light-dark(#71717a, #a1a1aa)`                          | The header lines, the notes, the icons, the recipient count, and the footer.                                          |
+| `--mailtoui-line-color`                                                        | `light-dark(#e4e4e7, #2e2e33)`                          | The borders, and the copy button and recipients chip on hover.                                                        |
+| `--mailtoui-field-color`                                                       | `light-dark(#f4f4f5, #2e2e34)`                          | The copy field, the device's email app tile, and the recipients chip.                                                 |
+| `--mailtoui-hover-color`                                                       | `light-dark(#f4f4f5, #27272b)`                          | An email app row on hover or keyboard focus, and the close button on hover.                                           |
+| `--mailtoui-accent-color`                                                      | `light-dark(#18181b, #f4f4f5)`                          | The keyboard focus ring.                                                                                              |
+| `--mailtoui-success-color`                                                     | `light-dark(#15803d, #4ade80)`                          | The check that shows once the address is copied.                                                                      |
+| `--mailtoui-backdrop-color`                                                    | `light-dark(rgba(9, 9, 11, 0.42), rgba(0, 0, 0, 0.62))` | The page behind the modal.                                                                                            |
+| `--mailtoui-gmail-color`, `--mailtoui-outlook-color`, `--mailtoui-yahoo-color` | `#d93025`, `#0078d4`, `#6001d2`                         | The email apps' letter tiles, behind white letters.                                                                   |
+| `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                                                                                  |
+| `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                                                                                   |
 
 The modal and your page keep their styles apart: your page's CSS doesn't change the modal, and the modal's CSS doesn't change your page. mailtoUI scopes its rules to the dialog's id, so to restyle a part on purpose, scope your rule the same way, as in `#mailtoui-modal .mailtoui-email-app { … }`. The styles are embedded at the top of `<head>`, so your rule wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to mailtoUI's unlayered styles, so write them unlayered.
 
