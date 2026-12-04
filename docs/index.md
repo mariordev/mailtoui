@@ -21,7 +21,7 @@ features:
       details: Copied in one step, for anyone who would rather copy and paste. No judgment.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22M17.5 15H9"/></svg>'
       title: No dependencies
-      details: About 7 kB gzipped. One script tag or one import. That's it!
+      details: About 8 kB gzipped. One script tag or one import. That's it!
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="0.75"/><path d="m7.5 10 4.5 1 4.5-1M12 11v3l-2.5 4M12 14l2.5 4"/></svg>'
       title: Accessible & themeable
       details: Works with the keyboard and screen readers, and restyles with CSS custom properties.
