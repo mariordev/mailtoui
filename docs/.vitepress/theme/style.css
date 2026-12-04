@@ -262,9 +262,10 @@
         }
     }
 
-    /* VitePress strips select's arrow, so one is drawn back. */
+    /* Room for the chevron the field draws, since the native arrow can't be moved off the border. */
     & select {
-        appearance: auto;
+        padding-right: 36px;
+        appearance: none;
     }
 }
 
@@ -306,10 +307,25 @@
 }
 
 .playground-field {
+    position: relative;
     display: grid;
     gap: 4px;
     color: var(--vp-c-text-2);
     font-size: 13px;
+
+    /* The select's chevron, 12px in from its border, in the site's text color in either theme. */
+    &::after {
+        position: absolute;
+        right: 12px;
+        bottom: 11px;
+        width: 14px;
+        height: 14px;
+        background-color: currentColor;
+        content: '';
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+            center / contain no-repeat;
+        pointer-events: none;
+    }
 }
 
 .playground-check {
