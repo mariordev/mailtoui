@@ -31,7 +31,7 @@ let modalMarkupTemplate = null;
 
 const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** Every email app's element id, which the click routing and the markup share. */
+/** Every email app's element, by the elementName in its id (never the app's own id, which is camelCase), shared by the click routing and the markup. */
 const emailAppSelector = emailApps.map((emailApp) => '#mailtoui-' + emailApp.elementName).join(', ');
 
 /*
