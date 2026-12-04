@@ -219,7 +219,7 @@ The modal follows the visitor's light or dark setting by default; the [`theme`](
 | `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                                  |
 | `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                                   |
 
-Your page's own CSS never reaches the modal: its rules are scoped by the dialog's id, so your styles for buttons, links, and text leave it as it is, and it changes nothing on your page. To restyle a part on purpose, scope your rule the same way, as in `#mailtoui-modal .mailtoui-email-app { … }`. The styles are embedded at the top of `<head>`, so your rule wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
+The modal and your page keep their styles apart: your page's CSS doesn't change the modal, and the modal's CSS doesn't change your page. MailtoUI scopes its rules to the dialog's id, so to restyle a part on purpose, scope your rule the same way, as in `#mailtoui-modal .mailtoui-email-app { … }`. The styles are embedded at the top of `<head>`, so your rule wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
 
 To link the stylesheet yourself instead of having it embedded, set `embedStyles: false` and load `dist/mailtoui.css`, which is exactly the stylesheet the script would embed:
 
