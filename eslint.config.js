@@ -19,5 +19,10 @@ export default [
             'docs/.vitepress/config.js'
         ],
         languageOptions: { globals: globals.node }
+    },
+    {
+        // Runs in Node, and hands functions to the browser page it drives.
+        files: ['test/style-isolation.mjs'],
+        languageOptions: { globals: { ...globals.node, ...globals.browser } }
     }
 ];

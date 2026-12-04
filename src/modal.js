@@ -180,6 +180,10 @@ export function openModal() {
     // Closed and opened again before the close event ran: the close is reported first,
     // so the events still alternate.
     reportClose(build);
+    // The stylesheet stops the page scrolling while the modal is open. Where the page shows a
+    // scrollbar that takes space, its gutter is kept, so the page doesn't shift sideways; where
+    // it shows none, keeping one would shift it the other way.
+    build.dialog.toggleAttribute('data-page-scrollbar', window.innerWidth > document.documentElement.clientWidth);
     build.dialog.showModal();
     build.isOpenReported = true;
     build.dialog.dispatchEvent(new Event('mailtoui:open', { bubbles: true }));
@@ -227,7 +231,8 @@ function buildModal(options) {
         }
     });
 
-    document.body.prepend(dialog);
+    // Last, not first: a page's body > :first-child rules would otherwise move to the dialog.
+    document.body.append(dialog);
 
     return build;
 }
