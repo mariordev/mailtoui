@@ -1,9 +1,10 @@
 import path from 'node:path';
 import { defineConfig } from 'vite';
 
-// Evergreen browsers only. Listed by version rather than a named alias, which would
-// resolve differently per Vite major.
-export const browserTargets = ['chrome120', 'edge120', 'firefox121', 'safari17'];
+// Listed by version rather than a named alias, which would resolve differently per Vite
+// major. Below these, the CSS minifier rewrites light-dark() into variables that only work
+// when the stylesheet itself declares color-scheme, which would break every color.
+export const browserTargets = ['chrome123', 'edge123', 'firefox121', 'safari17.5'];
 
 export const outDir = path.resolve(import.meta.dirname, 'dist');
 
