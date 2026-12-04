@@ -428,14 +428,24 @@ describe('closing', () => {
         expect(chip.getAttribute('aria-expanded')).toBe('false');
     });
 
-    test('a mailto click while the dialog is open is ignored', () => {
+    test('a mailto click while the dialog is open is blocked and leaves the dialog as it is', () => {
         link.click();
         const events = recordEvents('mailtoui:open', 'mailtoui:close');
 
         addMailtoLink('mailto:other@example.com').click();
 
+        expect(globalThis.lastClickDefaultPrevented).toBe(true);
         expect(inModal('.mailtoui-recipient-first').textContent).toBe('a@example.com');
         expect(events).toEqual([]);
+    });
+
+    test('a click while the dialog is open on a mailto link without the class is left alone', () => {
+        link.click();
+
+        addMailtoLink('mailto:other@example.com', 'other-class').click();
+
+        expect(globalThis.lastClickDefaultPrevented).toBe(false);
+        expect(inModal('.mailtoui-recipient-first').textContent).toBe('a@example.com');
     });
 
     test('a dialog closed and opened again before its close event stays open, with one close', async () => {

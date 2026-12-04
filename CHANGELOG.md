@@ -12,6 +12,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- While the modal is open, a script's click on another mailto link mailtoUI handles no longer opens the device's email app behind it.
 - The ES module build and the standalone stylesheet open with the same license banner as the script-tag build, so a copy of any of them keeps its version and license notice.
 - The banner writes the name as mailtoUI.
 
