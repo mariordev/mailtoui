@@ -189,7 +189,7 @@ document.addEventListener('mailtoui:compose', (event) => {
 
 The modal is a `<dialog>` with the id `mailtoui-modal`, created at the first mailto link click, not when the script runs, and rebuilt after every later `run()`, so listeners on its own elements don't last.
 
-To open it from your own code, for example from a button, call `click()` on a mailto link that mailtoUI handles: one with your link class (`mailtoui` unless you set `linkClass`), on the link or an element around it. The link must be on the page, though it can be hidden, since mailtoUI listens for clicks on the document. It then behaves as a visitor's click does, phones included. While the modal is open, it ignores clicks outside it, scripted ones included, so it never replaces what the visitor is looking at. With a link and a button like these:
+To open it from your own code, for example from a button, call `click()` on a mailto link that mailtoUI handles: one with your link class (`mailtoui` unless you set `linkClass`), on the link or an element around it. The link must be on the page, though it can be hidden, since mailtoUI listens for clicks on the document. It then behaves as a visitor's click does: on touch-first devices it opens the device's email app instead, unless `enableOnMobile` is on. While the modal is open, a click on another such link does nothing, scripted ones included, so the open modal stays as it is. With a link and a button like these:
 
 ```html
 <a id="contact-link" class="mailtoui" href="mailto:tony.stark@example.com" hidden>Contact Tony</a>
