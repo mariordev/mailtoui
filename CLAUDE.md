@@ -1,4 +1,4 @@
-# MailtoUI
+# mailtoUI
 
 ## Commands
 

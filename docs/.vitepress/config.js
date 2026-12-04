@@ -100,7 +100,7 @@ async function readVersionSidebars(versions) {
             return [{ text: docsRenderer.utils.escapeHtml(text), link: `/${version}/#${token.attrGet('id')}` }];
         });
 
-        sidebars[`/${version}/`] = [{ text: `MailtoUI ${version.slice(1)}.x`, items }];
+        sidebars[`/${version}/`] = [{ text: `mailtoUI ${version.slice(1)}.x`, items }];
     }
 
     disposeMdItInstance();
@@ -111,7 +111,7 @@ async function readVersionSidebars(versions) {
 export default defineConfig({
     base,
     lang: 'en-US',
-    title: 'MailtoUI',
+    title: 'mailtoUI',
     description: packageJson.description,
     // Each version's docs are a README.md, so GitHub shows them when the folder is opened.
     rewrites: {
@@ -132,7 +132,7 @@ export default defineConfig({
             }
         ],
         ['meta', { property: 'og:type', content: 'website' }],
-        ['meta', { property: 'og:title', content: 'MailtoUI' }],
+        ['meta', { property: 'og:title', content: 'mailtoUI' }],
         ['meta', { property: 'og:description', content: packageJson.description }],
         ['meta', { property: 'og:image', content: `${siteUrl}unfurl.jpg` }],
         ['meta', { name: 'twitter:card', content: 'summary_large_image' }],

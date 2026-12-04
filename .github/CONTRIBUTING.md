@@ -1,6 +1,6 @@
 # Contributing
 
-First off, thanks for your interest in contributing to MailtoUI! 🙌 🎉
+First off, thanks for your interest in contributing to mailtoUI! 🙌 🎉
 
 If you'd like to contribute to this project, please first discuss with me the change you wish to make via [an issue](https://github.com/mariordev/mailtoui/issues) (recommended) or [Twitter](https://twitter.com/mariordev) **before working on it**.
 
@@ -10,13 +10,13 @@ Please note there's a code of conduct, please follow it in all your interactions
 
 Ask first before working on any feature. It's never fun for either party to decline a pull request after you've invested time and effort working on it. I ask contributors that you first [submit your proposed change as an issue](https://github.com/mariordev/mailtoui/issues) to discuss what you have in mind.
 
-If you work on any part of the project, please ensure there are no dependencies injected into the library. One of the goals of MailtoUI is to be lean and have no dependencies to worry about.
+If you work on any part of the project, please ensure there are no dependencies injected into the library. One of the goals of mailtoUI is to be lean and have no dependencies to worry about.
 
 Please do not use CSS nesting. While it does make code more compact, or even look "more advanced", it also makes code a bit harder to read, in my opinion. Call me old school, but I prefer the more verbose traditional syntax which makes code more readable and easier to follow.
 
 ## Coding Standards
 
-MailtoUI coding standards are defined in [eslint.config.js](https://github.com/mariordev/mailtoui/blob/master/eslint.config.js) and [.prettierrc.json](https://github.com/mariordev/mailtoui/blob/master/.prettierrc.json).
+mailtoUI coding standards are defined in [eslint.config.js](https://github.com/mariordev/mailtoui/blob/master/eslint.config.js) and [.prettierrc.json](https://github.com/mariordev/mailtoui/blob/master/.prettierrc.json).
 
 To check your code against these standards:
 
@@ -31,7 +31,7 @@ npm run lint -- --fix
 npm run format
 ```
 
-To work on MailtoUI in the site's Playground page, and to run the tests:
+To work on mailtoUI in the site's Playground page, and to run the tests:
 
 ```
 npm run dev

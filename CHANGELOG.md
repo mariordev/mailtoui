@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to MailtoUI are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+All notable changes to mailtoUI are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -39,7 +39,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - Outlook opens the compose page for personal accounts (Outlook.com), or for work and school accounts (Microsoft 365) with `outlookAccount: 'work'`. 1.x opened the work and school page, which opens no message for a personal account.
 - The modal grows in subtly, over 0.2s instead of 0.4s, and only fades in when reduced motion is on.
 - Copying shows a check on the copy button for a moment, and the button's word no longer changes.
-- The footer is the MailtoUI wordmark, linking to the new website, since mailtoui.com is no longer the project's.
+- The footer is the mailtoUI wordmark, linking to the new website, since mailtoui.com is no longer the project's.
 - `mailtoui:copy` fires on the copy button.
 - The build moved from gulp and browserify to Vite, with tests in Vitest.
 - Supported browsers are Chrome and Edge 123, Firefox 121, Safari 17.5, and later versions.
@@ -47,7 +47,7 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 ### Removed
 
 - The icon options (`buttonIcon1` to `buttonIcon4`, and `buttonIconCopy`).
-- Custom modal templates. MailtoUI always builds its own modal.
+- Custom modal templates. mailtoUI always builds its own modal.
 - Turning off the embedded styles with an element whose id is `mailtoui-styles`. Use `embedStyles: false`.
 - The 1.x custom properties and classes, replaced by the new modal's.
 
@@ -150,8 +150,8 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 
 ### Added
 
-- Ability to "require" the MailtoUI module to load it into your own script.
-- You can now run MailtoUI manually.
+- Ability to "require" the mailtoUI module to load it into your own script.
+- You can now run mailtoUI manually.
 - Custom events for better integration with your own code.
 - Smaller footprint, as all mailto links are handled with a single modal component
 

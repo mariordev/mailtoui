@@ -1,6 +1,6 @@
-# MailtoUI 2.x
+# mailtoUI 2.x
 
-MailtoUI enhances your mailto links with a convenient user interface. Your visitors compose a new message in Gmail, Outlook, or Yahoo Mail in the browser, or in the email app on their device, or copy the address. It has no dependencies.
+mailtoUI enhances your mailto links with a convenient user interface. Your visitors compose a new message in Gmail, Outlook, or Yahoo Mail in the browser, or in the email app on their device, or copy the address. It has no dependencies.
 
 Using 1.x? Its docs are in the [1.x docs](../v1/README.md). Versions before 1.0.4 let a crafted mailto link run script when the modal opens; 1.0.4 and 2.x fix it.
 
@@ -21,7 +21,7 @@ That's it. The script runs as soon as it loads, and works in `<head>` with `defe
 Try it: <a class="mailtoui" href="mailto:tony.stark@example.com">Contact Tony</a> or <a class="mailtoui" href="mailto:pepper.potts@example.com?subject=Hello&cc=happy.hogan@example.com">a link with a subject and cc</a>.
 
 > [!NOTE]
-> On the [MailtoUI website](https://mariordev.github.io/mailtoui/v2/), these links open the modal on phones too, because the site turns on `enableOnMobile`. By default, touch-first devices skip the modal and open the email app on the device.
+> On the [mailtoUI website](https://mariordev.github.io/mailtoui/v2/), these links open the modal on phones too, because the site turns on `enableOnMobile`. By default, touch-first devices skip the modal and open the email app on the device.
 
 ### From npm
 
@@ -75,7 +75,7 @@ It's safe to call any number of times (React StrictMode, remounts): each call ta
 
 ### With a strict Content Security Policy
 
-By default, MailtoUI embeds its styles in a `<style>` element, which a `style-src` without `'unsafe-inline'` blocks. Link the stylesheet instead, pinned to the same major version as the script, and set `embedStyles: false`:
+By default, mailtoUI embeds its styles in a `<style>` element, which a `style-src` without `'unsafe-inline'` blocks. Link the stylesheet instead, pinned to the same major version as the script, and set `embedStyles: false`:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui.css" />
@@ -122,9 +122,9 @@ or, with the script tag, as JSON in its `data-options` attribute:
 ></script>
 ```
 
-An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed. A 1.x option name throws an error that names its replacement. An option passed as `undefined` keeps its default.
+An unknown option, a value of the wrong type, or malformed JSON stops mailtoUI with an error that names the problem, so a typo never goes unnoticed. A 1.x option name throws an error that names its replacement. An option passed as `undefined` keeps its default.
 
-With `defer`, an inline script after the tag runs before MailtoUI has loaded. Put your options in `data-options` instead, or call `MailtoUI.run({...})` from a `DOMContentLoaded` listener.
+With `defer`, an inline script after the tag runs before mailtoUI has loaded. Put your options in `data-options` instead, or call `MailtoUI.run({...})` from a `DOMContentLoaded` listener.
 
 | Option           | Type    | Default           | Description                                                                                                                                                                                                                                                                    |
 | ---------------- | ------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -169,7 +169,7 @@ Texts are plain text: HTML tags and entities show as written. An unknown text or
 
 ## Events
 
-MailtoUI fires these events:
+mailtoUI fires these events:
 
 | Event              | Fired on                      | When                                                                                                                                                                          |
 | ------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -219,7 +219,7 @@ The modal follows the visitor's light or dark setting by default; the [`theme`](
 | `--mailtoui-modal-radius`                                                      | `14px`                                                  | The modal's corners.                                                  |
 | `--mailtoui-animation-speed`                                                   | `0.2s`                                                  | How long the modal takes to appear.                                   |
 
-The modal and your page keep their styles apart: your page's CSS doesn't change the modal, and the modal's CSS doesn't change your page. MailtoUI scopes its rules to the dialog's id, so to restyle a part on purpose, scope your rule the same way, as in `#mailtoui-modal .mailtoui-email-app { … }`. The styles are embedded at the top of `<head>`, so your rule wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
+The modal and your page keep their styles apart: your page's CSS doesn't change the modal, and the modal's CSS doesn't change your page. mailtoUI scopes its rules to the dialog's id, so to restyle a part on purpose, scope your rule the same way, as in `#mailtoui-modal .mailtoui-email-app { … }`. The styles are embedded at the top of `<head>`, so your rule wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to mailtoUI's unlayered styles, so write them unlayered.
 
 To link the stylesheet yourself instead of having it embedded, set `embedStyles: false` and load `dist/mailtoui.css`, which is exactly the stylesheet the script would embed:
 
@@ -234,7 +234,7 @@ With a bundler, import it as `mailtoui/mailtoui.css`.
 - **Browser support:** Chrome and Edge 123, Opera 109, Firefox 121, Safari 17.5, and later versions. The copy button needs HTTPS, because the Clipboard API does; on plain HTTP it's left out.
 - **Load the library once per page.** With Turbo, htmx boost, or Astro view transitions, which re-run `<body>` scripts on every visit, put the script tag in `<head>` with `defer`.
 - **Script loaders** that run the tag without a current script (Cloudflare Rocket Loader, WordPress delay-JS plugins) stop it with an error, and `MailtoUI` stays undefined. Exclude the tag from the loader (for example with `data-cfasync="false"`) or use the npm package.
-- **Content Security Policy:** with the default `embedStyles: true`, `style-src` must allow the embedded `<style>` element. To need only the stylesheet's origin instead, link it as [With a strict Content Security Policy](#with-a-strict-content-security-policy) shows. MailtoUI builds the modal without parsing HTML, so it works under Trusted Types enforcement.
+- **Content Security Policy:** with the default `embedStyles: true`, `style-src` must allow the embedded `<style>` element. To need only the stylesheet's origin instead, link it as [With a strict Content Security Policy](#with-a-strict-content-security-policy) shows. mailtoUI builds the modal without parsing HTML, so it works under Trusted Types enforcement.
 - **`theme: 'page'`** follows the `color-scheme` of your page. A site whose dark mode only sets a class needs a rule that sets `color-scheme` with it, such as `.dark { color-scheme: dark; }`.
 - **Outlook** opens without the link's cc and bcc, which Outlook ignores in a compose link. Personal and work accounts sign in at different sites, so set `outlookAccount` to `"work"` if your visitors mostly use Microsoft 365.
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
@@ -249,7 +249,7 @@ To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4, the last 1.
 
 ### Renamed and removed options
 
-Each 1.x option name in this table stops MailtoUI with an error that names its replacement.
+Each 1.x option name in this table stops mailtoUI with an error that names its replacement.
 
 | 1.x option                                                                       | 2.0 replacement                                                                                                                               |
 | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -284,8 +284,8 @@ For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({
 - Outlook's row says so when the link has cc or bcc, which Outlook ignores.
 - To ship your own stylesheet, set `embedStyles: false` and link `dist/mailtoui.css`. An element with the id `mailtoui-styles` no longer stops the styles from being embedded.
 - `mailtoui:copy` fires on the copy button, not on the address element.
-- The footer links to the MailtoUI website in a new tab.
-- Custom modal templates are no longer supported: MailtoUI always builds its own modal, so remove yours from the page.
+- The footer links to the mailtoUI website in a new tab.
+- Custom modal templates are no longer supported: mailtoUI always builds its own modal, so remove yours from the page.
 - `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so with `linkClass: 'contact'`, CSS written for `.contact-modal` must target `.mailtoui-modal`.
 - The email apps' ids name the app: `mailtoui-gmail`, `mailtoui-outlook`, `mailtoui-yahoo`, and `mailtoui-device-app`, instead of `mailtoui-button-1` to `mailtoui-button-4`.
 - On plain HTTP the copy button is left out; 1.x copied through the deprecated `execCommand`.
