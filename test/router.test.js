@@ -1,4 +1,4 @@
-import { beforeAll, expect, test, vi } from 'vitest';
+import { beforeAll, expect, test } from 'vitest';
 import { run } from '../src/index.js';
 import { addMailtoLink, closeOpenModal, findModal } from './dom-helpers.js';
 
@@ -11,10 +11,12 @@ beforeAll(() => {
     run();
 });
 
-test('a dialog a router removed while open is rebuilt at the next link click, with no close event', async () => {
+test('a dialog a router removed while open is rebuilt at the next link click, its close reported first', async () => {
     link.click();
-    const onClose = vi.fn();
-    document.addEventListener('mailtoui:close', onClose);
+    const events = [];
+    const recordEvent = (event) => events.push(event.type);
+    document.addEventListener('mailtoui:open', recordEvent);
+    document.addEventListener('mailtoui:close', recordEvent);
     const removedDialog = findModal();
 
     removedDialog.remove();
@@ -22,8 +24,9 @@ test('a dialog a router removed while open is rebuilt at the next link click, wi
 
     expect(findModal()).not.toBe(removedDialog);
     expect(findModal().open).toBe(true);
-    expect(onClose).not.toHaveBeenCalled();
-    document.removeEventListener('mailtoui:close', onClose);
+    expect(events).toEqual(['mailtoui:close', 'mailtoui:open']);
+    document.removeEventListener('mailtoui:open', recordEvent);
+    document.removeEventListener('mailtoui:close', recordEvent);
     await closeOpenModal();
 });
 

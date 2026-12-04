@@ -68,12 +68,11 @@ export function onModalClick(event, target) {
         return;
     }
 
-    // The dialog has no padding, so a click on the dialog itself is on its backdrop.
     if (target === dialog) {
         // Also started there, so a text selection dragged out of the copy field never closes it.
         const startedOnBackdrop = build.isPointerDownOnBackdrop;
         build.isPointerDownOnBackdrop = false;
-        if (startedOnBackdrop && !closedRecipientList) {
+        if (startedOnBackdrop && isOutsideDialogBox(event, dialog) && !closedRecipientList) {
             dialog.close();
         }
         return;
@@ -103,6 +102,30 @@ export function onModalClick(event, target) {
 }
 
 /**
+ * Close an open recipients list on Esc, rather than the whole dialog. The controller calls it
+ * from the document, since focus can sit on the body while the dialog is open (Safari
+ * doesn't focus a clicked button), where a listener on the dialog never hears the key. On
+ * keydown rather than the dialog's cancel event, which Chrome only lets a page prevent after
+ * user activation.
+ *
+ * @param {KeyboardEvent}   event   The Esc keydown.
+ */
+export function onModalEscape(event) {
+    if (closeRecipientLists(activeBuild.dialog, null)) {
+        event.preventDefault();
+    }
+}
+
+/**
+ * Check whether a pointer event is outside the dialog's box, on its backdrop. A target of
+ * the dialog alone isn't enough: its own border and scrollbar target it too.
+ */
+function isOutsideDialogBox(event, dialog) {
+    const box = dialog.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+}
+
+/**
  * Get the dialog ready for a mailto link: rebuild it when the options changed since it was
  * built, or a router removed it, then fill it with the link's data.
  *
@@ -114,9 +137,10 @@ export function prepareModalForLink(link, mailtoFields, options) {
     const buildIsCurrent = activeBuild !== null && activeBuild.options === options && activeBuild.dialog.isConnected;
 
     if (!buildIsCurrent) {
-        // A dialog closed in this same task hasn't fired its close event yet, and once it's
-        // replaced its late event must not be the only report of that close.
-        if (activeBuild !== null && !activeBuild.dialog.open) {
+        // The replaced dialog is gone for the visitor, whether it was closed in this same task
+        // (its close event still to come) or a router removed it while open (no close event
+        // ever), so its close is reported now and the events still alternate.
+        if (activeBuild !== null) {
             reportClose(activeBuild);
         }
         activeBuild = buildModal(options);
@@ -171,14 +195,7 @@ function buildModal(options) {
     const build = { options, dialog, toAddresses: [], isOpenReported: false, isPointerDownOnBackdrop: false };
 
     dialog.addEventListener('pointerdown', (event) => {
-        build.isPointerDownOnBackdrop = event.target === dialog;
-    });
-    // On keydown rather than the dialog's cancel event, which Chrome only lets a page
-    // prevent after user activation.
-    dialog.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && closeRecipientLists(dialog, null)) {
-            event.preventDefault();
-        }
+        build.isPointerDownOnBackdrop = event.target === dialog && isOutsideDialogBox(event, dialog);
     });
     // Every close path ends here, a task after the close. Bound to this build, so a late
     // event from a replaced dialog never touches the current one.
@@ -203,7 +220,9 @@ function reportClose(build) {
 
     build.isOpenReported = false;
     closeRecipientLists(build.dialog, null);
-    build.dialog.dispatchEvent(new Event('mailtoui:close', { bubbles: true }));
+    // A dialog a router removed bubbles to nothing, so its close goes to the document instead.
+    const closeEventTarget = build.dialog.isConnected ? build.dialog : document;
+    closeEventTarget.dispatchEvent(new Event('mailtoui:close', { bubbles: true }));
 }
 
 function createHead(texts) {
