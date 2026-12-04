@@ -11,7 +11,13 @@ export default [
         languageOptions: { globals: globals.browser }
     },
     {
-        files: ['*.config.js', 'scripts/**', 'test/package-import.mjs', 'docs/.vitepress/config.js'],
+        files: [
+            '*.config.js',
+            'scripts/**',
+            'test/package-import.mjs',
+            'test/script-tag-build.mjs',
+            'docs/.vitepress/config.js'
+        ],
         languageOptions: { globals: globals.node }
     }
 ];

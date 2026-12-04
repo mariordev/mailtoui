@@ -40,7 +40,7 @@
         "build": "vite build && vite build -c vite.iife.config.js",
         "test": "vitest run",
         "test:watch": "vitest",
-        "test:package": "node test/package-import.mjs",
+        "test:package": "node test/package-import.mjs && node test/script-tag-build.mjs",
         "test:size": "node scripts/check-size.mjs",
         "lint": "eslint .",
         "format": "prettier --write .",
