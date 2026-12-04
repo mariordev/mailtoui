@@ -1,5 +1,3 @@
 dist
 docs/.vitepress/cache
 package-lock.json
-# Stored minified on purpose, exactly as 1.x rendered it.
-src/modal.html

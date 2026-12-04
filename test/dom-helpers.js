@@ -12,22 +12,35 @@ export function addMailtoLink(href, linkClass = 'mailtoui') {
 }
 
 /**
- * Press a key on the focused element. Both key and keyCode are set, so the same tests
- * run against 1.x's keyCode checks and 2.0's event.key.
+ * The library's dialog, or null before the first link click.
  */
-export function pressKey(key, { shiftKey = false } = {}) {
-    const keyCodes = { Escape: 27, Tab: 9 };
-    const target = document.activeElement ?? document.body;
-    target.dispatchEvent(new KeyboardEvent('keydown', { key, keyCode: keyCodes[key], shiftKey, bubbles: true }));
+export function findModal() {
+    return document.getElementById('mailtoui-modal');
 }
 
 /**
- * Close any open modal, so no test leaks one into the next.
+ * Let the queued tasks run, such as the close event a dialog fires after close().
  */
-export function closeOpenModal() {
-    const modal = document.getElementById('mailtoui-modal');
+export function runQueuedTasks() {
+    return new Promise((resolve) => setTimeout(resolve, 0));
+}
 
-    if (modal !== null && modal.style.display === 'block') {
-        pressKey('Escape');
+/**
+ * Click the dialog's backdrop as a pointer does: pressed and released on the dialog itself.
+ */
+export function clickBackdrop(dialog) {
+    dialog.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    dialog.click();
+}
+
+/**
+ * Close any open dialog and let its close event run, so no test leaks one into the next.
+ */
+export async function closeOpenModal() {
+    const dialog = findModal();
+
+    if (dialog !== null && dialog.open) {
+        dialog.close();
     }
+    await runQueuedTasks();
 }

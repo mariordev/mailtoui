@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, expect, test } from 'vitest';
 import { run } from '../src/index.js';
-import { addMailtoLink, closeOpenModal } from './dom-helpers.js';
+import { addMailtoLink, closeOpenModal, findModal } from './dom-helpers.js';
 
 // In its own file, since a custom linkClass changes which links every later test can open.
 let contactLink;
@@ -10,11 +10,11 @@ beforeAll(() => {
     run({ linkClass: 'contact' });
 });
 
-afterEach(() => {
-    closeOpenModal();
+afterEach(async () => {
+    await closeOpenModal();
 });
 
-test('a custom linkClass marks the links that open the modal', () => {
+test('a custom linkClass marks the links that open the dialog', () => {
     const defaultClassLink = addMailtoLink('mailto:b@example.com');
 
     defaultClassLink.click();
@@ -22,32 +22,33 @@ test('a custom linkClass marks the links that open the modal', () => {
 
     contactLink.click();
     expect(globalThis.lastClickDefaultPrevented).toBe(true);
-    expect(document.getElementById('mailtoui-modal').style.display).toBe('block');
+    expect(findModal().open).toBe(true);
 });
 
-test('the modal keeps its mailtoui names whatever linkClass is', () => {
-    contactLink.click();
-    const modal = document.getElementById('mailtoui-modal');
-    const names = [...modal.querySelectorAll('[id], [class]')].flatMap((element) => [element.id, ...element.classList]);
+test('the dialog keeps its mailtoui names whatever linkClass is', () => {
+    addMailtoLink('mailto:a@example.com,b@example.com', 'contact').click();
+    const dialog = findModal();
+    const names = [...dialog.querySelectorAll('[id], [class]')]
+        .filter((element) => !(element instanceof SVGElement))
+        .flatMap((element) => [element.id, ...element.classList]);
 
-    expect(modal.classList.contains('mailtoui-modal')).toBe(true);
+    expect(dialog.classList.contains('mailtoui-modal')).toBe(true);
     expect(names.filter((name) => name !== '' && !name.startsWith('mailtoui-'))).toEqual([]);
-    expect(document.body.classList.contains('mailtoui-no-scroll')).toBe(true);
 });
 
-test('a run() with another linkClass while the modal is open leaves it open and styled', () => {
+test('a run() with another linkClass while the dialog is open leaves it open and styled', () => {
     contactLink.click();
 
     run({ linkClass: 'second' });
 
-    expect(document.getElementById('mailtoui-modal').style.display).toBe('block');
+    expect(findModal().open).toBe(true);
     expect(document.getElementById('mailtoui-styles')).not.toBeNull();
 });
 
-test('a later run() with another linkClass opens the modal for its links', () => {
+test('a later run() with another linkClass opens the dialog for its links', () => {
     run({ linkClass: 'second' });
 
     addMailtoLink('mailto:c@example.com', 'second').click();
 
-    expect(document.getElementById('mailtoui-email-address').textContent).toBe('c@example.com');
+    expect(findModal().querySelector('.mailtoui-recipient-first').textContent).toBe('c@example.com');
 });

@@ -1,49 +1,37 @@
-// Listens on the document for mailto link clicks and the modal's keys, and routes each one.
+// Listens on the document for clicks, and routes each one to the dialog or to a mailto link.
 import { parseMailtoLink } from './mailto-link.js';
-import {
-    closeModal,
-    embedStyleTag,
-    isInsideModal,
-    isModalOpen,
-    onModalClick,
-    openModal,
-    prepareModalForLink,
-    removeRouterLeftovers,
-    trapTabWithinModal
-} from './modal.js';
+import { isInsideModal, isModalOpen, onModalClick, openModal, prepareModalForLink, removeStaleModals } from './modal.js';
+import { syncStyleTag } from './styles.js';
 
 /** The options the latest run() resolved. */
 let currentOptions = null;
 
-let documentListenersAttached = false;
+let documentListenerAttached = false;
 
 /**
- * Apply a run()'s resolved options: store them, embed the styles, and attach the document
- * listeners once.
+ * Apply a run()'s resolved options: store them, embed or remove the styles, and attach
+ * the document listener once.
  *
  * @param {Object}  resolvedOptions     The options resolveOptions() returned.
  */
 export function applyRunOptions(resolvedOptions) {
     currentOptions = resolvedOptions;
-    embedStyleTag();
+    syncStyleTag(currentOptions.embedStyles, isModalOpen());
 
-    if (!documentListenersAttached) {
+    if (!documentListenerAttached) {
         // Capture phase, so a router's or site's handler that stops propagation can't
-        // swallow a mailto click or Esc.
+        // swallow a mailto click.
         document.addEventListener('click', onDocumentClick, true);
-        document.addEventListener('keydown', onDocumentKeydown, true);
-        documentListenersAttached = true;
+        documentListenerAttached = true;
     }
 }
 
 /**
- * The one click listener: the modal's own controls first, then mailto links.
+ * The one click listener: the dialog's own controls while it's open, then mailto links.
  *
  * @param {MouseEvent}  event   The click.
  */
 function onDocumentClick(event) {
-    removeRouterLeftovers();
-
     // A click dispatched on the document itself has no closest().
     if (!(event.target instanceof Element)) {
         return;
@@ -51,10 +39,13 @@ function onDocumentClick(event) {
 
     const target = event.target;
 
-    if (isInsideModal(target)) {
-        onModalClick(event, target);
-        // Nothing inside the modal is a mailto link to open, even when linkClass sits on
-        // an element around it.
+    if (isModalOpen()) {
+        cleanUpAfterRouter();
+        if (isInsideModal(target)) {
+            onModalClick(event, target);
+        }
+        // The page behind the dialog is inert, so a click outside it is a script's
+        // link.click(), which must not replace what the visitor is looking at.
         return;
     }
 
@@ -69,11 +60,22 @@ function onDocumentClick(event) {
         return;
     }
 
+    cleanUpAfterRouter();
     onMailtoLinkClick(event, link);
 }
 
 /**
- * Open the modal for a mailto link. Everything that can throw (parsing) runs before
+ * Clean up after a router that swapped or restored the page (Turbo, Astro view
+ * transitions, htmx boost) without the library knowing. Runs only on mailto clicks and
+ * while the dialog is open, the only times the leftovers matter.
+ */
+function cleanUpAfterRouter() {
+    removeStaleModals();
+    syncStyleTag(currentOptions.embedStyles, isModalOpen());
+}
+
+/**
+ * Open the dialog for a mailto link. Everything that can throw (parsing) runs before
  * preventDefault, so an error is loud and the native mailto still runs.
  */
 function onMailtoLinkClick(event, link) {
@@ -85,28 +87,5 @@ function onMailtoLinkClick(event, link) {
     const mailtoFields = parseMailtoLink(link.href);
     prepareModalForLink(link, mailtoFields, currentOptions);
     event.preventDefault();
-
-    if (!isModalOpen()) {
-        openModal();
-    }
-}
-
-/**
- * Esc closes the modal and Tab stays inside it, only while it's open.
- *
- * @param {KeyboardEvent}   event   The key press.
- */
-function onDocumentKeydown(event) {
-    removeRouterLeftovers();
-
-    if (!isModalOpen()) {
-        return;
-    }
-
-    if (event.key === 'Escape') {
-        event.preventDefault();
-        closeModal();
-    } else if (event.key === 'Tab') {
-        trapTabWithinModal(event);
-    }
+    openModal();
 }

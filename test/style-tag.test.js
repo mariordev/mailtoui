@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { run } from '../src/index.js';
+import { addMailtoLink, closeOpenModal, findModal } from './dom-helpers.js';
 
 const libraryStyleTags = () => document.querySelectorAll('[data-mailtoui-built="styles"]');
 
@@ -33,16 +34,38 @@ test('two runs keep the same node', () => {
     expect(document.head.firstElementChild).not.toBe(styleTag);
 });
 
-test('a site that ships its own stylesheet with the id mailtoui-styles gets none embedded', () => {
-    libraryStyleTags()[0].remove();
-    const siteStyles = document.createElement('style');
-    siteStyles.id = 'mailtoui-styles';
-    document.head.appendChild(siteStyles);
-
+test('with embedStyles off and no dialog open, the styles go at once', () => {
     run();
 
+    run({ embedStyles: false });
+
     expect(libraryStyleTags()).toHaveLength(0);
-    expect(document.getElementById('mailtoui-styles')).toBe(siteStyles);
+});
+
+test('with embedStyles off from the start, no styles are embedded, even at a link click', async () => {
+    run({ embedStyles: false });
+
+    addMailtoLink('mailto:a@example.com').click();
+
+    expect(findModal().open).toBe(true);
+    expect(libraryStyleTags()).toHaveLength(0);
+    await closeOpenModal();
+});
+
+test('embedStyles off while the dialog is open keeps the styles until a link click after it closed', async () => {
+    run();
+    const link = addMailtoLink('mailto:b@example.com');
+    link.click();
+
+    run({ embedStyles: false });
+    expect(libraryStyleTags()).toHaveLength(1);
+
+    await closeOpenModal();
+    expect(libraryStyleTags()).toHaveLength(1);
+
+    link.click();
+    expect(libraryStyleTags()).toHaveLength(0);
+    await closeOpenModal();
 });
 
 test("run() throws on an argument that isn't an options object", () => {

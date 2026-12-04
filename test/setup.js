@@ -16,8 +16,35 @@ if (typeof window !== 'undefined') {
     });
     Object.defineProperty(window, 'isSecureContext', { configurable: true, writable: true, value: true });
 
-    // jsdom's own scrollTo logs "not implemented".
-    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    /*
+     * jsdom has no showModal() or close(). These do what the library relies on: set open,
+     * and fire close in a later task, as browsers do. Focus, the focus trap, Esc, the inert
+     * page, and focus return are the browser's, checked by hand.
+     */
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+        configurable: true,
+        writable: true,
+        value: vi.fn(function showModal() {
+            if (!this.isConnected) {
+                throw new DOMException('The dialog is not connected.', 'InvalidStateError');
+            }
+            if (this.open) {
+                throw new DOMException('The dialog is already open.', 'InvalidStateError');
+            }
+            this.open = true;
+        })
+    });
+    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+        configurable: true,
+        writable: true,
+        value: vi.fn(function close() {
+            if (!this.open) {
+                return;
+            }
+            this.open = false;
+            setTimeout(() => this.dispatchEvent(new Event('close')), 0);
+        })
+    });
 
     // Records whether the library prevented a click's default, then prevents it, so no
     // test triggers jsdom's "navigation not implemented" log.

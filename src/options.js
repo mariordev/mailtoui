@@ -18,6 +18,8 @@ const defaultTexts = Object.freeze({
     close: 'Close',
     /** The recipients chip's accessible name; {count} is the number of addresses it hides. */
     moreRecipients: 'More recipients: {count}',
+    /** The line under a recipients list too long to show whole; {count} is every address in it. */
+    recipientCount: '{count} recipients, scroll for more',
     ccNotSupported: 'Cc not supported',
     bccNotSupported: 'Bcc not supported',
     ccAndBccNotSupported: 'Cc and bcc not supported'

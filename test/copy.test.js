@@ -1,70 +1,113 @@
 import { afterEach, beforeAll, expect, onTestFinished, test, vi } from 'vitest';
 import { run } from '../src/index.js';
-import { copyEmailAddress } from '../src/modal.js';
-import { addMailtoLink, closeOpenModal } from './dom-helpers.js';
+import { copyAddresses } from '../src/copy.js';
+import { addMailtoLink, closeOpenModal, findModal } from './dom-helpers.js';
 
 let link;
-const byId = (id) => document.getElementById(id);
+const inModal = (selector) => findModal().querySelector(selector);
+const copyButton = () => inModal('.mailtoui-copy-button');
+const copyIconPaths = () =>
+    [...copyButton().querySelectorAll('.mailtoui-copy-icon path')].map((path) => path.getAttribute('d'));
 
 beforeAll(() => {
     link = addMailtoLink('mailto:a@example.com');
-    run({ texts: { copied: 'Copiado!' } });
+    run({ texts: { copied: 'Copiado' } });
 });
 
-afterEach(() => {
-    closeOpenModal();
+afterEach(async () => {
     vi.useRealTimers();
+    await closeOpenModal();
 });
 
 // Issue #20: the copy button threw a ReferenceError on undeclared variables.
-test('a copy writes the address, shows the copied state, and then restores the button', async () => {
+test('a copy writes the address, shows a check for 600 ms, and keeps the word', async () => {
     vi.useFakeTimers();
     link.click();
     const onCopy = vi.fn();
     document.addEventListener('mailtoui:copy', onCopy);
     onTestFinished(() => document.removeEventListener('mailtoui:copy', onCopy));
-    const iconSpan = byId('mailtoui-button-icon-copy');
-    const iconSpanBefore = iconSpan.outerHTML;
+    const copyIcon = copyIconPaths();
 
-    byId('mailtoui-button-copy').click();
-    await vi.waitFor(() => expect(byId('mailtoui-button-text-copy').textContent).toBe('Copiado!'));
+    copyButton().click();
+    await vi.waitFor(() => expect(copyButton().classList.contains('mailtoui-copy-button-copied')).toBe(true));
 
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('a@example.com');
     expect(globalThis.lastClickDefaultPrevented).toBe(true);
     expect(onCopy).toHaveBeenCalledTimes(1);
-    expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(true);
-    expect(byId('mailtoui-copy-status').getAttribute('role')).toBe('status');
-    expect(byId('mailtoui-copy-status').textContent).toBe('Copiado!');
+    expect(copyIconPaths()).not.toEqual(copyIcon);
+    expect(inModal('.mailtoui-copy-label').textContent).toBe('Copy');
+    expect(inModal('.mailtoui-copy-status').getAttribute('role')).toBe('status');
+    expect(inModal('.mailtoui-copy-status').textContent).toBe('Copiado');
 
     vi.advanceTimersByTime(600);
 
-    expect(byId('mailtoui-copy-status').textContent).toBe('');
+    expect(copyButton().classList.contains('mailtoui-copy-button-copied')).toBe(false);
+    expect(copyIconPaths()).toEqual(copyIcon);
+    expect(inModal('.mailtoui-copy-label').textContent).toBe('Copy');
+    expect(inModal('.mailtoui-copy-status').textContent).toBe('');
+});
 
-    expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
-    expect(byId('mailtoui-button-copy').classList.contains('mailtoui-button-copy-clicked')).toBe(false);
-    expect(iconSpan.outerHTML).toBe(iconSpanBefore);
+test('the copy button is named by copyLabel', () => {
+    link.click();
+
+    expect(copyButton().getAttribute('aria-label')).toBe('Copy address');
+});
+
+test('"Copy all" copies every to address, joined with commas and no spaces', async () => {
+    addMailtoLink('mailto:a@example.com, b@example.com?to=c@example.com').click();
+
+    expect(inModal('.mailtoui-copy-label').textContent).toBe('Copy all');
+    expect(copyButton().getAttribute('aria-label')).toBe('Copy all addresses');
+
+    copyButton().click();
+
+    await vi.waitFor(() =>
+        expect(navigator.clipboard.writeText).toHaveBeenCalledWith('a@example.com,b@example.com,c@example.com')
+    );
+});
+
+test('an empty copy text leaves an icon-only button that keeps its name', () => {
+    run({ texts: { copy: '' } });
+    onTestFinished(() => run({ texts: { copied: 'Copiado' } }));
+
+    link.click();
+
+    expect(inModal('.mailtoui-copy-label')).toBeNull();
+    expect(copyButton().classList.contains('mailtoui-copy-button-icon-only')).toBe(true);
+    expect(copyButton().querySelector('svg')).not.toBeNull();
+    expect(copyButton().getAttribute('aria-label')).toBe('Copy address');
 });
 
 test('a refused copy selects the address, so it can be copied by hand', async () => {
     link.click();
     navigator.clipboard.writeText.mockRejectedValueOnce(new DOMException('Denied', 'NotAllowedError'));
 
-    byId('mailtoui-button-copy').click();
+    copyButton().click();
 
     await vi.waitFor(() => expect(window.getSelection().toString()).toBe('a@example.com'));
 });
 
-test('a refused copy shows no copied state and fires no event', async () => {
+test('a refused "Copy all" opens the list and selects every address', async () => {
+    addMailtoLink('mailto:a@example.com,b@example.com').click();
+    navigator.clipboard.writeText.mockRejectedValueOnce(new DOMException('Denied', 'NotAllowedError'));
+
+    copyButton().click();
+
+    await vi.waitFor(() => expect(window.getSelection().toString()).toContain('b@example.com'));
+    expect(inModal('.mailtoui-copy-field .mailtoui-recipient-list').hidden).toBe(false);
+});
+
+test('a refused copy shows no check and fires no event', async () => {
     link.click();
     navigator.clipboard.writeText.mockRejectedValueOnce(new DOMException('Denied', 'NotAllowedError'));
     const onCopy = vi.fn();
     document.addEventListener('mailtoui:copy', onCopy);
     onTestFinished(() => document.removeEventListener('mailtoui:copy', onCopy));
 
-    await copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'));
+    await copyAddresses(inModal('.mailtoui-copy-field'), ['a@example.com'], 'Copiado');
 
-    expect(byId('mailtoui-button-text-copy').textContent).toBe('Copy');
-    expect(byId('mailtoui-copy-status').textContent).toBe('');
+    expect(copyButton().classList.contains('mailtoui-copy-button-copied')).toBe(false);
+    expect(inModal('.mailtoui-copy-status').textContent).toBe('');
     expect(onCopy).not.toHaveBeenCalled();
 });
 
@@ -72,23 +115,17 @@ test('a copy that fails for another reason still rejects', async () => {
     link.click();
     navigator.clipboard.writeText.mockRejectedValueOnce(new Error('Broken'));
 
-    await expect(
-        copyEmailAddress(byId('mailtoui-button-copy'), byId('mailtoui-button-text-copy'), byId('mailtoui-email-address'))
-    ).rejects.toThrow('Broken');
+    await expect(copyAddresses(inModal('.mailtoui-copy-field'), ['a@example.com'], 'Copiado')).rejects.toThrow('Broken');
 });
 
-test('a refusal after the modal closed selects nothing', async () => {
+test('a refusal after the dialog closed selects nothing', async () => {
     link.click();
     let refuse;
     navigator.clipboard.writeText.mockReturnValueOnce(new Promise((resolve, reject) => (refuse = reject)));
     window.getSelection().removeAllRanges();
-    const copying = copyEmailAddress(
-        byId('mailtoui-button-copy'),
-        byId('mailtoui-button-text-copy'),
-        byId('mailtoui-email-address')
-    );
+    const copying = copyAddresses(inModal('.mailtoui-copy-field'), ['a@example.com'], 'Copiado');
 
-    closeOpenModal();
+    findModal().close();
     refuse(new DOMException('Denied', 'NotAllowedError'));
     await copying;
 

@@ -18,12 +18,17 @@ export const outlookAccounts = Object.freeze(Object.keys(outlookComposeUrls));
  * The email apps, in the order the modal shows them. A web email app (kind 'web') opens
  * the URL its buildComposeUrl returns in a new tab; the device's own email app (kind
  * 'device') opens the clicked link itself, so it gets every field the link carried.
- * textKey names the app's entry in the texts option.
+ * textKey names the app's entry in the texts option, and elementName names its element ids
+ * and classes, which are kebab-case like every other id and class the modal uses.
+ * supportsCcAndBcc is false for an app whose compose URL drops the link's cc and bcc, so
+ * the modal can say so on its row.
  */
 export const emailApps = Object.freeze([
     Object.freeze({
         id: 'gmail',
         textKey: 'gmail',
+        elementName: 'gmail',
+        supportsCcAndBcc: true,
         kind: 'web',
         letter: 'G',
         color: '#d93025',
@@ -41,6 +46,8 @@ export const emailApps = Object.freeze([
     Object.freeze({
         id: 'outlook',
         textKey: 'outlook',
+        elementName: 'outlook',
+        supportsCcAndBcc: false,
         kind: 'web',
         letter: 'O',
         color: '#0078d4',
@@ -55,6 +62,8 @@ export const emailApps = Object.freeze([
     Object.freeze({
         id: 'yahoo',
         textKey: 'yahoo',
+        elementName: 'yahoo',
+        supportsCcAndBcc: true,
         kind: 'web',
         letter: 'Y',
         color: '#6001d2',
@@ -71,6 +80,8 @@ export const emailApps = Object.freeze([
     Object.freeze({
         id: 'deviceApp',
         textKey: 'deviceApp',
+        elementName: 'device-app',
+        supportsCcAndBcc: true,
         kind: 'device',
         letter: null,
         color: null,

@@ -1,6 +1,6 @@
 import { beforeAll, expect, test, vi } from 'vitest';
 import { run } from '../src/index.js';
-import { addMailtoLink, closeOpenModal } from './dom-helpers.js';
+import { addMailtoLink, closeOpenModal, findModal } from './dom-helpers.js';
 
 // In its own file, so the touch-first stub doesn't make every later test mobile.
 beforeAll(() => {
@@ -11,21 +11,21 @@ beforeAll(() => {
     });
 });
 
-test("on a touch-first device a link click opens the device's email app, not the modal", () => {
+test("on a touch-first device a link click opens the device's email app, not the dialog", () => {
     run();
 
     addMailtoLink('mailto:a@example.com').click();
 
     expect(globalThis.lastClickDefaultPrevented).toBe(false);
-    expect(document.getElementById('mailtoui-modal')).toBeNull();
+    expect(findModal()).toBeNull();
 });
 
-test('on a touch-first device with enableOnMobile a link click opens the modal', () => {
+test('on a touch-first device with enableOnMobile a link click opens the dialog', async () => {
     run({ enableOnMobile: true });
 
     addMailtoLink('mailto:b@example.com').click();
 
     expect(globalThis.lastClickDefaultPrevented).toBe(true);
-    expect(document.getElementById('mailtoui-modal').style.display).toBe('block');
-    closeOpenModal();
+    expect(findModal().open).toBe(true);
+    await closeOpenModal();
 });

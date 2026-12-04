@@ -1,26 +1,18 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { run } from '../src/index.js';
-import { addMailtoLink, pressKey } from './dom-helpers.js';
+import { addMailtoLink, findModal } from './dom-helpers.js';
 
 // In its own file, so no earlier run() or open exists.
 
-test('run() embeds the styles but builds no modal until the first link click', () => {
+test('run() embeds the styles but builds no dialog until the first link click', () => {
     run();
 
     expect(document.getElementById('mailtoui-styles')).not.toBeNull();
-    expect(document.getElementById('mailtoui-modal')).toBeNull();
+    expect(findModal()).toBeNull();
 });
 
-test('Esc before any open does nothing', () => {
-    const onClose = vi.fn();
-    document.addEventListener('mailtoui:close', onClose);
-
-    expect(() => pressKey('Escape')).not.toThrow();
-    expect(onClose).not.toHaveBeenCalled();
-});
-
-test('the first link click builds the modal', () => {
+test('the first link click builds the dialog and opens it', () => {
     addMailtoLink('mailto:a@example.com').click();
 
-    expect(document.getElementById('mailtoui-modal').style.display).toBe('block');
+    expect(findModal().open).toBe(true);
 });
