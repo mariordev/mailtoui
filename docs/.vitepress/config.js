@@ -165,7 +165,7 @@ export default defineConfig({
         footer: {
             message: 'Released under the MIT License.',
             // The theme renders the footer as HTML.
-            copyright: `Built by <a href="${authorProfileUrl}">mariordev</a>`
+            copyright: `A project by <a href="${authorProfileUrl}">mariordev</a>`
         }
     }
 });
