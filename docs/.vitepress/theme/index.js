@@ -20,7 +20,7 @@ export default {
         }
 
         // The demos are the point of the site, so phones get the modal too.
-        run({ disableOnMobile: false });
+        run({ enableOnMobile: true });
 
         // The modal lives outside the app, so a new page would open under it. Escape closes
         // it through the library's own handler. onBeforePageLoad, not onBeforeRouteChange,

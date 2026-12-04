@@ -10,12 +10,12 @@
     <a href="https://github.com/mariordev/mailtoui/blob/master/LICENSE"><img src="https://img.shields.io/github/license/mariordev/mailtoui.svg" alt="License"></a>
 </p>
 
-MailtoUI turns your mailto links into a small menu: your visitors compose a new message in Gmail, Outlook, or Yahoo in the browser, open their default email app, or copy the address. It's ideal for static sites or any site where you'd rather not build a contact form, and it has no dependencies.
+MailtoUI turns your mailto links into a small menu: your visitors compose a new message in Gmail, Outlook, or Yahoo Mail in the browser, open the email app on their device, or copy the address. It's ideal for static sites or any site where you'd rather not build a contact form, and it has no dependencies.
 
 <p align="center">
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/public/screenshot-dark.png">
-        <img src="docs/public/screenshot-light.png" width="390" alt="The MailtoUI modal, with buttons for Gmail, Outlook, and Yahoo in the browser, the default email app, and a copy button next to the address">
+        <img src="docs/public/screenshot-light.png" width="390" alt="The MailtoUI modal, listing Gmail, Outlook, Yahoo Mail, and the email app on this device, with a copy button next to the address">
     </picture>
 </p>
 

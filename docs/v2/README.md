@@ -1,6 +1,6 @@
 # MailtoUI 2.x
 
-MailtoUI enhances your mailto links with a convenient user interface. Your visitors compose a new message in a browser-based email client (Gmail, Outlook, or Yahoo) or their default email app, or copy the address. It has no dependencies.
+MailtoUI enhances your mailto links with a convenient user interface. Your visitors compose a new message in Gmail, Outlook, or Yahoo Mail in the browser, or in the email app on their device, or copy the address. It has no dependencies.
 
 Using 1.x? Its docs are in the [1.x docs](../v1/README.md). Versions before 1.0.4 let a crafted mailto link run script when the modal opens; 1.0.4 and 2.x fix it.
 
@@ -21,7 +21,7 @@ That's it. The script runs as soon as it loads, and works in `<head>` with `defe
 Try it: <a class="mailtoui" href="mailto:tony.stark@example.com">Contact Tony</a> or <a class="mailtoui" href="mailto:pepper.potts@example.com?subject=Hello&cc=happy.hogan@example.com">a link with a subject and cc</a>.
 
 > [!NOTE]
-> On the [MailtoUI website](https://mariordev.github.io/mailtoui/v2/), these links open the modal on phones too, because the site turns off `disableOnMobile`. By default, touch-first devices skip the modal and open the default email app.
+> On the [MailtoUI website](https://mariordev.github.io/mailtoui/v2/), these links open the modal on phones too, because the site turns on `enableOnMobile`. By default, touch-first devices skip the modal and open the email app on the device.
 
 ### From npm
 
@@ -45,53 +45,57 @@ Pass options to `run()`, or, with the script tag, as JSON in its `data-options` 
 <script
     defer
     src="https://cdn.jsdelivr.net/npm/mailtoui@2/dist/mailtoui-min.js"
-    data-options='{ "autoClose": false, "buttonTextCopy": "Copy address" }'
+    data-options='{ "closeOnSelect": false, "texts": { "copy": "Copy address" } }'
 ></script>
 ```
 
 ```js
-run({ autoClose: false, buttonTextCopy: 'Copy address' });
+run({ closeOnSelect: false, texts: { copy: 'Copy address' } });
 ```
 
-An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed. An option passed as `undefined` keeps its default.
+An unknown option, a value of the wrong type, or malformed JSON stops MailtoUI with an error that names the problem, so a typo never goes unnoticed. A 1.x option name throws an error that names its replacement. An option passed as `undefined` keeps its default.
 
 With `defer`, an inline script after the tag runs before MailtoUI has loaded. Put your options in `data-options` instead, or call `MailtoUI.run({...})` from a `DOMContentLoaded` listener.
 
-| Option                 | Type    | Default                    | Description                                                                                                                                                 |
-| ---------------------- | ------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `linkClass`            | string  | `"mailtoui"`               | The class that marks your mailto links. It also prefixes every id and class of the modal, so `contact` gives `.contact-modal`.                              |
-| `autoClose`            | boolean | `true`                     | Close the modal when an email client is selected.                                                                                                           |
-| `disableOnMobile`      | boolean | `true`                     | On touch-first devices (phones, and tablets without a trackpad), skip the modal and open the default email app.                                             |
-| `outlookAccount`       | string  | `"personal"`               | Which Outlook the Outlook button opens: `"personal"` for Outlook.com, Hotmail, and Live accounts, or `"work"` for work and school (Microsoft 365) accounts. |
-| `title`                | string  | `"Compose new email with"` | The modal title.                                                                                                                                            |
-| `buttonText1`          | string  | `"Gmail in browser"`       | The Gmail button's text.                                                                                                                                    |
-| `buttonText2`          | string  | `"Outlook in browser"`     | The Outlook button's text.                                                                                                                                  |
-| `buttonText3`          | string  | `"Yahoo in browser"`       | The Yahoo button's text.                                                                                                                                    |
-| `buttonText4`          | string  | `"Default email app"`      | The default email app button's text.                                                                                                                        |
-| `buttonTextCopy`       | string  | `"Copy"`                   | The copy button's text.                                                                                                                                     |
-| `buttonTextCopyAction` | string  | `"Copied!"`                | The copy button's text once the address is copied.                                                                                                          |
-| `buttonIcon1`          | string  | A globe icon               | The Gmail button's icon URL.                                                                                                                                |
-| `buttonIcon2`          | string  | A globe icon               | The Outlook button's icon URL.                                                                                                                              |
-| `buttonIcon3`          | string  | A globe icon               | The Yahoo button's icon URL.                                                                                                                                |
-| `buttonIcon4`          | string  | A window icon              | The default email app button's icon URL.                                                                                                                    |
-| `buttonIconCopy`       | string  | A clipboard icon           | The copy button's icon URL.                                                                                                                                 |
+| Option           | Type    | Default           | Description                                                                                                                                                    |
+| ---------------- | ------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `linkClass`      | string  | `"mailtoui"`      | The class that marks your mailto links.                                                                                                                        |
+| `closeOnSelect`  | boolean | `true`            | Close the modal when an email app is selected.                                                                                                                 |
+| `enableOnMobile` | boolean | `false`           | Show the modal on touch-first devices (phones, and tablets without a trackpad) too. When it's off, they skip the modal and open the email app on the device.   |
+| `outlookAccount` | string  | `"personal"`      | Which Outlook the Outlook email app opens: `"personal"` for Outlook.com, Hotmail, and Live accounts, or `"work"` for work and school (Microsoft 365) accounts. |
+| `texts`          | object  | The English texts | The modal's texts, listed in [Texts](#texts). Any text you leave out keeps its default.                                                                        |
 
-Texts are plain text: HTML tags and entities show as written.
+### Texts
 
-### Icons
+Set only the texts you want to change, for example to translate the modal:
 
-Icons are image URLs (`https:`, `http:`, or `data:`), relative to the page or absolute, rendered as single-color masks in the button's text color. An SVG icon must have `xmlns="http://www.w3.org/2000/svg"` and be served as `image/svg+xml`, or it renders nothing. In a `data:` URL, write `#` as `%23`. Icons from another origin need CORS headers, because masks are fetched in CORS mode.
+```js
+run({ texts: { title: 'Escribir un correo', copy: 'Copiar', copied: 'Copiado' } });
+```
+
+| Text        | Default                      | Where it shows                                                                |
+| ----------- | ---------------------------- | ----------------------------------------------------------------------------- |
+| `title`     | `"Send an email"`            | The modal title.                                                              |
+| `gmail`     | `"Gmail"`                    | The Gmail email app.                                                          |
+| `outlook`   | `"Outlook"`                  | The Outlook email app.                                                        |
+| `yahoo`     | `"Yahoo Mail"`               | The Yahoo Mail email app.                                                     |
+| `deviceApp` | `"Email app on this device"` | The email app on the visitor's device.                                        |
+| `copy`      | `"Copy"`                     | The copy button.                                                              |
+| `copied`    | `"Copied"`                   | The copy button once the address is copied, and what screen readers announce. |
+| `close`     | `"Close"`                    | The close button's accessible name, which screen readers announce.            |
+
+Texts are plain text: HTML tags and entities show as written. An unknown text or one that isn't a string throws.
 
 ## Events
 
 MailtoUI fires these events, which bubble, so listen for them on `document`:
 
-| Event              | Fired on                 | When                                    |
-| ------------------ | ------------------------ | --------------------------------------- |
-| `mailtoui:open`    | The modal                | The modal opens.                        |
-| `mailtoui:close`   | The modal                | The modal closes.                       |
-| `mailtoui:compose` | The selected client link | An email client is selected.            |
-| `mailtoui:copy`    | The address element      | The address is copied to the clipboard. |
+| Event              | Fired on                      | When                                    |
+| ------------------ | ----------------------------- | --------------------------------------- |
+| `mailtoui:open`    | The modal                     | The modal opens.                        |
+| `mailtoui:close`   | The modal                     | The modal closes.                       |
+| `mailtoui:compose` | The selected email app's link | An email app is selected.               |
+| `mailtoui:copy`    | The address element           | The address is copied to the clipboard. |
 
 ```js
 document.addEventListener('mailtoui:compose', (event) => {
@@ -103,7 +107,7 @@ The modal is created at the first mailto link click, not when the script runs, a
 
 ## Theming
 
-Override these custom properties on `.mailtoui-modal` (`.<linkClass>-modal` with a custom `linkClass`), not on `:root`. Their names stay `--mailtoui-*` whatever `linkClass` is.
+Override these custom properties on `.mailtoui-modal`, not on `:root`. The modal's classes and custom properties are always named `mailtoui-*`, whatever your `linkClass` is.
 
 ```css
 .mailtoui-modal {
@@ -142,18 +146,7 @@ Override these custom properties on `.mailtoui-modal` (`.<linkClass>-modal` with
 
 You can also override the `.mailtoui-*` classes directly. The styles are embedded at the top of `<head>`, so your own CSS at the same specificity wins. Overrides inside a CSS `@layer` (Tailwind v4, for example) lose to MailtoUI's unlayered styles, so write them unlayered.
 
-To ship your own stylesheet instead, give it the id `mailtoui-styles` (`<linkClass>-styles`) and MailtoUI embeds none. It must include the rules for the icon masks (`.mailtoui-button-icon-mask`), the address without a copy button (`.mailtoui-email-address-no-copy`), and the close button reset (`.mailtoui-modal-close`); start from the library's own [`src/styles.css`](../../src/styles.css).
-
-## Custom modal template
-
-To use your own markup, put it in the page with the id and class `mailtoui-modal` (`<linkClass>-modal`). The class is what lets the embedded styles hide it until the first click. It must contain elements with these ids (prefixed with your `linkClass`):
-
-- `mailtoui-button-1` to `mailtoui-button-4`: `<a>` elements for Gmail, Outlook, Yahoo, and the default email app.
-- `mailtoui-email-address`, which shows the address, inside `mailtoui-copy`, the copy area.
-- `mailtoui-button-copy`, a `<button>`, with the text element `mailtoui-button-text-copy` inside it.
-- `mailtoui-modal-close`, the close control.
-
-Use the classes the stylesheet styles, and give the dialog element `role="dialog"`, `aria-modal="true"`, and `aria-labelledby`, which MailtoUI doesn't add to your markup. Your template's own icons and texts show, so icon and text options don't apply to it and throw if set, except `buttonTextCopyAction`.
+To ship your own stylesheet instead, give it the id `mailtoui-styles` and MailtoUI embeds none. It must include the rules for the icon masks (`.mailtoui-button-icon-mask`), the address without a copy button (`.mailtoui-email-address-no-copy`), and the close button reset (`.mailtoui-modal-close`); start from the library's own [`src/styles.css`](../../src/styles.css).
 
 ## Good to know
 
@@ -165,11 +158,33 @@ Use the classes the stylesheet styles, and give the dialog element `role="dialog
 - **Mailto links** follow RFC 6068: write `%` as `%25` and `&` inside a value as `%26`. A link with parameters but no `?`, a second `subject` or `body`, or a parameter without `=` throws instead of being guessed at. An unencoded `&` followed by text containing `=` (`a & b=c`) reads as another field, and the rest is dropped.
 - **Routers:** navigating away while the modal is open (browser back or forward) leaves the next page unscrollable until the first click or key press. A router that swaps `<head>` removes the embedded styles until the next click or key press.
 - **TypeScript:** no type declarations ship, so add `declare module 'mailtoui'`.
-- The close button's accessible label is "Close", in English, whatever language your option texts use.
 
 ## Upgrading from 1.x
 
+2.0 is a major release with breaking changes, so upgrading takes more than a new version number. Check your options against [Renamed and removed options](#renamed-and-removed-options), then the [other changes](#other-changes) that may affect your page.
+
 To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4 or later. Versions before 1.0.4 insert the link's address as HTML, so a crafted mailto link can run script when the modal opens; 1.0.4 and 2.x fix it.
+
+### Renamed and removed options
+
+Each 1.x option name in this table stops MailtoUI with an error that names its replacement.
+
+| 1.x option                                                                       | 2.0 replacement                                                                                                                               |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disableOnMobile`                                                                | `enableOnMobile`, with the opposite meaning: `disableOnMobile: false` becomes `enableOnMobile: true`. Phones still skip the modal by default. |
+| `autoClose`                                                                      | `closeOnSelect`                                                                                                                               |
+| `title`                                                                          | `texts.title`                                                                                                                                 |
+| `buttonText1`                                                                    | `texts.gmail`                                                                                                                                 |
+| `buttonText2`                                                                    | `texts.outlook`                                                                                                                               |
+| `buttonText3`                                                                    | `texts.yahoo`                                                                                                                                 |
+| `buttonText4`                                                                    | `texts.deviceApp`                                                                                                                             |
+| `buttonTextCopy`                                                                 | `texts.copy`                                                                                                                                  |
+| `buttonTextCopyAction`                                                           | `texts.copied`                                                                                                                                |
+| `buttonIcon1`, `buttonIcon2`, `buttonIcon3`, `buttonIcon4`, and `buttonIconCopy` | Removed, with no replacement: the email apps show letters.                                                                                    |
+
+For example, `run({ autoClose: false, buttonTextCopy: 'Copia' })` becomes `run({ closeOnSelect: false, texts: { copy: 'Copia' } })`.
+
+### Other changes
 
 - The `mailtouiApp` global is gone. Use `MailtoUI.run()`.
 - Unknown or invalid options throw, and a typo in `data-options` stops the library with an error.
@@ -178,14 +193,17 @@ To stay on 1.x, pin `mailtoui@1` in your CDN URL, which loads 1.0.4 or later. Ve
 - jsDelivr URLs that load from GitHub (`/gh/mariordev/mailtoui@master/...`) and `npm i github:mariordev/mailtoui` no longer work, since built files aren't committed. Use `/npm/mailtoui@1` or `/npm/mailtoui@2`.
 - The modal doesn't exist until the first mailto link click, so code that looks up `#mailtoui-modal` at load gets `null`. Listen for the events on `document`.
 - Events are renamed with a `mailtoui:` prefix (`mailtoui:open`, `mailtoui:close`, `mailtoui:compose`, and `mailtoui:copy`) and now bubble.
-- Clicks on the modal's client buttons now reach your page's own click handlers (1.x stopped them).
-- Option texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
-- Icon options render as single-color masks, and must be URLs, not markup. A custom SVG icon needs `xmlns` and the `image/svg+xml` type. CSS aimed at `.mailtoui-button-icon svg` no longer applies to the default icons.
+- Clicks on the modal's email apps now reach your page's own click handlers (1.x stopped them).
+- The default texts changed: the title reads "Send an email", the email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", and the copy button reads "Copied" once the address is copied. Set [`texts`](#texts) to keep your own.
+- Texts are plain text, so HTML tags and entities show as written (1.x stripped tags).
+- CSS aimed at `.mailtoui-button-icon svg` no longer applies, since the icons are masks.
 - A Content Security Policy's `img-src` must allow `data:` for the default icons.
 - Sass variables became custom properties, listed in [Theming](#theming).
 - The close control is a `<button>`, so selectors like `a.mailtoui-modal-close` no longer match.
 - A site that ships its own `#mailtoui-styles` must add the 2.0 rules (the icon masks, the address without a copy button, and the close button reset).
-- A custom modal template combined with icon or text options (other than `buttonTextCopyAction`) throws at the first mailto link click; remove those options. A template must meet the [contract](#custom-modal-template) (the root's id and class, the required ids, and `<a>` and `<button>` elements), or the first click throws.
+- Custom modal templates are no longer supported: MailtoUI always builds its own modal, so remove yours from the page.
+- `linkClass` only marks your links. The modal's ids and classes are always `mailtoui-*`, so CSS written for `.<linkClass>-modal` must target `.mailtoui-modal`.
+- The email apps' ids name the app: `mailtoui-gmail`, `mailtoui-outlook`, `mailtoui-yahoo`, and `mailtoui-deviceApp`, instead of `mailtoui-button-1` to `mailtoui-button-4`.
 - On plain HTTP the copy button is left out; 1.x copied through the deprecated `execCommand`.
 - Touch-first devices (phones, and tablets without a trackpad) count as mobile.
 - A link with the class must be a real `mailto:` link; one with another `href` is left alone.

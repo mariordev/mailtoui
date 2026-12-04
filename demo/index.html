@@ -10,11 +10,9 @@
             import { run } from '/src/index.js';
 
             run({
-                buttonTextCopy: 'Copia',
-                buttonIconCopy: '/demo/bear.svg',
-                buttonTextCopyAction: 'Copiado!',
-                autoClose: false,
-                disableOnMobile: true
+                texts: { copy: 'Copia', copied: 'Copiado!' },
+                closeOnSelect: false,
+                enableOnMobile: false
             });
         </script>
         <script type="module" src="./demo-page.js"></script>

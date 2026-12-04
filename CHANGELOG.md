@@ -22,14 +22,22 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 ### Changed
 
 - Events are prefixed with `mailtoui:` and bubble, so they can be handled on `document`.
-- Icons are image URLs rendered as masks in the button's text color.
-- Unknown or invalid options throw an error that names the problem.
+- Options are renamed: `disableOnMobile` is now `enableOnMobile`, with the opposite meaning, and `autoClose` is now `closeOnSelect`. The texts moved into one `texts` object (`texts.title`, `texts.gmail`, `texts.copy`, and so on), where each text you leave out keeps its default. A 1.x option name throws an error that names its replacement.
+- The email apps read "Gmail", "Outlook", "Yahoo Mail", and "Email app on this device", the title reads "Send an email", and their ids name the app (`mailtoui-gmail`, not `mailtoui-button-1`).
+- `linkClass` only marks links. The modal's ids and classes are always `mailtoui-*`, whatever `linkClass` is.
+- Unknown or invalid options throw an error that names the problem, and every error starts with "MailtoUI:".
 - Copying uses the Clipboard API, and is left out on plain HTTP.
 - Mobile is detected with a media query, so tablets without a trackpad count as mobile.
 - Outlook opens the compose page for personal accounts (Outlook.com), or for work and school accounts (Microsoft 365) with `outlookAccount: 'work'`. 1.x opened the work and school page, which opens no message for a personal account.
 - The modal grows in subtly, over 0.2s instead of 0.4s, and only fades in when reduced motion is on.
 - The footer links to the GitHub repository, since mailtoui.com is no longer the project's.
 - The build moved from gulp and browserify to Vite, with tests in Vitest.
+- Supported browsers are Chrome and Edge 123, Firefox 121, Safari 17.5, and later versions.
+
+### Removed
+
+- The icon options (`buttonIcon1` to `buttonIcon4`, and `buttonIconCopy`).
+- Custom modal templates. MailtoUI always builds its own modal.
 
 ### Fixed
 
@@ -38,7 +46,6 @@ A modernized release with breaking changes. [Upgrading from 1.x](https://mariord
 - Importing the library in a bundler works ([#47](https://github.com/mariordev/mailtoui/issues/47)).
 - Options are read from the script tag that loaded the library, not from the page's last script ([#10](https://github.com/mariordev/mailtoui/issues/10)).
 - Compose URLs leave out empty fields and encode the rest, following RFC 6068 ([#11](https://github.com/mariordev/mailtoui/issues/11)).
-- Custom icons never show as "undefined", and a custom template keeps its own icons ([#25](https://github.com/mariordev/mailtoui/issues/25)).
 - The copy button no longer throws an error ([#20](https://github.com/mariordev/mailtoui/issues/20)).
 - Pressing Esc before the modal has opened no longer throws an error.
 

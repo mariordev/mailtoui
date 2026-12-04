@@ -3,7 +3,7 @@ layout: home
 
 hero:
     text: '<span class="hero-mailto">mailto:</span> links your website visitors can actually use'
-    tagline: Each mailto link opens a menu to compose in Gmail, Outlook, Yahoo, or the default email app, or to copy the email address.
+    tagline: Each mailto link opens a menu to compose in Gmail, Outlook, Yahoo Mail, or the email app on their device, or to copy the email address.
     actions:
         - theme: brand
           text: Get started
@@ -15,7 +15,7 @@ hero:
 features:
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
       title: Their email, their way
-      details: Most people don't use their default local email app and get annoyed when it opens.
+      details: Most people don't use the email app on their device and get annoyed when it opens.
     - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/></svg>'
       title: Copy the address
       details: Copied in one step, for anyone who would rather copy and paste. No judgment.
