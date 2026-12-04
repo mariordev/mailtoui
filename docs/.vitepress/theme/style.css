@@ -292,6 +292,11 @@
     display: grid;
     gap: 12px;
     padding: 16px;
+
+    /* Set apart from the last checkbox, so the actions read as acting on the whole panel. */
+    & .playground-buttons {
+        margin-top: 8px;
+    }
 }
 
 .playground-panel-title {
