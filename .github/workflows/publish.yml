@@ -11,8 +11,13 @@ permissions:
   contents: read
   id-token: write
 
-# No concurrency group: GitHub keeps one pending run per group and cancels the rest, which
-# would drop a release made while another one publishes.
+# One run at a time, so two releases can't both pass the newer-than-latest check before
+# either publishes, and their site deploys finish in order. GitHub keeps one pending run per
+# group: a third release made while one waits cancels the waiting run, which shows as
+# canceled in Actions and is re-run by hand.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -55,6 +60,10 @@ jobs:
         run: |
           package_version=$(node --print "require('./package.json').version")
           latest_version=$(npm view mailtoui dist-tags.latest)
+          if ! [[ "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "npm's latest is $latest_version, not a plain X.Y.Z version. Point latest back at the newest full release with npm dist-tag first." >&2
+              exit 1
+          fi
           node --eval '
               const [packageParts, latestParts] = process.argv.slice(1).map((version) => version.split(".").map(Number))
               const firstDifference = packageParts.findIndex((part, index) => part !== latestParts[index])
