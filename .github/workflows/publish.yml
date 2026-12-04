@@ -12,9 +12,11 @@ permissions:
   id-token: write
 
 # One run at a time, so two releases can't both pass the newer-than-latest check before
-# either publishes, and their site deploys finish in order. GitHub keeps one pending run per
-# group: a third release made while one waits cancels the waiting run, which shows as
-# canceled in Actions and is re-run by hand.
+# either publishes, and their site deploys finish in the order of the releases (a manual
+# Pages run can still come between them). GitHub keeps one pending run per group: a third
+# release made while one waits cancels the waiting run, which shows as canceled in Actions.
+# That version is skipped, since a newer one is then latest: its changes ship in the next
+# patch release.
 concurrency:
   group: publish
   cancel-in-progress: false
@@ -60,6 +62,10 @@ jobs:
         run: |
           package_version=$(node --print "require('./package.json').version")
           latest_version=$(npm view mailtoui dist-tags.latest)
+          if [ -z "$latest_version" ]; then
+              echo "npm view returned no latest version for mailtoui. Check the registry and re-run." >&2
+              exit 1
+          fi
           if ! [[ "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "npm's latest is $latest_version, not a plain X.Y.Z version. Point latest back at the newest full release with npm dist-tag first." >&2
               exit 1
