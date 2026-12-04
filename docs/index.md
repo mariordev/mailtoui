@@ -53,4 +53,6 @@ run();
 
 Using React or Vue? Call `run()` once your app has mounted, as [In a framework](/v2/#in-a-framework) shows.
 
-Everything else is in the [2.x docs](/v2/).
+## Next steps
+
+Find the full instructions and more details in the [2.x docs](/v2/).
