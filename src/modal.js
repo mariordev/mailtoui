@@ -47,22 +47,48 @@ export function isInsideBuiltModal(element) {
 }
 
 /**
- * Clean up after a router: report the close of the current dialog if the router removed it
- * while open, and remove the copies it restored from its cache (Turbo, Astro view
+ * Report a close the page hasn't heard of yet: the dialog was closed in this same task (its
+ * close event is still to come), or a router removed it while open (no close event ever).
+ * Runs at every mailto click, before anything else the click does, whether or not it opens
+ * the dialog again (a phone with enableOnMobile off, or a link that fails to parse). So the
+ * events alternate, and a site's close handler that calls run() or destroy() takes effect
+ * before the click goes on.
+ */
+export function reportPendingClose() {
+    if (activeBuild !== null && !isModalOpen()) {
+        reportClose(activeBuild);
+    }
+}
+
+/**
+ * Remove the copies of the dialog a router restored from its cache (Turbo, Astro view
  * transitions, htmx boost), which are hidden by the stylesheet but would pile up.
  */
 export function removeStaleModals() {
-    // Reported at the first mailto click after the removal, whether or not that click opens
-    // the dialog again (a phone with enableOnMobile off, or a link that fails to parse).
-    if (activeBuild !== null && !activeBuild.dialog.isConnected) {
-        reportClose(activeBuild);
-    }
-
     for (const builtModal of document.querySelectorAll(builtModalSelector)) {
         if (builtModal !== activeBuild?.dialog) {
             builtModal.remove();
         }
     }
+}
+
+/**
+ * Close the dialog if it's open, and remove it with every copy a router restored.
+ */
+export function removeModal() {
+    const build = activeBuild;
+    // Forgotten first: closing moves focus and fires mailtoui:close, and a site's handler for
+    // either may call run() and open a new dialog, which must not be mistaken for this one.
+    activeBuild = null;
+
+    if (build !== null) {
+        // Closed before it's removed, so focus goes back to where it was.
+        build.dialog.close();
+        reportClose(build);
+        build.dialog.remove();
+    }
+
+    removeStaleModals();
 }
 
 /**
@@ -158,12 +184,6 @@ export function prepareModalForLink(link, mailtoFields, options) {
     const buildIsCurrent = activeBuild !== null && activeBuild.options === options && activeBuild.dialog.isConnected;
 
     if (!buildIsCurrent) {
-        // The replaced dialog is gone for the visitor, whether it was closed in this same task
-        // (its close event still to come) or a router removed it while open (no close event
-        // ever), so its close is reported now and the events still alternate.
-        if (activeBuild !== null) {
-            reportClose(activeBuild);
-        }
         activeBuild = buildModal(options);
     }
 
@@ -177,9 +197,6 @@ export function prepareModalForLink(link, mailtoFields, options) {
 export function openModal() {
     const build = activeBuild;
 
-    // Closed and opened again before the close event ran: the close is reported first,
-    // so the events still alternate.
-    reportClose(build);
     // The stylesheet stops the page scrolling while the modal is open. Where the page shows a
     // scrollbar that takes space, its gutter is kept, so the page doesn't shift sideways; where
     // it shows none, keeping one would shift it the other way.

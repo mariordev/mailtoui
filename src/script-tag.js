@@ -1,5 +1,5 @@
-// The script-tag build's entry: runs MailtoUI with its own tag's data-options, and exposes run() as the MailtoUI global.
-import { run } from './index.js';
+// The script-tag build's entry: runs MailtoUI with its own tag's data-options, and exposes run() and destroy() as the MailtoUI global.
+import { destroy, run } from './index.js';
 import { readOptionsFromScript } from './options.js';
 
 // The tag running this file, read now, while it's set. Unlike the page's last script tag,
@@ -13,4 +13,4 @@ if (scriptElement === null) {
 
 run(readOptionsFromScript(scriptElement));
 
-export { run };
+export { destroy, run };

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
-import { run } from 'mailtoui';
+import { destroy, run } from 'mailtoui';
 import { banner } from '../vite.config.js';
 
 assert.equal(typeof run, 'function');
@@ -26,6 +26,9 @@ assert.notEqual(standaloneCss, '');
 globalThis.document = new JSDOM('<!doctype html><html><head></head><body></body></html>').window.document;
 run();
 assert.equal(globalThis.document.getElementById('mailtoui-styles').textContent, standaloneCss);
+
+destroy();
+assert.equal(globalThis.document.getElementById('mailtoui-styles'), null);
 
 console.log(
     'The package imports by name with no side effects, every built file carries the banner, and the stylesheet matches the embedded one.'
