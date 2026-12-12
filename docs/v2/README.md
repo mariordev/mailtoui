@@ -73,6 +73,38 @@ onMounted(() => {
 
 It's safe to call any number of times (React StrictMode, remounts): each call takes its options fresh from the defaults.
 
+### Remove mailtoUI from the page
+
+Links can come and go without it, so most apps never need this. To remove mailtoUI entirely, for example when the part of your app that uses it unmounts, call `destroy()`:
+
+```js
+import { destroy } from 'mailtoui';
+
+destroy();
+```
+
+With the script tag, call `MailtoUI.destroy()`.
+
+In React, return it from the effect that calls `run()`:
+
+```jsx
+useEffect(() => {
+    run();
+
+    return destroy;
+}, []);
+```
+
+In Vue, pass it to `onUnmounted`:
+
+```js
+onUnmounted(destroy);
+```
+
+It stops listening for clicks and removes the modal and the embedded styles, closing the modal first if it's open. Your mailto links then open the device's email app, as they do without mailtoUI. A stylesheet you linked yourself and your own event listeners stay.
+
+It applies to the whole page, whichever component calls it, and is safe to call at any time, even when mailtoUI isn't running. If a router restores a cached page that still holds the modal, call it again to remove that copy. To start again, call `run()` with every option you need: it doesn't read the script tag's `data-options` again.
+
 ### With a strict Content Security Policy
 
 By default, mailtoUI embeds its styles in a `<style>` element, which a `style-src` without `'unsafe-inline'` blocks. Link the stylesheet instead, pinned to the same major version as the script, and set `embedStyles: false`:
@@ -171,12 +203,12 @@ Texts are plain text: HTML tags and entities show as written. An unknown text or
 
 mailtoUI fires these events:
 
-| Event              | Fired on                      | When                                                                                                                                                                          |
-| ------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mailtoui:open`    | The modal                     | The modal opens.                                                                                                                                                              |
-| `mailtoui:close`   | The modal                     | The modal closes, however it closes. When a router removed the open modal, it fires on the document at the next mailto link click, whether or not that click opens the modal. |
-| `mailtoui:compose` | The selected email app's link | An email app is selected.                                                                                                                                                     |
-| `mailtoui:copy`    | The copy button               | The address is copied to the clipboard.                                                                                                                                       |
+| Event              | Fired on                      | When                                                                                                                                                                                             |
+| ------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mailtoui:open`    | The modal                     | The modal opens.                                                                                                                                                                                 |
+| `mailtoui:close`   | The modal                     | The modal closes, however it closes. When a router removed the open modal, it fires on the document at the next mailto link click, whether or not that click opens the modal, or at `destroy()`. |
+| `mailtoui:compose` | The selected email app's link | An email app is selected.                                                                                                                                                                        |
+| `mailtoui:copy`    | The copy button               | The address is copied to the clipboard.                                                                                                                                                          |
 
 They bubble, so listen for them on `document`:
 

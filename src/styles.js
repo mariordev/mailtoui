@@ -45,8 +45,10 @@ function embedStyleTag() {
 /**
  * Remove every style tag this library embedded, a router's restored copies included,
  * except the one to keep.
+ *
+ * @param {HTMLStyleElement|null}    keptStyleTag    The tag to keep, or null to remove them all.
  */
-function removeStyleTags(keptStyleTag) {
+export function removeStyleTags(keptStyleTag) {
     for (const styleTag of document.querySelectorAll('[data-mailtoui-built="styles"]')) {
         if (styleTag !== keptStyleTag) {
             styleTag.remove();

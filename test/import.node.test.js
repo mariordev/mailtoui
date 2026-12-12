@@ -6,3 +6,9 @@ test('importing the ESM entry touches no document', async () => {
 
     expect(typeof run).toBe('function');
 });
+
+test('destroy() does nothing on a server, where there is no document', async () => {
+    const { destroy } = await import('../src/index.js');
+
+    expect(() => destroy()).not.toThrow();
+});

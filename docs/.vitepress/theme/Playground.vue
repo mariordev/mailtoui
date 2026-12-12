@@ -3,7 +3,7 @@
 // it sets (kept across visits), a log of the library's events, and what a site or a router
 // does to the modal.
 import { onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
-import { run } from '../../../src/index.js';
+import { destroy, run } from '../../../src/index.js';
 import { defaultOptions } from '../../../src/options.js';
 // As text, never ?url: VitePress takes an emitted CSS file for the site's own stylesheet and
 // links it on every page in place of the theme's.
@@ -30,6 +30,7 @@ const logEntries = ref([]);
 const addedScenarios = ref([]);
 let logEntryCount = 0;
 let siteSuppliedStyles = null;
+let destroyTimer = null;
 
 function logEntry(label, detail, kind = 'page') {
     logEntryCount += 1;
@@ -135,6 +136,15 @@ function restoreCachedCopy() {
     logEntry('router', 'restored a cached copy of the modal; the next mailto link removes it');
 }
 
+function destroyFromCode() {
+    logEntry('page', 'calling destroy() in 3 seconds');
+    clearTimeout(destroyTimer);
+    destroyTimer = setTimeout(() => {
+        destroy();
+        logEntry('destroy()', 'removed mailtoUI; Run again starts it');
+    }, 3000);
+}
+
 onMounted(() => {
     for (const type of libraryEventTypes) {
         document.addEventListener(type, onLibraryEvent);
@@ -148,6 +158,8 @@ onBeforeUnmount(() => {
     for (const type of libraryEventTypes) {
         document.removeEventListener(type, onLibraryEvent);
     }
+    // Left running, it would remove mailtoUI from whichever page the visitor went to.
+    clearTimeout(destroyTimer);
     siteSuppliedStyles?.remove();
     document.documentElement.classList.remove('playground-site-accent');
     run(siteRunOptions);
@@ -310,6 +322,15 @@ onBeforeUnmount(() => {
                         </button>
                         <p class="playground-card-note">
                             As a router's back button would. The copy stays hidden, and the next mailto link removes it.
+                        </p>
+                    </article>
+                    <article class="playground-card">
+                        <button type="button" class="playground-card-button" @click="destroyFromCode">
+                            Remove mailtoUI
+                        </button>
+                        <p class="playground-card-note">
+                            Runs <code>destroy()</code> 3 seconds later, which closes an open modal first. Mailto links then
+                            open your email app until you select Run again.
                         </p>
                     </article>
                 </div>

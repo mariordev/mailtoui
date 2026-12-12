@@ -4,6 +4,12 @@ All notable changes to mailtoUI are documented in this file. The format is based
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `destroy()` (`MailtoUI.destroy()` with the script tag) removes mailtoUI from the page: its listeners, its embedded styles, and the modal, for single-page apps that mount and unmount it. `run()` starts it again ([#50](https://github.com/mariordev/mailtoui/issues/50)).
+
 ## [2.0.1](https://github.com/mariordev/mailtoui/releases/tag/v2.0.1) - 2026-12-04
 
 ### Added

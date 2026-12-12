@@ -22,11 +22,14 @@ const { window } = new JSDOM(pageHtml, {
     runScripts: 'dangerously',
     resources: 'usable',
     pretendToBeVisual: true,
-    // jsdom has neither, and the library needs both to open the modal.
+    // jsdom has none of these, and the library needs them to open and close the modal.
     beforeParse(window) {
         window.matchMedia = () => ({ matches: false });
         window.HTMLDialogElement.prototype.showModal = function showModal() {
             this.setAttribute('open', '');
+        };
+        window.HTMLDialogElement.prototype.close = function close() {
+            this.removeAttribute('open');
         };
     }
 });
@@ -53,5 +56,9 @@ assert.equal(
     "The modal uses the texts from the tag's data-options."
 );
 
+window.MailtoUI.destroy();
+assert.equal(window.document.getElementById('mailtoui-modal'), null, 'MailtoUI.destroy() removes the modal.');
+assert.equal(window.document.getElementById('mailtoui-styles'), null, 'MailtoUI.destroy() removes the styles.');
+
 window.close();
-console.log("The script-tag build runs under defer with its tag's data-options, and opens the modal.");
+console.log("The script-tag build runs under defer with its tag's data-options, opens the modal, and destroys it.");
