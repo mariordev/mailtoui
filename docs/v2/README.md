@@ -103,7 +103,7 @@ onUnmounted(destroy);
 
 It stops listening for clicks and removes the modal and the embedded styles, closing the modal first if it's open. Your mailto links then open the device's email app, as they do without mailtoUI. A stylesheet you linked yourself and your own event listeners stay.
 
-It applies to the whole page, whichever component calls it, and is safe to call at any time, even when mailtoUI isn't running. To start again, call `run()` with every option you need: it doesn't read the script tag's `data-options` again.
+It applies to the whole page, whichever component calls it, and is safe to call at any time, even when mailtoUI isn't running. If a router restores a cached page that still holds the modal, call it again to remove that copy. To start again, call `run()` with every option you need: it doesn't read the script tag's `data-options` again.
 
 ### With a strict Content Security Policy
 

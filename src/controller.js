@@ -40,8 +40,10 @@ export function applyRunOptions(resolvedOptions) {
  * run(). Safe to call any number of times, running or not.
  */
 export function destroy() {
-    // Also what makes it safe on a server, where there's no document and nothing ever ran.
-    if (currentOptions === null) {
+    // On a server there's nothing to remove. Anywhere else every step runs, even when
+    // mailtoUI isn't running, since a router may have restored a copy of the modal or styles
+    // after an earlier destroy().
+    if (typeof document === 'undefined') {
         return;
     }
 
@@ -99,8 +101,13 @@ function onDocumentClick(event) {
     }
 
     reportPendingClose();
-    // A site's close handler may have called destroy(), so the click is the browser's again.
+    // That may have run a site's close handler. If it called destroy(), the click is the
+    // browser's again; if it opened the modal, the click is blocked like any other behind it.
     if (currentOptions === null) {
+        return;
+    }
+    if (isModalOpen()) {
+        event.preventDefault();
         return;
     }
 

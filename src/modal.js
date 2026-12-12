@@ -77,14 +77,16 @@ export function removeStaleModals() {
  */
 export function removeModal() {
     const build = activeBuild;
-    // Forgotten first: closing moves focus and fires mailtoui:close, and a site's handler for
-    // either may call run() and open a new dialog, which must not be mistaken for this one.
-    activeBuild = null;
 
     if (build !== null) {
         // Closed before it's removed, so focus goes back to where it was.
         build.dialog.close();
         reportClose(build);
+        // Both run site code (focus and close handlers), which may have called run() and opened
+        // a new dialog. Forgotten only now, so that open reports this dialog's close first.
+        if (activeBuild === build) {
+            activeBuild = null;
+        }
         build.dialog.remove();
     }
 
@@ -202,6 +204,10 @@ export function openModal() {
     // it shows none, keeping one would shift it the other way.
     build.dialog.toggleAttribute('data-page-scrollbar', window.innerWidth > document.documentElement.clientWidth);
     build.dialog.showModal();
+    // Opening moves focus, and a site's focus handler may have called destroy().
+    if (activeBuild !== build) {
+        return;
+    }
     build.isOpenReported = true;
     build.dialog.dispatchEvent(new Event('mailtoui:open', { bubbles: true }));
 }

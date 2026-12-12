@@ -227,3 +227,66 @@ test('a compose handler that calls destroy() still lets the email app open', () 
     expect(globalThis.lastClickDefaultPrevented).toBe(false);
     expectNothingLeft();
 });
+
+test('a close handler that opens the modal for another link keeps that link, and the click is blocked', () => {
+    const otherLink = addMailtoLink('mailto:other@example.com');
+    run();
+    link.click();
+    const events = recordModalEvents();
+    document.addEventListener('mailtoui:close', () => otherLink.click(), { once: true });
+
+    findModal().remove();
+    link.click();
+
+    expect(events).toEqual(['mailtoui:close', 'mailtoui:open']);
+    expect(findModal().querySelector('.mailtoui-recipient-first').textContent).toBe('other@example.com');
+    expect(globalThis.lastClickDefaultPrevented).toBe(true);
+});
+
+test('called again, it removes a copy a router restored after the first call', () => {
+    run();
+    link.click();
+    const restoredCopy = findModal().cloneNode(true);
+    destroy();
+    document.body.append(restoredCopy);
+
+    destroy();
+
+    expectNothingLeft();
+});
+
+// jsdom's stand-ins for showModal() and close() don't move focus, so these run the site's
+// focus handler from them, where a browser would.
+
+test('a focus handler that opens a new modal during destroy() hears the old one close first', () => {
+    run();
+    link.click();
+    const events = recordModalEvents();
+    const firstDialog = findModal();
+    vi.spyOn(firstDialog, 'close').mockImplementationOnce(() => {
+        firstDialog.open = false;
+        run();
+        link.click();
+    });
+
+    destroy();
+
+    expect(events).toEqual(['mailtoui:close', 'mailtoui:open']);
+    expect(firstDialog.isConnected).toBe(false);
+    expect(findModal().open).toBe(true);
+});
+
+test('a focus handler that calls destroy() while the modal opens leaves no events and no modal', async () => {
+    run();
+    const events = recordModalEvents();
+    HTMLDialogElement.prototype.showModal.mockImplementationOnce(function showModal() {
+        this.open = true;
+        destroy();
+    });
+
+    link.click();
+    await runQueuedTasks();
+
+    expect(events).toEqual([]);
+    expectNothingLeft();
+});
